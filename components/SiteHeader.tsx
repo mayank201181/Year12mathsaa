@@ -8,6 +8,7 @@ import { useStore } from "@/lib/store";
 import { rankFor } from "@/lib/learning";
 import { addDaysISO, todayISO } from "@/lib/dates";
 import { SUBJECT } from "@/lib/subject";
+import { ChangeNameLink, VisitorGreeting, useVisitorName } from "./NameGate";
 
 const NAV = [
   { href: "/", label: "Home", icon: "🏠" },
@@ -37,6 +38,8 @@ function active(path: string, href: string) {
 export function SiteHeader() {
   const { data, activeProfile, mode, account, accountsAvailable, ibLevel, setIbLevel, switchProfile, logout, leaveGuest } = useStore();
   const path = usePathname() ?? "/";
+  const visitorName = useVisitorName();
+  const shownName = activeProfile?.name ?? visitorName ?? "Learner";
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path;
   const menuRef = useRef<HTMLDivElement>(null);
@@ -67,8 +70,10 @@ export function SiteHeader() {
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-2 text-lg text-white" aria-hidden>
             {SUBJECT.icon}
           </span>
-          <span className="hidden sm:inline">{SUBJECT.shortName}</span>
+          {/* Hidden again on lg: the desktop nav needs the room for the greeting. */}
+          <span className="hidden sm:inline lg:hidden">{SUBJECT.shortName}</span>
         </Link>
+        <VisitorGreeting name={activeProfile?.name} changeable={mode === "guest"} className="text-xs text-ink-2 sm:max-w-[9rem] sm:text-sm lg:max-w-[8rem]" />
 
         <nav className="ml-1 hidden items-center gap-0.5 lg:flex" aria-label="Main">
           {DESKTOP_NAV.map((n) => (
@@ -78,7 +83,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div className="inline-flex shrink-0 items-center rounded-full border border-line bg-surface-2 p-0.5 text-xs font-extrabold" role="group" aria-label="IB Diploma level">
             {(["SL", "HL"] as const).map((lvl) => (
               <button
@@ -114,13 +119,12 @@ export function SiteHeader() {
               onClick={() => setOpenAt(open ? null : path)}
               aria-expanded={open}
               aria-haspopup="menu"
-              aria-label={`${activeProfile?.name ?? "Vanishree"} menu`}
+              aria-label={`${shownName} menu`}
               className="flex h-10 items-center gap-1 rounded-xl px-1.5 hover:bg-surface-2 sm:px-2"
             >
               <span className="text-xl sm:text-2xl" aria-hidden>
                 {activeProfile?.avatar ?? SUBJECT.icon}
               </span>
-              <span className="hidden max-w-[7rem] truncate text-sm font-bold sm:inline">{activeProfile?.name ?? "Vanishree"}</span>
             </button>
 
             {open ? (
@@ -165,9 +169,17 @@ export function SiteHeader() {
                       🚪 Sign out
                     </button>
                   </>
-                ) : accountsAvailable ? (
+                ) : null}
+                {mode === "guest" ? (
                   <>
                     <hr className="my-1 border-line" />
+                    <div onClick={() => setOpenAt(null)}>
+                      <ChangeNameLink className="block w-full rounded-lg px-3 py-2 text-left hover:bg-surface-2">✏️ Change name</ChangeNameLink>
+                    </div>
+                  </>
+                ) : null}
+                {mode !== "cloud" && accountsAvailable ? (
+                  <>
                     <button role="menuitem" type="button" className="block w-full rounded-lg px-3 py-2 text-left hover:bg-surface-2" onClick={leaveGuest}>
                       ☁️ Sign in / create account
                     </button>

@@ -10,7 +10,7 @@ const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: 
 
 export const metadata: Metadata = {
   title: { default: SUBJECT.fullName, template: `%s · ${SUBJECT.shortTitle}` },
-  description: `Vanishree's ${SUBJECT.fullName} revision hub — AoPS discovery lessons, IB mark-scheme traps, interactive explorables, procedural skill drills, mock papers and IA guide.`,
+  description: `${SUBJECT.fullName} revision hub — AoPS discovery lessons, IB mark-scheme traps, interactive explorables, procedural skill drills, mock papers and IA guide.`,
   applicationName: SUBJECT.shortTitle,
   appleWebApp: { capable: true, statusBarStyle: "default", title: SUBJECT.shortTitle },
   formatDetection: { telephone: false },

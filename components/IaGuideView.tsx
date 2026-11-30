@@ -185,7 +185,7 @@ export function IaGuideView() {
             {doneCount}/{IA_GUIDE.checklist.length} checked
           </span>
         </div>
-        <p className="text-xs text-ink-2">Saved automatically on this device so Vanishree can tick items off from DP1 planning to DP2 submission.</p>
+        <p className="text-xs text-ink-2">Saved automatically on this device so you can tick items off from DP1 planning to DP2 submission.</p>
         <ul className="space-y-2">
           {IA_GUIDE.checklist.map((item, i) => {
             const on = !!checked[String(i)];

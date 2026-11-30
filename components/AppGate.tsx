@@ -1,5 +1,5 @@
 "use client";
-// Zero-login shell: boots directly into Vanishree's guest dashboard; optional cloud sign-in opens as a dismissible modal.
+// Zero-login shell: asks a first name once (NameGate), then boots directly into the guest dashboard; optional cloud sign-in opens as a dismissible modal.
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useStore } from "@/lib/store";
@@ -8,12 +8,16 @@ import { ProfilePicker } from "./ProfilePicker";
 import { SiteHeader, MobileNav } from "./SiteHeader";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { SUBJECT } from "@/lib/subject";
+import { NameGate } from "./NameGate";
+
+/** Repo name, reported with the visit log. */
+const APP_NAME = "Year12mathsaa";
 
 function Loading() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-ink-2" role="status">
       <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand-soft border-t-brand" aria-hidden />
-      <span>Opening Vanishree&apos;s {SUBJECT.shortName} Hub…</span>
+      <span>Opening your {SUBJECT.shortName} Hub…</span>
     </div>
   );
 }
@@ -58,7 +62,14 @@ export function AppGate({ children }: { children: ReactNode }) {
   else body = children;
   const showChrome = status === "ready" || status === "anon" || (status === "no-profile" && parentRoute);
   return (
-    <>
+    <NameGate
+      app={APP_NAME}
+      fallback={
+        <main className="mx-auto w-full max-w-5xl px-4 pt-4 pb-12">
+          <Loading />
+        </main>
+      }
+    >
       {showChrome ? (
         <ErrorBoundary silent>
           <SiteHeader />
@@ -71,6 +82,6 @@ export function AppGate({ children }: { children: ReactNode }) {
         </ErrorBoundary>
       ) : null}
       {signInOpen && accountsAvailable ? <AuthGate /> : null}
-    </>
+    </NameGate>
   );
 }
