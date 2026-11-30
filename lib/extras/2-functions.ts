@@ -87,7 +87,7 @@ export const extras: TopicExtras = {
       steps: [
         "Enter {{f_1(x) = x^2 - 2x}} and {{f_2(x) = f_1(b·x + c)}} with interactive sliders for {{b}} and {{c}}.",
         "Set {{b = 2}} and {{c = -6}}. Use Menu → Analyze Graph → Minimum on both curves to record the vertex of {{f_1}} ({{(1, -1)}}) and of {{f_2}}.",
-        "Check why the vertex moved from {{x = 1}} to {{x = 3.5}} (not {{x = 7}} and not {{x = 3.5}} via naive order): verify {{2(3.5) - 6 = 1}}!",
+        "Check why the vertex moved from {{x = 1}} to {{x = 3.5}} (not {{x = 7}} and not {{x = 6.5}} via naive order): verify {{2(3.5) - 6 = 1}}!",
         "Repeat with {{f_3(x) = |f_1(x)|}}, {{f_4(x) = f_1(|x|)}}, and {{f_5(x) = 1/f_1(x)}} and sketch all three on one page.",
       ],
       maths: "Connects algebraic substitutions {{bx' + c = x}} directly to observed coordinate shifts and HL non-linear graph deformations.",

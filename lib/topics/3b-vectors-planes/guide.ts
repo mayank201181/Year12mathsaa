@@ -537,7 +537,7 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
             "Substitute λ = 1 into L to find the intersection point: I(3, −1, 4). Check in Π: 2(3) + 3(−1) + 6(4) = 27 ✓.",
             "For the acute angle α, identify **b** = (2, −1, 2) with |**b**| = 3, and **n** = (2, 3, 6) with |**n**| = 7.",
             "Compute **b** · **n** = 2(2) + (−1)(3) + 2(6) = 4 − 3 + 12 = 13.",
-            "Apply {{sin α = |b · n| / (|b| |n|) = 13 / (3 * 7) = 13/21}}, so α = arcsin(13/21) ≈ 38.2° (0.667 rad).",
+            "Apply {{sin α = |b · n| / (|b| |n|) = 13 / (3 * 7) = 13/21}}, so α = arcsin(13/21) ≈ 38.2° (0.668 rad).",
           ],
           answer: "(a) (3, −1, 4); (b) 38.2°",
           yourTurn: {

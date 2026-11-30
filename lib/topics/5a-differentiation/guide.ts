@@ -825,7 +825,7 @@ export const guide: TopicGuide = {
       {
         name: "Differentiation from First Principles",
         formula: "{{f'(x) = lim_(h -> 0) (f(x + h) - f(x))/h}}",
-        note: "Not in booklet — must memorise! (AHL 5.12)",
+        note: "Formula Booklet (AHL 5.12)",
         level: "HL",
       },
       {
@@ -855,7 +855,7 @@ export const guide: TopicGuide = {
       {
         name: "Acceleration in Terms of Displacement",
         formula: "{{a = v (dv/ds)}}",
-        note: "Formula Booklet (AHL 5.9 / chain rule {{dv/dt = (dv/ds)(ds/dt)}})",
+        note: "Not in booklet — follows from the chain rule {{dv/dt = (dv/ds)(ds/dt)}}",
         level: "HL",
       },
     ],

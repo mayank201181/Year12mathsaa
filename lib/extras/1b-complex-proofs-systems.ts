@@ -31,7 +31,7 @@ export const extras: TopicExtras = {
       steps: [
         "Write the classic false induction 'proof' that *all horses have the same colour* (base case {{n = 1}} holds; overlap sets of size {{k}}).",
         "Identify the exact value of {{k}} where the inductive step {{P(k) => P(k + 1)}} breaks down ({{k = 1 -> 2}}, where two 1-horse subsets fail to overlap!).",
-        "Now test a second broken proof where {{P(k) => P(k + 1)}} genuinely works (e.g., {{2^n = 2^n + 1}}) yet the base case {{P(1)}} fails.",
+        "Now test a second broken proof where {{P(k) => P(k + 1)}} genuinely works (e.g., {{n = n + 1}}: adding 1 to both sides of {{k = k + 1}} gives {{k + 1 = k + 2}}) yet the base case {{P(1)}} fails.",
         "Check off how both the base domino AND the universal {{k -> k + 1}} link are indispensable in every IB HL induction proof.",
       ],
       maths:

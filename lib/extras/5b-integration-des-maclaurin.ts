@@ -4,7 +4,7 @@ export const extras: TopicExtras = {
   hook: "Rotate {{y = 1/x}} from {{x = 1}} to infinity around the {{x}}-axis and you build **Gabriel's Horn**: a trumpet that holds only {{pi}} cubic units of paint inside—yet has an infinite surface area, so no finite amount of paint can coat its outside!",
   didYouKnow: [
     "Gottfried Wilhelm Leibniz introduced the integral symbol ∫ in 1675 as a stretched letter **S** for the Latin *summa* ('sum'), capturing the idea of summing infinitely many infinitesimal slices.",
-    "Evaluating the Maclaurin series of {{ln(1 + x)}} at {{x = 1}} proves the classic alternating harmonic identity {{ln 2 = 1 - 1/2 + 1/3 - 1/4 + ...}}—yet converging so slowly that you need 500 terms just for 3 decimal places!",
+    "Evaluating the Maclaurin series of {{ln(1 + x)}} at {{x = 1}} proves the classic alternating harmonic identity {{ln 2 = 1 - 1/2 + 1/3 - 1/4 + ...}}—yet converging so slowly that you need about 1,000 terms just for 3 decimal places!",
     "Evaluating {{arctan x = x - x^3/3 + x^5/5 - ...}} at {{x = 1}} yields the Madhava–Gregory–Leibniz formula {{pi/4 = 1 - 1/3 + 1/5 - 1/7 + ...}}, first discovered by Madhava of Sangamagrama in Kerala around 1400 CE—nearly 300 years before Europe!",
     "The Gaussian bell curve {{e^(-x^2)}} has no elementary antiderivative, yet integrating its Maclaurin series {{1 - x^2 + x^4/2! - x^6/3! + ...}} term by term lets statisticians calculate Normal probabilities to any accuracy.",
     "The hollow washer formula {{V = pi}}∫{{(R^2 - r^2) dx}} is one of the most popular foundations for IB Mathematics AA Internal Assessments (IAs)—modelling everything from violin bodies and ceramic pottery to Formula 1 air intakes.",

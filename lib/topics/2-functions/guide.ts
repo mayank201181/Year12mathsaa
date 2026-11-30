@@ -133,7 +133,7 @@ const SVG_OBLIQUE_ASYMPTOTE = `<svg viewBox="0 0 460 280" xmlns="http://www.w3.o
   <text x="112" y="203" font-size="10.5" font-weight="700" fill="#4338ca">local max (0, −2)</text>
   <!-- Range gap label -->
   <text x="315" y="135" font-size="10.5" font-weight="700" fill="#a16207">No curve here:</text>
-  <text x="315" y="160" font-size="10.5" font-weight="700" fill="#a16207">y ≤ −2 or y ≥ 2</text>
+  <text x="315" y="160" font-size="10.5" font-weight="700" fill="#a16207">−2 &lt; y &lt; 2</text>
 </svg>`;
 
 const SVG_MODULUS_RECIPROCAL = `<svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-panel comparison of |f(x)|, f(|x|), and 1/f(x) derived from a parent parabola f(x) with roots at -1 and 3">

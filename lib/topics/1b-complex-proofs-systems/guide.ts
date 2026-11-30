@@ -765,8 +765,8 @@ When Row 3 collapses to {{[0, 0, 0 | 0]}} (and Row 2 has a non-zero pivot):
         level: "HL",
       },
       {
-        wrong: "{{2(cos theta - i sin theta)^n = 2^n (cos(n theta) - i sin(n theta))}} because you can just ignore the minus sign.",
-        right: "First rewrite as {{2(cos(-theta) + i sin(-theta)) = 2 e^(-i theta)}}; then De Moivre gives {{2^n e^(-i n theta) = 2^n(cos(n theta) - i sin(n theta))}}. (Whereas for {{sin theta + i cos theta}}, you MUST convert to {{cos(pi/2 - theta) + i sin(pi/2 - theta)}} first!)",
+        wrong: "{{(sin theta + i cos theta)^n = sin(n theta) + i cos(n theta)}}, because De Moivre's theorem works for any mix of sin and cos.",
+        right: "De Moivre's theorem needs the exact form {{cos theta + i sin theta}}. Rewrite {{sin theta + i cos theta = cos(pi/2 - theta) + i sin(pi/2 - theta)}} first, so its {{n}}th power is {{cos(n(pi/2 - theta)) + i sin(n(pi/2 - theta))}}. Likewise rewrite {{cos theta - i sin theta = cos(-theta) + i sin(-theta) = e^(-i theta)}} first, which gives {{[2(cos theta - i sin theta)]^n = 2^n (cos(n theta) - i sin(n theta))}}.",
         level: "HL",
       },
       {

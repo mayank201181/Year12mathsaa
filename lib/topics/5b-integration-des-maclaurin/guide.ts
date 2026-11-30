@@ -49,7 +49,7 @@ By the **Fundamental Theorem of Calculus**, if {{F'(x) = f(x)}} on {{[a, b]}}, t
 ### Kinematics: Displacement vs Total Distance
 Velocity is the derivative of displacement ({{v = ds/dt}}), and acceleration is the derivative of velocity ({{a = dv/dt}}). Reversing these:
 - **Net displacement** from {{t_1}} to {{t_2}} is the signed definite integral of {{v(t)}}.
-- **Total distance travelled** from {{t_1}} to {{t_2}} is the definite integral of speed {{|v(t)|}} (split at every instant where {{v(t) = 0}} and the particle changes direction, or enter \`fnInt(abs(v(t)), t, t1, t2)\` directly on your TI-Nspire CX in Paper 2).`,
+- **Total distance travelled** from {{t_1}} to {{t_2}} is the definite integral of speed {{|v(t)|}} (split at every instant where {{v(t) = 0}} and the particle changes direction, or enter \`nInt(abs(v(t)), t, t1, t2)\` directly on your TI-Nspire CX in Paper 2).`,
       diagram: `<svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of signed definite integral versus total geometric area for a curve crossing the x-axis">
   <rect x="0" y="0" width="460" height="220" rx="12" fill="var(--surface-2)" />
   <line x1="36" y1="120" x2="430" y2="120" stroke="var(--ink-2)" stroke-width="1.6" />
@@ -405,7 +405,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
 2. Plug {{x = 0}} and {{y(0)}} directly into the ODE to get {{y'(0)}}.
 3. Differentiate the ODE **implicitly** with respect to {{x}} to express {{y''}} in terms of {{x, y, y'}}, then evaluate {{y''(0)}}.
 4. Repeat to obtain {{y'''(0)}}, {{y^(4)(0)}}, etc., and assemble {{y(x) = y(0) + y'(0)x + y''(0)x^2/2! + y'''(0)x^3/3! + ...}}.`,
-      diagram: `<svg viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maclaurin polynomials P1, P3, and P5 progressively hugging sin x around the origin">
+      diagram: `<svg viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maclaurin polynomials P1 and P3 progressively hugging sin x around the origin">
   <rect x="0" y="0" width="460" height="225" rx="12" fill="var(--surface-2)" />
   <line x1="28" y1="116" x2="432" y2="116" stroke="var(--ink-2)" stroke-width="1.4" />
   <line x1="230" y1="18" x2="230" y2="210" stroke="var(--ink-2)" stroke-width="1.4" />
@@ -717,7 +717,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       {
         name: "Exponential & Trig Integrals",
         formula: "{{int e^x dx = e^x + C}}; {{int sin x dx = -cos x + C}}; {{int cos x dx = sin x + C}}",
-        note: "IB Booklet SL 5.5 (radians)",
+        note: "IB Booklet SL 5.10 (radians)",
         level: "SL",
       },
       {

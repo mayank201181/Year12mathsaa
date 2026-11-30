@@ -757,7 +757,7 @@ export const drills: Drill[] = [
         return {
           prompt: `Find the exact value of {{dy/dx}} at {{(${x0}, ${y0})}} on the implicit curve {{${lhs} = ${c}}}. Give your answer as an exact integer or simplified fraction.`,
           answer: exactSpec(numV, denV),
-          hint: "Differentiate term by term using the product rule on {{xy}}, then plug in {{(${x0}, ${y0})}} directly.",
+          hint: `Differentiate term by term using the product rule on {{xy}}, then plug in {{(${x0}, ${y0})}} directly.`,
           solution: [
             `Implicit differentiation: {{${3 * a}x^2 + (${b})(y + x(dy/dx)) + (${2 * d})y(dy/dx) = 0}}.`,
             `At {{(${x0}, ${y0})}}: {{${3 * a * x0 * x0 + b * y0} + (${denV})(dy/dx) = 0}} ⇒ {{dy/dx}} = ${frac(numV, denV)}.`,

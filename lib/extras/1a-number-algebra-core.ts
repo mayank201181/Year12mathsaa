@@ -104,7 +104,7 @@ export const extras: TopicExtras = {
       steps: [
         "Write Pascal's triangle left-aligned down to row {{n = 8}}.",
         "Start at any `1` on the right edge (say {{2C2 = 1}}) and highlight downwards along the diagonal: {{2C2 + 3C2 + 4C2 + 5C2}}.",
-        "Check the sum ({{1 + 3 + 6 + 10 = 20}}) and look at the single entry directly down-and-left of your last highlighted number: {{6C3 = 20}}!",
+        "Check the sum ({{1 + 3 + 6 + 10 = 20}}) and look at the single entry directly down-and-right of your last highlighted number: {{6C3 = 20}}!",
         "Try proving why this works in two lines using Pascal's identity {{(n-1)C(r-1) + (n-1)Cr = nCr}} repeatedly!",
       ],
       maths:

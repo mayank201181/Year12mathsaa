@@ -438,7 +438,7 @@ function genRadiansArcsSectors(rng: Rng, tier: 1 | 2 | 3): DrillItem {
     }
     // Exact sector area in terms of pi
     const r = 2 * rng.int(2, 9);
-    const numK = rng.pick([1, 2, 3, 5, 7]);
+    const numK = rng.pick([1, 2, 3, 5]);
     const denK = rng.pick([3, 4, 6]);
     const [sn, sd] = simplify(r * r * numK, 2 * denK);
     const ang = piExpr(numK, denK);
@@ -687,7 +687,7 @@ function genSinusoidalFeatures(rng: Rng, tier: 1 | 2 | 3): DrillItem {
     return {
       prompt: `Find the y-value of the principal axis (midline) of ${eq}.`,
       answer: { type: "number", value: d },
-      hint: "In {{a ${fn}(bx) + d}}, the principal axis is the horizontal line {{y = d}}.",
+      hint: `In {{a ${fn}(bx) + d}}, the principal axis is the horizontal line {{y = d}}.`,
       solution: [`The vertical shift is ${num(d)}, so the principal axis is {{y = ${d}}}.`],
     };
   }

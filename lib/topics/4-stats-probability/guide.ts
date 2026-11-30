@@ -21,9 +21,9 @@ export const guide: TopicGuide = {
       level: "SL",
       discovery: {
         problem:
-          "Two Year 12 classes sit the same quiz. Class A scores `70, 72, 74, 76, 78` while Class B scores `30, 72, 74, 76, 118`. Both classes have the **exact same mean** (`74`), **exact same median** (`74`), and **exact same IQR** (`4`)! What single measure exposes how wildly different the two classes are — and what happens to the mean and standard deviation if the teacher adds `5` bonus marks to every script, or doubles every score?",
+          "Two Year 12 classes sit the same quiz. Class A scores `70, 72, 74, 76, 78` while Class B scores `30, 72, 74, 76, 118`. Both classes have the **exact same mean** (`74`) and the **exact same median** (`74`)! What single measure exposes how wildly different the two classes are — and what happens to the mean and standard deviation if the teacher adds `5` bonus marks to every script, or doubles every score?",
         idea:
-          "Mean, median, and IQR alone can stay completely blind to extreme tails. Measuring every datum's squared distance from the mean produces **variance** `σ²` and **standard deviation** `σ` (Class A: `σ ≈ 2.83`; Class B: `σ ≈ 27.9`!). Adding `+5` shifts every score together without changing gaps, so `σ` stays fixed; doubling scores doubles every gap, multiplying `σ` by `2` and variance `σ²` by `2² = 4`.",
+          "Mean and median alone can stay completely blind to extreme tails. Measuring every datum's squared distance from the mean produces **variance** `σ²` and **standard deviation** `σ` (Class A: `σ ≈ 2.83`; Class B: `σ ≈ 27.9`!). Adding `+5` shifts every score together without changing gaps, so `σ` stays fixed; doubling scores doubles every gap, multiplying `σ` by `2` and variance `σ²` by `2² = 4`.",
       },
       body: `### Populations, Samples & Sampling Methods
 
@@ -653,7 +653,7 @@ For a continuous random variable (and analogously with sums for discrete RVs):
 
     examMistakes: [
       "Reading `sx` instead of `σx` from TI-Nspire CX One-Variable Statistics (automatic A0 accuracy loss!).",
-      "Forgetting to subtract `1` from the right-tail probability before calling `invNorm(area, μ, σ)` on a GDC.",
+      "Forgetting to subtract the right-tail probability from `1` before calling `invNorm(area, μ, σ)` on a GDC.",
       "Writing `binomCdf(n, p, 3)` (old TI-84 syntax) instead of checking lower & upper bounds on TI-Nspire CX (`binomCdf(n, p, 0, 3)`).",
       "Prematurely rounding `p` (from a Normal part (a)) to 3 s.f. before plugging it into a Binomial part (b) — store the full GDC value in a variable like `p:=`!",
       "Swapping `P(A | B)` and `P(B | A)` on conditional probability and Bayes' theorem word problems.",
@@ -707,9 +707,9 @@ For a continuous random variable (and analogously with sums for discrete RVs):
         emoji: "🔬",
       },
       {
-        title: "IB Grading & Standardised Benchmarking",
+        title: "Standardised Testing & Benchmarking",
         detail:
-          "Exam boards use Normal `z`-scores and percentiles to compare performances across different subjects and keep grade boundaries fair year over year.",
+          "Standardised tests use Normal `z`-scores and percentiles to compare performances across different papers and cohorts.",
         emoji: "🎓",
       },
       {

@@ -56,7 +56,7 @@ export const paper: ExamPaper = {
       answer: { type: "number", value: 2.97, tolerance: 0.02 },
       traps: [
         {
-          spec: { type: "number", value: -1.78, tolerance: 0.05 },
+          spec: { type: "number", value: -1.46, tolerance: 0.05 },
           feedback: "You found the negative root — check the domain condition x > 0 in the question stem!",
         },
         {
@@ -74,7 +74,7 @@ export const paper: ExamPaper = {
         "Use `Menu → 6 Analyze Graph → 4 Intersection` (or `nSolve(3*ln(x + 2) = x^2 - 4, x) | x > 0`).",
         "The intersection for {{x > 0}} occurs at {{x = 2.968005... ≈ 2.97}} (3 s.f.).",
       ],
-      commonError: "Running nSolve without a constraint and reporting the negative root x ≈ −1.78, or rounding to 2 s.f. instead of 3 s.f.",
+      commonError: "Running nSolve without a constraint and reporting the negative root x ≈ −1.46, or rounding to 2 s.f. instead of 3 s.f.",
     },
     {
       id: "exam-p2-q03",
@@ -244,7 +244,7 @@ export const paper: ExamPaper = {
           feedback: "0.201 m is the net DISPLACEMENT ∫₀⁵ v(t) dt — total distance requires absolute value: ∫₀⁵ |v(t)| dt!",
         },
         {
-          spec: { type: "number", value: 5.79, tolerance: 0.05 },
+          spec: { type: "number", value: 5.48, tolerance: 0.05 },
           feedback: "Ensure your TI-Nspire CX is in RAD mode and integrate |3 sin(0.8t) − 1.2| from 0 to 5.",
         },
       ],

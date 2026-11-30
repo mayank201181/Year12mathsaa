@@ -721,7 +721,7 @@ export const guide: TopicGuide = {
       },
       {
         topic: "[HL] Reciprocal Trig Pairing",
-        device: "Look at the 3rd letter: seC, csC/coSec, coT",
+        device: "Look at the 3rd letter: seC, coSec, coT",
         explanation:
           "se(c) → 1/cos, co(s)ec → 1/sin, co(t) → 1/tan — each pair has exactly ONE 'co-'!",
         level: "HL",
