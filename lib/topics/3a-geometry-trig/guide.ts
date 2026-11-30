@@ -837,7 +837,7 @@ export const guide: TopicGuide = {
       {
         name: "[HL] Reciprocal Pythagorean Identities",
         formula: "{{1 + tan^2 theta = sec^2 theta}}, {{1 + \"cot\"^2 theta = \"csc\"^2 theta}}",
-        note: "Formula Booklet AHL 3.10.",
+        note: "Formula Booklet AHL 3.9.",
         level: "HL",
       },
       {

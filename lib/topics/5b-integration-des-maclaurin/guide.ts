@@ -753,7 +753,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       {
         name: "Homogeneous ODE Substitution",
         formula: "{{y = vx}}, {{dy/dx = v + x (dv/dx)}}",
-        note: "IB Booklet AHL 5.18",
+        note: "Not in booklet — memorise! (AHL 5.18)",
         level: "HL",
       },
       {

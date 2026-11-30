@@ -116,7 +116,7 @@ const SVG_BINOMIAL = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 2
   <text x="308" y="76" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">SL: n ∈ ℕ (terminates at n + 1 terms)</text>
   <text x="308" y="96" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Tᵣ₊₁ = C(n, r) · aⁿ⁻ʳ · bʳ</text>
   <line x1="308" y1="112" x2="524" y2="112" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="308" y="132" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed">[HL]: q ∈ ℚ \ ℕ (infinite series)</text>
+  <text x="308" y="132" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed">[HL]: q ∈ ℚ ∖ ℕ (infinite series)</text>
   <text x="308" y="152" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">(1 + x)ᑫ = 1 + qx + q(q−1)x²/2! + …</text>
   <text x="308" y="172" font-family="system-ui, sans-serif" font-size="11.5" fill="#dc2626">Converges strictly for |x| &lt; 1</text>
   <text x="308" y="192" font-family="system-ui, sans-serif" font-size="11" fill="#0f766e">Factor out aᑫ first for (a + bx)ᑫ!</text>
