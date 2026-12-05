@@ -144,7 +144,7 @@ export function ShortsHub({
   // Seek video to current.startSec whenever current clip changes
   useEffect(() => {
     const v = videoRef.current;
-    if (!v || !current) return;
+    if (!v || !current || current.youtubeId) return;
     const onLoaded = () => {
       try {
         v.currentTime = current.startSec;
@@ -186,8 +186,10 @@ export function ShortsHub({
         <div className="text-4xl" aria-hidden>
           📱
         </div>
-        <h2 className="text-lg font-extrabold">{subjectLabel ?? SUBJECT.shortName} Concept Shorts (Phase C)</h2>
-        <p className="mx-auto max-w-lg text-sm text-ink-2">{SUBJECT.sitcomBlurb}</p>
+        <h2 className="text-lg font-extrabold">Video coming soon</h2>
+        <p className="mx-auto max-w-lg text-sm text-ink-2">
+          {subjectLabel ?? SUBJECT.shortName} vertical Concept Shorts for this topic will appear here automatically once published.
+        </p>
         {onPractise ? (
           <button type="button" onClick={onPractise} className="btn btn-primary btn-sm">
             ✏️ Practise Topic Now
@@ -355,6 +357,85 @@ export function ShortsHub({
       <div className="grid items-start gap-5 lg:grid-cols-[400px_1fr]">
         {/* Vertical 9:16 Phone-Framed Shorts Player */}
         <div className="mx-auto w-full min-w-0 max-w-[390px]">
+          {current.youtubeId ? (
+            <div className="space-y-3" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+              <div className="rounded-2xl border border-line bg-surface p-3">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider text-brand">
+                  <span className="truncate">
+                    {current.topicIcon} {current.yearLabel ? `${current.yearLabel} · ` : ""}{current.topicShort}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-brand-soft px-2 py-0.5 tabular-nums text-brand">
+                    {current.index}/{current.totalInTopic} · {fmtSec(current.durationSec)}
+                  </span>
+                </div>
+                <h2 className="mt-1 line-clamp-2 text-base font-black leading-snug">
+                  {current.title}
+                </h2>
+              </div>
+
+              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-3xl border-2 border-line bg-black shadow-xl">
+                <iframe
+                  key={current.youtubeId}
+                  src={`https://www.youtube-nocookie.com/embed/${current.youtubeId}?playsinline=1&rel=0&modestbranding=1`}
+                  title={current.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <button
+                  type="button"
+                  disabled={!prevClip}
+                  onClick={() => prevClip && selectClip(prevClip, false)}
+                  className="btn btn-secondary btn-sm disabled:opacity-35"
+                >
+                  ↑ Prev
+                </button>
+                <button
+                  type="button"
+                  onClick={() => markShortWatched(current.id)}
+                  className={`btn btn-sm ${watched[current.id] ? "border-0 bg-good-soft text-good" : "btn-secondary"}`}
+                >
+                  {watched[current.id] ? "Watched ✓" : "✓ Mark watched"}
+                </button>
+                <button
+                  type="button"
+                  disabled={!nextClip}
+                  onClick={() => nextClip && selectClip(nextClip, false)}
+                  className="btn btn-secondary btn-sm disabled:opacity-35"
+                >
+                  ↓ Next
+                </button>
+                {onPractise ? (
+                  <button
+                    type="button"
+                    onClick={onPractise}
+                    className="btn btn-primary btn-sm"
+                  >
+                    ✏️ Practise
+                  </button>
+                ) : (
+                  <Link
+                    href={current.yearLabel === "Year 13" ? (current.topicId.includes("ia") ? "/ia" : "/exam") : `/topic/${current.topicId}?tab=practise`}
+                    className="btn btn-primary btn-sm"
+                  >
+                    ✏️ Practise
+                  </Link>
+                )}
+              </div>
+
+              {current.summary ? (
+                <div className="rounded-xl border border-line bg-surface-2/60 px-3 py-2 text-xs leading-relaxed text-ink-2">
+                  <div className="mb-0.5 text-[10px] font-extrabold uppercase tracking-wider text-brand">
+                    Key Takeaway
+                  </div>
+                  <p className="font-medium text-ink">{current.summary}</p>
+                </div>
+              ) : null}
+            </div>
+          ) : (
           <div
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
@@ -475,6 +556,7 @@ export function ShortsHub({
               </div>
             </div>
           </div>
+          )}
         </div>
 
         {/* Playlist Grid of Concept Shorts */}
@@ -501,7 +583,7 @@ export function ShortsHub({
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs font-bold text-brand">
                       <span className="truncate">
-                        {sh.topicIcon} {sh.topicShort} · #{sh.index}/{sh.totalInTopic}
+                        {sh.topicIcon} {sh.yearLabel ? `${sh.yearLabel} · ` : ""}{sh.topicShort} · #{sh.index}/{sh.totalInTopic}
                       </span>
                       <span className="shrink-0 rounded bg-surface-2 px-1.5 py-0.5 tabular-nums text-ink-2">
                         {fmtSec(sh.durationSec)}

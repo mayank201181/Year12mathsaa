@@ -76,8 +76,8 @@ Safety and scope:
   iaTitle: "IB Maths AA Mathematical Exploration (Unified FA2029 Inquiry IA)",
   cramBanner: "FA2029 Exam Savers: Give exact answers (π, √, ln) on Paper 1 (Non-GDC) and 3 s.f. on Paper 2 (TI-Nspire CX); NEVER skip '+ C' on indefinite integrals; check ambiguous sine rule & log domains; and verify 'Show that' proofs forward only!",
   searchPlaceholder: "Search, e.g. “induction”, “De Moivre”, “planes”, “Bayes”, “Maclaurin” or “ODE”",
-  sitcomSeriesName: "IB Maths AA Studio (Phase C)",
-  sitcomBlurb: "Narrated IB Maths AA episodes and vertical Proof Shorts will arrive in Phase C once the Year 9 video batch finishes rendering.",
+  sitcomSeriesName: "IB Maths AA Studio",
+  sitcomBlurb: "Video coming soon — narrated IB Maths AA episodes and vertical Proof Shorts are planned next.",
 } as const;
 
 export const EXAM_PAPERS_META: readonly ExamPaperMeta[] = [

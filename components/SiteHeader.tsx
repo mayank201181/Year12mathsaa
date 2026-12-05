@@ -151,8 +151,14 @@ export function SiteHeader() {
                 <Link role="menuitem" href="/sprint" className="block rounded-lg px-3 py-2 hover:bg-surface-2">
                   ⚡ 60s Fluency Sprint
                 </Link>
+                <Link role="menuitem" href="/episodes" className="block rounded-lg px-3 py-2 font-bold hover:bg-surface-2">
+                  📺 Sitcom Episodes
+                </Link>
                 <Link role="menuitem" href="/watch" className="block rounded-lg px-3 py-2 hover:bg-surface-2">
-                  🎬 Watch Hub (Phase C)
+                  🎬 Watch Hub
+                </Link>
+                <Link role="menuitem" href="/shorts" className="block rounded-lg px-3 py-2 hover:bg-surface-2">
+                  📱 Concept Shorts
                 </Link>
                 {mode === "cloud" ? (
                   <>

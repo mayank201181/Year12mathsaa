@@ -75,6 +75,21 @@ export function EpisodePlayer({
   onEnded?: () => void;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  if (episode.youtubeId) {
+    const embedSrc = `https://www.youtube-nocookie.com/embed/${episode.youtubeId}?playsinline=1&rel=0&modestbranding=1${autoPlay ? "&autoplay=1" : ""}`;
+    return (
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
+        <iframe
+          key={episode.youtubeId}
+          src={embedSrc}
+          title={`Ep ${episode.num}: ${episode.title}`}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          className="h-full w-full border-0"
+        />
+      </div>
+    );
+  }
   return (
     <video
       ref={ref}

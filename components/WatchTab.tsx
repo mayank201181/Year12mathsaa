@@ -5,7 +5,7 @@ import type { Topic } from "@/lib/types";
 import { useStore } from "@/lib/store";
 import { sitcomEpisodeFor } from "@/lib/sitcom";
 import { SUBJECT } from "@/lib/subject";
-import { EpisodePlayer, formatDuration, useWatchedEpisodes } from "./EpisodePlayer";
+import { EpisodePlayer, formatDuration, markEpisodeWatched, useWatchedEpisodes } from "./EpisodePlayer";
 
 export function WatchTab({
   topic,
@@ -47,9 +47,16 @@ export function WatchTab({
                 </p>
               </div>
             </div>
-            <Link href={`/episodes?ep=${episode.num}`} className="btn btn-secondary btn-sm">
-              📺 Binge Playlist
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              {episode.youtubeId && !episodeDone ? (
+                <button type="button" onClick={() => markEpisodeWatched(topic.id)} className="btn btn-secondary btn-sm">
+                  ✓ Mark watched
+                </button>
+              ) : null}
+              <Link href={`/episodes?ep=${episode.num}`} className="btn btn-secondary btn-sm">
+                📺 Binge Playlist
+              </Link>
+            </div>
           </div>
 
           <div className="card overflow-hidden p-1 sm:p-2">
@@ -62,13 +69,18 @@ export function WatchTab({
           <div className="text-3xl" aria-hidden>
             🎬
           </div>
-          <p className="font-bold text-ink">{SUBJECT.sitcomSeriesName}</p>
-          <p className="mx-auto max-w-md text-sm">{SUBJECT.sitcomBlurb}</p>
+          <p className="font-bold text-ink">Video coming soon</p>
+          <p className="mx-auto max-w-md text-sm">
+            The episode for {topic.title} is coming soon — explore the Learn, Cram, and Practise tabs in the meantime.
+          </p>
         </div>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
+          <Link href="/episodes" className="btn btn-secondary btn-sm">
+            📺 All episodes
+          </Link>
           <Link href="/watch" className="btn btn-ghost btn-sm">
             🍿 Watch hub
           </Link>
