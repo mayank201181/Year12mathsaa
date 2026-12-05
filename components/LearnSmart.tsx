@@ -354,7 +354,7 @@ export function LearnSmart({ topic }: { topic: Topic }) {
     { id: "rv-cards", label: "🃏 Flashcards", show: flashcards.length > 0 },
     { id: "rv-tricks", label: "🧩 Memory tricks", show: mnemonics.length > 0 },
     { id: "rv-real", label: `${SUBJECT.icon} Real world`, show: realWorld.length > 0 },
-    { id: "rv-videos", label: "🎬 Videos", show: videos.length > 0 },
+    { id: "rv-videos", label: "🎬 Find videos", show: videos.length > 0 },
   ].filter((n) => n.show);
 
   if (!nav.length) {
@@ -495,7 +495,7 @@ export function LearnSmart({ topic }: { topic: Topic }) {
       ) : null}
 
       {videos.length ? (
-        <Block id="rv-videos" icon="🎬" title="Videos" intro="Hand-picked explainers. They open on YouTube in a new tab.">
+        <Block id="rv-videos" icon="🎬" title="Find more videos on YouTube" intro="Topic searches that open on YouTube in a new tab.">
           <ul className="grid gap-3 sm:grid-cols-2">
             {videos.map((v, i) => (
               <li key={i}>
