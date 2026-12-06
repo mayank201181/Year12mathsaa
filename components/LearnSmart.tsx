@@ -155,27 +155,27 @@ function Flashcards({ cards }: { cards: Flashcard[] }) {
           aria-describedby={hintId}
           onClick={() => setFlipped((f) => !f)}
           onKeyDown={onKey}
-          className="grid cursor-pointer select-none rounded-2xl transition-transform duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none"
+          className="grid grid-cols-1 cursor-pointer select-none rounded-2xl transition-transform duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none"
           style={{ transformStyle: "preserve-3d", transform: flipped ? "rotateY(180deg)" : "none" }}
         >
           <div
-            className="card flex min-h-52 flex-col items-center justify-center p-6 text-center [grid-area:1/1]"
+            className="card flex min-h-52 min-w-0 flex-col items-center justify-center p-6 text-center [grid-area:1/1]"
             style={FACE_STYLE}
             aria-hidden={flipped}
           >
             <div className="text-xs font-black uppercase tracking-wider text-ink-2">Question</div>
-            <Rich text={card.front} className="mt-2 text-lg font-bold sm:text-xl" />
+            <Rich text={card.front} className="mt-2 max-w-full text-lg font-bold sm:text-xl" />
             <div className="mt-3 text-xs text-ink-2" aria-hidden>
               Tap to flip
             </div>
           </div>
           <div
-            className="flex min-h-52 flex-col items-center justify-center rounded-2xl border border-brand/30 bg-brand-soft p-6 text-center [grid-area:1/1]"
+            className="flex min-h-52 min-w-0 flex-col items-center justify-center rounded-2xl border border-brand/30 bg-brand-soft p-6 text-center [grid-area:1/1]"
             style={{ ...FACE_STYLE, transform: "rotateY(180deg)" }}
             aria-hidden={!flipped}
           >
             <div className="text-xs font-black uppercase tracking-wider text-brand">Answer</div>
-            <Rich text={card.back} className="mt-2 text-lg font-semibold sm:text-xl" />
+            <Rich text={card.back} className="mt-2 max-w-full text-lg font-semibold sm:text-xl" />
           </div>
         </div>
       </div>
@@ -382,14 +382,14 @@ export function LearnSmart({ topic }: { topic: Topic }) {
         <Block id="rv-myths" icon="🎯" title="Never Write This ❌ → Write This Instead ✅" intro={`Exact ${SUBJECT.shortName} mark-scheme phrasing — swap vague wording for the precise terminology IB examiners reward.`}>
           <ul className="space-y-3">
             {myths.map((m, i) => (
-              <li key={i} className="card grid overflow-hidden sm:grid-cols-2">
-                <div className="bg-bad-soft p-4">
+              <li key={i} className="card grid min-w-0 grid-cols-1 overflow-hidden sm:grid-cols-2">
+                <div className="min-w-0 bg-bad-soft p-4">
                   <div className="text-xs font-black uppercase tracking-wider text-bad">❌ Never Write This (Loses Marks)</div>
                   <p className="mt-1 line-through decoration-bad/60">
                     <RichInline text={m.wrong} />
                   </p>
                 </div>
-                <div className="bg-good-soft p-4">
+                <div className="min-w-0 bg-good-soft p-4">
                   <div className="text-xs font-black uppercase tracking-wider text-good">✅ Write This Instead (Earns Marks)</div>
                   <p className="mt-1 font-semibold">
                     <RichInline text={m.right} />
@@ -420,9 +420,9 @@ export function LearnSmart({ topic }: { topic: Topic }) {
 
       {formulas.length ? (
         <Block id="rv-formulas" icon={SUBJECT.vaultIcon} title="Key Formulas, Laws & Definitions">
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {formulas.map((f, i) => (
-              <li key={i} className="card p-4">
+              <li key={i} className="card min-w-0 p-4">
                 <div className="text-sm font-bold text-ink-2">
                   <RichInline text={f.name} />
                 </div>
@@ -456,9 +456,9 @@ export function LearnSmart({ topic }: { topic: Topic }) {
 
       {mnemonics.length ? (
         <Block id="rv-tricks" icon="🧩" title="Memory Tricks">
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {mnemonics.map((m, i) => (
-              <li key={i} className="card p-4">
+              <li key={i} className="card min-w-0 p-4">
                 <div className="text-xs font-black uppercase tracking-wider text-brand">
                   <RichInline text={m.topic} />
                 </div>
@@ -476,9 +476,9 @@ export function LearnSmart({ topic }: { topic: Topic }) {
 
       {realWorld.length ? (
         <Block id="rv-real" icon={SUBJECT.icon} title={`${SUBJECT.shortName} in the Real World`}>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {realWorld.map((r, i) => (
-              <li key={i} className="card p-4">
+              <li key={i} className="card min-w-0 p-4">
                 <div className="text-3xl" aria-hidden>
                   {r.emoji ?? "🌍"}
                 </div>
@@ -496,7 +496,7 @@ export function LearnSmart({ topic }: { topic: Topic }) {
 
       {videos.length ? (
         <Block id="rv-videos" icon="🎬" title="Find more videos on YouTube" intro="Topic searches that open on YouTube in a new tab.">
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {videos.map((v, i) => (
               <li key={i}>
                 <a href={v.url} target="_blank" rel="noopener noreferrer" className="card flex min-h-16 items-center gap-3 p-4 hover:bg-surface-2">

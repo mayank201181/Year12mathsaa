@@ -147,6 +147,7 @@ body {
     border: 1px solid var(--line);
     border-radius: 1rem;
     box-shadow: var(--shadow);
+    min-width: 0;
   }
   .btn {
     display: inline-flex;
@@ -242,13 +243,22 @@ body {
   border-radius: 0.6rem;
   padding: 0.6rem 0.9rem;
   font-variant-numeric: tabular-nums;
+  max-width: 100%;
+  overflow-x: auto;
 }
 .rich-calc > div + div { margin-top: 0.35rem; }
-.rich-table-wrap { overflow-x: auto; }
+.rich-table-wrap { overflow-x: auto; max-width: 100%; }
 .rich-table { border-collapse: collapse; min-width: 50%; font-variant-numeric: tabular-nums; }
 .rich-table th, .rich-table td { border: 1px solid var(--line); padding: 0.35rem 0.7rem; text-align: center; }
 .rich-table th { background: var(--surface-2); font-weight: 800; }
 
+.math {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}
 .math math {
   font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
   font-size: 1.12em;
