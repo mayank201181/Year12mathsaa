@@ -1,0 +1,594 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "Inside Out & Upside Down!",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 73.849,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 9.859,
+     "cap": "IB Maths Room A1, Singapore. **Topic 2** turns every graph into algebra — from Paper 1 proofs to **TI-Nspire CX** sketches.",
+     "who": "narr"
+    },
+    {
+     "id": "isha1",
+     "start": 10.139,
+     "end": 25.328,
+     "cap": "**Isha:** Grade my warm-up, Dr Wong! f(2x − 6) stretches by 2 and shifts right 6, f⁻¹(x) means 1/f(x), (3x + 1)/(5 − x) has asymptote 3/5, and I multiplied (2x − 1)/(x + 3) > 1 by (x + 3). Nailed it?",
+     "who": "isha"
+    },
+    {
+     "id": "wong1",
+     "start": 25.608,
+     "end": 32.371,
+     "cap": "**Dr Wong:** Four Topic 2 disasters in one breath, Isha. Zero out of four — literally inside out and upside down.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sig1",
+     "start": 32.651,
+     "end": 42.912,
+     "cap": "**Sigma:** Inside **f** acts **backwards**! Factor **f(2(x − 3))**: stretch **1/2**, right **3**! And **f⁻¹(x)** reflects in **y = x** — NEVER **1/f(x)**!",
+     "who": "sigma"
+    },
+    {
+     "id": "eul1",
+     "start": 43.192,
+     "end": 53.368,
+     "cap": "**Euler:** Rewrite **(3x + 1)/(−x + 5)**: leading ratio **3/(−1) = −3**, so HA **y = −3**! Plus **HL** adds **Vieta**, polynomials, and **oblique asymptotes**!",
+     "who": "euler"
+    },
+    {
+     "id": "nrm1",
+     "start": 53.648,
+     "end": 62.843,
+     "cap": "**Normal:** NEVER multiply an inequality by **(x + 3)** — it flips sign for **x < −3**! Plus **HL** adds **parity**, **|f(x)|**, **f(|x|)**, and **1/f(x)**!",
+     "who": "norm"
+    },
+    {
+     "id": "isha2",
+     "start": 63.123,
+     "end": 66.6,
+     "cap": "**Isha:** Grab the eraser — rebuild every function before my mock!",
+     "who": "isha"
+    },
+    {
+     "id": "title",
+     "start": 66.88,
+     "end": 72.149,
+     "cap": "**PROOF OR CONSEQUENCES** — Episode 3: Inside Out & Upside Down!",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "2A Lines, composites & inverses [SL]",
+   "short": "SL Functions & f⁻¹",
+   "card": true,
+   "start": 73.849,
+   "end": 162.539,
+   "lines": [
+    {
+     "id": "line1",
+     "start": 75.649,
+     "end": 90.327,
+     "cap": "**Dr Wong:** **[SL]** Lines: **m = (y₂ − y₁)/(x₂ − x₁)**; forms **y = mx + c**, **y − y₁ = m(x − x₁)**, **ax + by + d = 0**. **Parallel**: **m₁ = m₂**; **perpendicular**: **m₁m₂ = −1**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "dom1",
+     "start": 90.607,
+     "end": 104.729,
+     "cap": "**Euler:** **[SL]** A **function** gives one output **y** per input **x** (**vertical line test**). Natural **domains**: **1/(x − 3) → x ≠ 3**; **√(5 − x) → x ≤ 5**; **ln(2x + 1) → x > −1/2**.",
+     "who": "euler"
+    },
+    {
+     "id": "comp1",
+     "start": 105.009,
+     "end": 113.095,
+     "cap": "**Isha:** **[SL]** **Composite** **(f ∘ g)(x) = f(g(x))** runs **g** first, then **f**. With **f(x) = (2x + 3)/(x − 1)** and **g(x) = 3x − 2**: **g(2) = 4**, so **(f ∘ g)(2) = f(4) = 11/3**!",
+     "who": "isha"
+    },
+    {
+     "id": "inv1",
+     "start": 113.375,
+     "end": 124.831,
+     "cap": "**Euler:** **[SL]** **Inverse** **f⁻¹** exists iff **f** is **one-to-one (injective)** (**horizontal line test**). Reflecting in **y = x** swaps **(a, b) ↔ (b, a)**, **f(f⁻¹(x)) = x**, and **SWAP & SOLVE — Domain ↔ Range**!",
+     "who": "euler"
+    },
+    {
+     "id": "inv2",
+     "start": 125.111,
+     "end": 138.38,
+     "cap": "**Isha:** **[SL]** Invert **f(x) = (2x + 3)/(x − 1)** (**x ≠ 1**): swap **x = (2y + 3)/(y − 1)** → **y(x − 2) = x + 3** → **f⁻¹(x) = (x + 3)/(x − 2)**, domain **x ≠ 2**!",
+     "who": "isha"
+    },
+    {
+     "id": "trap1",
+     "start": 138.66,
+     "end": 151.609,
+     "cap": "**Dr Wong:** **[SL]** Never confuse **f⁻¹(x)** (inverse) with reciprocal **[f(x)]⁻¹ = 1/f(x)**! Shortcut for **f⁻¹(k)**: solve **f(x) = k** — for **h(x) = 4x − 5**, **4x − 5 = 11 → h⁻¹(11) = 4**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "deep1",
+     "start": 151.889,
+     "end": 161.639,
+     "cap": "**Normal:** **[SL]** Careful: decreasing **f(x) = −x³** meets **f⁻¹** OFF **y = x** at **(1, −1)** and **(−1, 1)**! And hard-to-invert one-to-one functions power modern **cryptography**!",
+     "who": "norm"
+    }
+   ]
+  },
+  {
+   "id": "transforms",
+   "title": "2B Graph transformations & HO-VD [SL]",
+   "short": "SL Transforms",
+   "card": true,
+   "start": 162.539,
+   "end": 229.977,
+   "lines": [
+    {
+     "id": "hovd1",
+     "start": 164.339,
+     "end": 179.571,
+     "cap": "**Dr Wong:** **[SL]** For **y = a f(bx + c) + d**, remember **HO-VD**: **Horizontal Opposite, Vertical Direct**! Outside scales by **|a|** and adds **d**; inside moves **f(x − h)** right **h** and scales width by **1/|b|**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "why1",
+     "start": 179.851,
+     "end": 186.912,
+     "cap": "**Sigma:** **[SL]** Why backwards? To feed old input **x** into **f(bx' + c)**, set **bx' + c = x** → **x' = (x − c)/b** — subtracting **c** and dividing by **b**!",
+     "who": "sigma"
+    },
+    {
+     "id": "para1",
+     "start": 187.192,
+     "end": 198.136,
+     "cap": "**Euler:** **[SL]** Paradox on **y = f(2x − 6) = f(2(x − 3))**: hitting **f(0)** needs **x = 3**. Right **6** then stretch **1/2** (**0 → 6 → 3**) OR stretch **1/2** then right **3** (**0 → 0 → 3**) — **BOTH are right**!",
+     "who": "euler"
+    },
+    {
+     "id": "ex1",
+     "start": 198.416,
+     "end": 208.869,
+     "cap": "**Isha:** **[SL]** Map **f(x)** to **3f(2(x − 3)) + 1**: horizontal stretch **1/2**, right **3**; vertical stretch **3**, up **1**. Track **(4, −2)**: **2x' − 6 = 4 → x' = 5**, **y' = 3(−2) + 1 = −5** → **(5, −5)**!",
+     "who": "isha"
+    },
+    {
+     "id": "ib1",
+     "start": 209.149,
+     "end": 219.752,
+     "cap": "**Dr Wong:** **[SL]** IB wording! Never write 'shift' or 'squish' — write **translation by vector (h, k)** and **stretch parallel to the x-axis with scale factor 1/b** (or y-axis, scale factor **a**), then test one point!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "gdc1",
+     "start": 220.032,
+     "end": 229.077,
+     "cap": "**Normal:** **[SL]** Paper 2 **TI-Nspire CX**: graph **f₁(x)**, use **Menu → 6: Analyze Graph** and **Menu → 4: Window/Zoom**, then sketch with labelled intercepts, extrema, and dashed asymptote equations!",
+     "who": "norm"
+    }
+   ]
+  },
+  {
+   "id": "quadratics",
+   "title": "2C Quadratics, rationals & logs [SL]",
+   "short": "SL Quads & Rationals",
+   "card": true,
+   "start": 229.977,
+   "end": 347.661,
+   "lines": [
+    {
+     "id": "q3f",
+     "start": 231.777,
+     "end": 246.817,
+     "cap": "**Dr Wong:** **[SL]** Three quadratic faces (**a ≠ 0**): **standard** gives **(0, c)** and axis **x = −b/(2a)**; **vertex** **a(x − h)² + k** gives vertex **(h, k)** and range; **factorised** gives roots **p, q**. Completing the square yields height **−Δ/(4a)**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "disc1",
+     "start": 247.097,
+     "end": 261.647,
+     "cap": "**Sigma:** **[SL]** **Discriminant** **Δ = b² − 4ac**: **Δ > 0** gives **2 real roots**, **Δ = 0** gives **1 tangent root**, **Δ < 0** gives **0 real roots**. Always positive needs **BOTH a > 0 AND Δ < 0** — plus test linear **k = 0**!",
+     "who": "sigma"
+    },
+    {
+     "id": "disc2",
+     "start": 261.927,
+     "end": 275.623,
+     "cap": "**Isha:** **[SL]** No real roots for **x² + (k − 1)x + (k + 2) = 0**: set **Δ < 0** → **(k − 1)² − 4(k + 2) < 0** → **k² − 6k − 7 < 0** → **(k − 7)(k + 1) < 0**. Upward parabola gives **−1 < k < 7**!",
+     "who": "isha"
+    },
+    {
+     "id": "rat1",
+     "start": 275.903,
+     "end": 289.108,
+     "cap": "**Euler:** **[SL]** Linear rational **(ax + b)/(cx + d)** (**c ≠ 0, ad ≠ bc**) is a shifted **1/x** hyperbola with two **asymptotes** (unreachable boundary lines): **VA x = −d/c** and **HA y = a/c**. Write full equations!",
+     "who": "euler"
+    },
+    {
+     "id": "rat2",
+     "start": 289.388,
+     "end": 304.193,
+     "cap": "**Isha:** **[SL]** For **(4x − 5)/(2x + 6)**: VA **x = −3**; divide by **x** → **(4 − 5/x)/(2 + 6/x) → 2**, so HA **y = 2**, range **y ≠ 2**. Thin-lens optics **v(u) = fu/(u − f)** hits a VA at **u = f**!",
+     "who": "isha"
+    },
+    {
+     "id": "rat3",
+     "start": 304.473,
+     "end": 314.287,
+     "cap": "**Dr Wong:** **[SL]** Term-order trap! For **(3x + 1)/(5 − x)**, NEVER read **3/5**! Rewrite descending: **(3x + 1)/(−x + 5)** → leading ratio **3/(−1) = −3**, so HA **y = −3**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "exp1",
+     "start": 314.567,
+     "end": 328.881,
+     "cap": "**Normal:** **[SL]** Inverse pair in **y = x**: **y = A e^(kx) + c** has HA **y = c** (like **Newton's Law of Cooling** coffee approaching **T_room**), range **y > c** (**A > 0**); **y = ln(x − h) + k** has VA **x = h**, domain **x > h**!",
+     "who": "norm"
+    },
+    {
+     "id": "exp2",
+     "start": 329.161,
+     "end": 346.761,
+     "cap": "**Isha:** **[SL]** Disguised quadratic: **5e^(2x) − 13e^x − 6 = 0**. Sub **u = e^x > 0**: **(5u + 2)(u − 3) = 0**. Reject **u = −2/5** → **x = ln 3**! For **e^x = 4 − x²**, intersect on **TI-Nspire** to **3 s.f.**!",
+     "who": "isha"
+    }
+   ]
+  },
+  {
+   "id": "polynomials",
+   "title": "2D Polynomials, Vieta & oblique [HL]",
+   "short": "HL Polys & Oblique",
+   "card": true,
+   "start": 347.661,
+   "end": 451.412,
+   "lines": [
+    {
+     "id": "rem1",
+     "start": 349.461,
+     "end": 364.181,
+     "cap": "**Dr Wong:** **[HL]** Division **P(x) = D(x)Q(x) + R(x)** (**deg R < deg D**). **Remainder Theorem**: dividing by **(ax − b)** leaves **P(b/a)**; **Factor Theorem**: factor iff **P(b/a) = 0**. Quadratic divisor leaves linear **Ax + B**, not a constant!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "conj1",
+     "start": 364.461,
+     "end": 375.064,
+     "cap": "**Euler:** **[HL]** **Complex Conjugate Root Theorem**: if real-coefficient **P(x)** has root **z = p + qi** (**q ≠ 0**), its conjugate **p − qi** is also a root — forming real quadratic factor **x² − 2px + (p² + q²)**!",
+     "who": "euler"
+    },
+    {
+     "id": "vie1",
+     "start": 375.344,
+     "end": 390.32,
+     "cap": "**Sigma:** **[HL]** **Vieta's formulas** for **aₙxⁿ + … + a₀ = 0**: **sum = −a_(n−1)/aₙ**, **product = (−1)ⁿ a₀/aₙ**! Hook **Minus, Plus, Minus, Plus**: cubic product is **−d/a**, and missing powers have coeff **0**!",
+     "who": "sigma"
+    },
+    {
+     "id": "vie2",
+     "start": 390.6,
+     "end": 405.981,
+     "cap": "**Isha:** **[HL]** **P(x) = 2x³ + ax² − 5x + b**, factor **(x − 2)**, remainder **−12** by **(x + 1)**: **4a + b = −6** and **a + b = −15** → **a = 3, b = −18**! Vieta: sum **= −3/2**, product **= −(−18)/2 = 9**!",
+     "who": "isha"
+    },
+    {
+     "id": "loq1",
+     "start": 406.261,
+     "end": 416.864,
+     "cap": "**Euler:** **[HL]** **Linear over quadratic** **(ax + b)/(cx² + dx + e)** has HA **y = 0** (0, 1, or 2 VAs). Myth busted: curves **CAN cross** their HA — **(x − 2)/(x² + 1)** crosses **y = 0** at **x = 2**!",
+     "who": "euler"
+    },
+    {
+     "id": "obl1",
+     "start": 417.144,
+     "end": 432.248,
+     "cap": "**Sigma:** **[HL]** **Quadratic over linear** divides into **mx + k + R/(dx + e)**. If **R ≠ 0**, it hugs slanted **oblique asymptote y = mx + k** (like aircraft fuel cost **C(v) = av + b + k/v**)! If **R = 0**, NO asymptote — just a **removable hole**!",
+     "who": "sigma"
+    },
+    {
+     "id": "obl2",
+     "start": 432.528,
+     "end": 450.512,
+     "cap": "**Dr Wong:** **[HL]** **f(x) = (x² − 3x + 6)/(x − 1) = x − 2 + 4/(x − 1)**: VA **x = 1**, oblique **y = x − 2**. **Discriminant range**: **x² − (3 + y)x + (6 + y) = 0** needs **Δ ≥ 0** → **(y + 5)(y − 3) ≥ 0** → **y ≤ −5** or **y ≥ 3**!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "parity",
+   "title": "2E Parity & restricted inverses [HL]",
+   "short": "HL Parity & Branch",
+   "card": true,
+   "start": 451.412,
+   "end": 529.24,
+   "lines": [
+    {
+     "id": "par1",
+     "start": 453.212,
+     "end": 467.356,
+     "cap": "**Euler:** **[HL]** **Parity** (symmetric domain): **Even** if **f(−x) = f(x)** (y-axis mirror: **x², cos x, |x|**); **Odd** if **f(−x) = −f(x)** (**180°** origin rotation: **x³, sin x, 1/x**; **f(0) = 0** if defined). Most like **e^x** are **neither**!",
+     "who": "euler"
+    },
+    {
+     "id": "par2",
+     "start": 467.636,
+     "end": 480.735,
+     "cap": "**Dr Wong:** **[HL]** Proof rule: testing **x = 2** proves nothing (**x³ + x² − 4** matches at **±2** yet is neither)! Always simplify **f(−x)** algebraically: for **f(x) = x³/(x² + 4)**, **f(−x) = −x³/(x² + 4) = −f(x)** → **odd**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "self1",
+     "start": 481.015,
+     "end": 493.132,
+     "cap": "**Normal:** **[HL]** **Self-inverse**: **f⁻¹(x) = f(x)** (or **f(f(x)) = x**), symmetric across **y = x**. Linear rational **(ax + b)/(cx + d)** (**ad ≠ bc**) is self-inverse iff **a + d = 0**!",
+     "who": "norm"
+    },
+    {
+     "id": "rest1",
+     "start": 493.412,
+     "end": 504.591,
+     "cap": "**Sigma:** **[HL]** Quadratics are **many-to-one** and fail the horizontal line test on **ℝ**. Restrict the domain to one **monotonic** (strictly increasing or decreasing) branch stopping at the vertex!",
+     "who": "sigma"
+    },
+    {
+     "id": "rest2",
+     "start": 504.871,
+     "end": 518.46,
+     "cap": "**Isha:** **[HL]** **g(x) = x² − 6x + 5 = (x − 3)² − 4**, vertex **(3, −4)**. Largest **x ≥ k** domain is **x ≥ 3** (range **y ≥ −4**). Swap: **x = (y − 3)² − 4 → y = 3 ± √(x + 4)**!",
+     "who": "isha"
+    },
+    {
+     "id": "rest3",
+     "start": 518.74,
+     "end": 528.34,
+     "cap": "**Dr Wong:** **[HL]** Lock the sign! Range of **g⁻¹** MUST match domain **y ≥ 3**, so pick **plus**: **g⁻¹(x) = 3 + √(x + 4)** for **x ≥ −4**! (For **x ≤ 3**, pick **3 − √(x + 4)**!)",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "modulus",
+   "title": "2F |f(x)|, 1/f(x) & inequalities [HL]",
+   "short": "HL |f|, 1/f & Ineqs",
+   "card": true,
+   "start": 529.24,
+   "end": 624.095,
+   "lines": [
+    {
+     "id": "mod1",
+     "start": 531.04,
+     "end": 542.795,
+     "cap": "**Euler:** **[HL]** On **f(x) = x² − 2x − 3 = (x − 3)(x + 1)**, **y = |f(x)|** keeps **f(x) ≥ 0** and reflects the negative loop upward (like an audio **full-wave rectifier**!), turning roots **−1, 3** into sharp **cusps**!",
+     "who": "euler"
+    },
+    {
+     "id": "mod2",
+     "start": 543.075,
+     "end": 556.771,
+     "cap": "**Isha:** **[HL]** Contrast **y = f(|x|)**: erase **x < 0** and mirror **x ≥ 0** across the y-axis! Always **even**: root **−1** vanishes, **3** mirrors to **−3** (roots **±3**), and **(0, −3)** becomes a y-axis cusp!",
+     "who": "isha"
+    },
+    {
+     "id": "rec1",
+     "start": 557.051,
+     "end": 571.472,
+     "cap": "**Sigma:** **[HL]** Sketch **y = 1/f(x)** with **Z-A-I-E**: **Z**eros → VAs; **A**symptotes invert (HA **c → 1/c**); **I**nvariants at **y = ±1**; **E**xtrema flip max ↔ min at **(a, 1/b)** — **SAME sign**: min **(a, −2)** → **max (a, −1/2)**!",
+     "who": "sigma"
+    },
+    {
+     "id": "sq1",
+     "start": 571.752,
+     "end": 584.083,
+     "cap": "**Dr Wong:** **[HL]** For **y = [f(x)]²** (**≥ 0**): **0, 1** stay fixed; **(0, 1)** shrinks, **> 1** grows. Crucial: simple zeros become **smooth tangent minima** on the x-axis — NEVER sharp corners!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "ineq1",
+     "start": 584.363,
+     "end": 596.821,
+     "cap": "**Normal:** **[HL]** Rational inequality **(2x − 1)/(x + 3) > 1**: NEVER multiply by **(x + 3)** (sign flips when **x < −3**)! Subtract **1** into one fraction: **(x − 4)/(x + 3) > 0**!",
+     "who": "norm"
+    },
+    {
+     "id": "ineq2",
+     "start": 597.101,
+     "end": 607.043,
+     "cap": "**Isha:** **[HL]** Criticals **x = −3** (denominator zero — always excluded!) and **x = 4**. Sign chart (**+ | − | +**) gives **x < −3** or **x > 4**!",
+     "who": "isha"
+    },
+    {
+     "id": "modin",
+     "start": 607.323,
+     "end": 623.195,
+     "cap": "**Dr Wong:** **[HL]** **Modulus**: **|A| < B ⇔ −B < A < B** (**B > 0**); **|A| < |B| ⇔ A² < B²**. For **|2x − 5| < x + 1**, solve **−x − 1 < 2x − 5 < x + 1** → **4/3 < x < 6**! Always check **B ≥ 0** after squaring!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 624.095,
+   "end": 701.672,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 625.895,
+     "end": 632.785,
+     "cap": "**Dr Wong:** Four Topic 2 memory hooks and six Paper 1 and 2 IB examiner traps — keep every curve right side up.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "hooks",
+     "start": 633.065,
+     "end": 645.801,
+     "cap": "**Isha:** **HO-VD** (Horizontal Opposite, Vertical Direct)! **SWAP & SOLVE** (Domain ↔ Range)! **[HL] Minus, Plus, Minus, Plus** for Vieta! And **[HL] Z-A-I-E** for **1/f(x)**!",
+     "who": "isha"
+    },
+    {
+     "id": "t1",
+     "start": 646.081,
+     "end": 655.468,
+     "cap": "**Dr Wong:** Trap 1: Writing 'shift' or 'squish' instead of **translation by vector (h, k)** and **stretch parallel to the axis**, or confusing **f⁻¹(x)** with **1/f(x)**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t2",
+     "start": 655.748,
+     "end": 664.388,
+     "cap": "**Euler:** Trap 2: Omitting **x = / y =** on asymptote equations, misreading **(3x + 1)/(5 − x)** as **3/5** instead of **−3**, or sketching unlabelled **TI-Nspire** graphs!",
+     "who": "euler"
+    },
+    {
+     "id": "t3",
+     "start": 664.668,
+     "end": 672.775,
+     "cap": "**Sigma:** Trap 3: Forgetting **a > 0** with **Δ < 0** for always-positive quadratics, skipping **k = 0**, or keeping **e^x ≤ 0** and invalid log roots!",
+     "who": "sigma"
+    },
+    {
+     "id": "t4",
+     "start": 673.055,
+     "end": 681.673,
+     "cap": "**Isha:** Trap 4 **[HL]**: Forgetting domain of **f⁻¹**, wrong **±** sign on a restricted quadratic inverse, or testing **x = 2** instead of proving parity!",
+     "who": "isha"
+    },
+    {
+     "id": "t5",
+     "start": 681.953,
+     "end": 691.383,
+     "cap": "**Dr Wong:** Trap 5 **[HL]**: Assuming a quadratic-divisor remainder is constant **R** instead of linear **Ax + B**, or using **+d/a** instead of **−d/a** in cubic Vieta!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t6",
+     "start": 691.663,
+     "end": 700.772,
+     "cap": "**Normal:** Trap 6 **[HL]**: Drawing sharp corners on **[f(x)]²**, multiplying an inequality by a variable denominator, or skipping **B ≥ 0** and denominator exclusions!",
+     "who": "norm"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 701.672,
+   "end": 832.397,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 703.472,
+     "end": 708.912,
+     "cap": "**Isha:** Five rapid Topic 2 questions! Say each answer out loud before the timer closes.",
+     "who": "isha"
+    },
+    {
+     "id": "q1",
+     "start": 709.192,
+     "end": 714.867,
+     "cap": "**Euler:** Question 1 **[SL]**: Factor inside **y = f(2x − 6)** and state the horizontal transformation sequence.",
+     "who": "euler"
+    },
+    {
+     "id": "a1",
+     "start": 719.147,
+     "end": 724.267,
+     "cap": "**Euler:** **f(2(x − 3))**: horizontal stretch scale factor **1/2**, then translation **3** units right (or right **6**, then stretch **1/2**)!",
+     "who": "euler"
+    },
+    {
+     "id": "q2",
+     "start": 724.547,
+     "end": 730.115,
+     "cap": "**Sigma:** Question 2 **[SL]**: State both asymptote equations of **f(x) = (6x − 1)/(3 − 2x)**.",
+     "who": "sigma"
+    },
+    {
+     "id": "a2",
+     "start": 734.395,
+     "end": 738.981,
+     "cap": "**Sigma:** Vertical asymptote **x = 3/2** (from **−2x + 3 = 0**) and horizontal asymptote **y = −3** (**6/(−2)**)!",
+     "who": "sigma"
+    },
+    {
+     "id": "q3",
+     "start": 739.261,
+     "end": 749.459,
+     "cap": "**Dr Wong:** Question 3 **[SL]**: Find **k** so **2x² − 12x + k = 0** has one repeated root, and name both conditions for **ax² + bx + c > 0** for all **x**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "a3",
+     "start": 753.739,
+     "end": 761.568,
+     "cap": "**Dr Wong:** **Δ = 144 − 8k = 0 → k = 18**! Always positive needs BOTH **a > 0** AND **Δ < 0**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "q4",
+     "start": 761.848,
+     "end": 771.171,
+     "cap": "**Isha:** Question 4 **[HL]**: For **3x³ − 12x² + 7x + 15 = 0**, find **(α + β + γ) + αβγ** via Vieta.",
+     "who": "isha"
+    },
+    {
+     "id": "a4",
+     "start": 775.451,
+     "end": 779.163,
+     "cap": "**Dr Wong:** Sum **= −(−12)/3 = 4**, product **= −15/3 = −5** → **4 + (−5) = −1**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "q5",
+     "start": 779.443,
+     "end": 789.96,
+     "cap": "**Normal:** Question 5 **[HL]**: For **f(x) = x² − 2x − 3**, compare the x-intercepts of **|f(x)|** vs **f(|x|)**, and give the image of minimum **(a, −2)** on **1/f(x)**.",
+     "who": "norm"
+    },
+    {
+     "id": "a5",
+     "start": 794.24,
+     "end": 803.093,
+     "cap": "**Normal:** **|f(x)|** keeps **x = −1, 3** (cusps); **f(|x|)** gives **x = ±3**; negative min **(a, −2)** flips to negative **max (a, −1/2)**!",
+     "who": "norm"
+    },
+    {
+     "id": "outro",
+     "start": 803.373,
+     "end": 811.992,
+     "cap": "**Dr Wong:** Right side up and airtight. Now open **Practise** for the Quick check, flashcards, drills, and AI-marked IB exam questions!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sting1",
+     "start": 812.272,
+     "end": 820.293,
+     "cap": "**Euler:** Five out of five, Isha! Welcome to the **HO-VD & Asymptote Honours List** — every inverse swapped, every denominator guarded!",
+     "who": "euler"
+    },
+    {
+     "id": "sting2",
+     "start": 820.573,
+     "end": 831.197,
+     "cap": "**Isha:** YES! Celebrate on **f(2x − 6)** by stretching by 2 and right 6 — WAIT, **stretch by 1/2**, **right 3**, and NEVER multiply by **(x + 3)**!",
+     "who": "isha"
+    }
+   ]
+  }
+ ],
+ "total": 832.397
+}

@@ -1,0 +1,570 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "Skewed Expectations!",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 69.476,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 9.987,
+     "cap": "IB Maths Room A1, Singapore. **Topic 3B** is **HL-only** (AHL 3.12–3.18) — turning 3D geometry into exact vector algebra.",
+     "who": "narr"
+    },
+    {
+     "id": "isha1",
+     "start": 10.267,
+     "end": 24.56,
+     "cap": "**Isha:** Grade my HL warm-up, Dr Wong! Non-parallel 3D lines meet with one λ, skip the minus on **j**, halve **AB × AC** for triangle area, and line–plane uses cosine. Easy 7?",
+     "who": "isha"
+    },
+    {
+     "id": "wong1",
+     "start": 24.84,
+     "end": 31.603,
+     "cap": "**Dr Wong:** Four classic Higher Level vector disasters in one breath, Isha. Zero out of four before Paper 1 starts.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "eul1",
+     "start": 31.883,
+     "end": 41.419,
+     "cap": "**Euler:** Cosine between line **b** and plane normal **n** gives **θ**, the angle with the **normal**! Acute line–plane angle is **α = 90° − θ** — use **arcsin**, NOT arccos!",
+     "who": "euler"
+    },
+    {
+     "id": "sig1",
+     "start": 41.699,
+     "end": 50.68,
+     "cap": "**Sigma:** Keep the **minus sign** on the **j cofactor** of **u × v**, dot-check your answer, and **NEVER** rescale **AB × AC** before taking an area!",
+     "who": "sigma"
+    },
+    {
+     "id": "nrm1",
+     "start": 50.96,
+     "end": 59.152,
+     "cap": "**Normal:** Non-parallel 3D lines are usually **skew** — use **λ and μ** and check z! Plus **3-plane sheaves**, **prisms**, and **shortest distances**!",
+     "who": "norm"
+    },
+    {
+     "id": "isha2",
+     "start": 59.432,
+     "end": 62.76,
+     "cap": "**Isha:** Wipe the whiteboard before my Paper 1, 2, and 3 mock!",
+     "who": "isha"
+    },
+    {
+     "id": "title",
+     "start": 63.04,
+     "end": 67.776,
+     "cap": "**PROOF OR CONSEQUENCES** — Episode 5: Skewed Expectations!",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "vectors",
+   "title": "3B Vectors & dot product [HL]",
+   "short": "HL Vectors & Dot",
+   "card": true,
+   "start": 69.476,
+   "end": 178.136,
+   "lines": [
+    {
+     "id": "drone",
+     "start": 71.276,
+     "end": 81.452,
+     "cap": "**Euler:** **[HL]** Drones fly from O(0,0,0) to **A(2, 2, −1)** and **B(−2, 3, 2)**. **|OA|² = 9**, **|OB|² = 17**, **|AB|² = 26 = 9 + 17** — right angle at O since **2(−2) + 2(3) + (−1)(2) = 0**!",
+     "who": "euler"
+    },
+    {
+     "id": "unit",
+     "start": 81.732,
+     "end": 99.204,
+     "cap": "**Dr Wong:** **[HL]** **Position vector** **a = OA** starts at O; **displacement** **AB = b − a** is head minus tail. **Magnitude** (length) **|v| = √(v₁² + v₂² + v₃²)**; **unit vector** **v̂ = v / |v|** has length 1. Quadruples: **(1,2,2)→3**, **(2,3,6)→7**, **(1,4,8)→9**, **(3,4,12)→13**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "collin",
+     "start": 99.484,
+     "end": 113.436,
+     "cap": "**Normal:** **[HL]** Parallel iff **u = kv**. Points are **collinear** (on one line) iff **AB = kAC** AND they **share a point**! Ratio **m : n** gives **(na + mb)/(m + n)**; midpoint **(a + b)/2**; centroid **(a + b + c)/3**.",
+     "who": "norm"
+    },
+    {
+     "id": "dot",
+     "start": 113.716,
+     "end": 128.457,
+     "cap": "**Sigma:** **[HL]** The **scalar (dot) product** outputs a **number**: **v · w = v₁w₁ + v₂w₂ + v₃w₃ = |v||w| cos θ** (tail-to-tail!). **v · v = |v|²**; **v ⊥ w ⇔ v · w = 0**; **|v · w| ≤ |v||w|** (Cauchy–Schwarz); NO cancellation law!",
+     "who": "sigma"
+    },
+    {
+     "id": "ex1",
+     "start": 128.737,
+     "end": 143.116,
+     "cap": "**Isha:** **[HL]** **A(1, −1, 2)**, **B(3, 1, 1)**, **C(k, 2, 4)**: **AB = (2, 2, −1)** has **|AB| = 3**, unit vector **(2/3, 2/3, −1/3)**. **AC = (k − 1, 3, 2)**; **AB · AC = 2k + 2 = 0 → k = −1**!",
+     "who": "isha"
+    },
+    {
+     "id": "ex2",
+     "start": 143.396,
+     "end": 154.553,
+     "cap": "**Euler:** **[HL]** **p = (1, 2, 2)**, **q = (2, −1, 2)**: **p · q = 4**, **|p| = |q| = 3 → cos θ = 4/9 → 63.6°**! For angle at vertex B of △ABC, use **BA** and **BC** pointing **OUT** of B!",
+     "who": "euler"
+    },
+    {
+     "id": "rhomb",
+     "start": 154.833,
+     "end": 168.849,
+     "cap": "**Dr Wong:** **[HL]** Rhombus proof: sides **OA = a**, **OC = c** with **|a| = |c|**. Diagonals **a + c** and **a − c** give **(a + c) · (a − c) = |a|² − |c|² = 0**. Both are non-zero, so diagonals are **perpendicular**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "gdc",
+     "start": 169.129,
+     "end": 177.236,
+     "cap": "**Normal:** **[HL]** On **TI-Nspire CX**, use **dotP(u, v)**, **norm(u)**, and **unitV(u)** — powering **Marina Bay Sands** and **Jewel Changi** 3D space-frame roofs!",
+     "who": "norm"
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "title": "3B 3D lines & skew test [HL]",
+   "short": "HL Lines & Skew",
+   "card": true,
+   "start": 178.136,
+   "end": 275.105,
+   "lines": [
+    {
+     "id": "forms",
+     "start": 179.936,
+     "end": 193.696,
+     "cap": "**Dr Wong:** **[HL]** **ax + by + cz = d** is a **plane**, NEVER a 3D line! Write a line as **vector** **r = a + λb** (always keep **r =**!), **parametric**, or **Cartesian** **(x − a₁)/b₁ = (y − a₂)/b₂ = (z − a₃)/b₃**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "cart",
+     "start": 193.976,
+     "end": 208.568,
+     "cap": "**Isha:** **[HL]** Cartesian traps: if **b₁ = 0**, write **x = 5** separately — never divide by zero! Rewrite **(2x − 4)/3 = (5 − y)/2 = z** with **+1** coefficients for direction **(3, −4, 2)**. **P(8, −5, 17)** lies on **(x − 2)/3 = (y + 1)/(−2) = (z − 5)/6** at **λ = 2**!",
+     "who": "isha"
+    },
+    {
+     "id": "skew",
+     "start": 208.848,
+     "end": 217.787,
+     "cap": "**Euler:** **[HL]** A floor edge and back vertical wall edge never meet and are not parallel! Two 3D lines have **4** cases: **coincident**, **parallel and distinct**, **intersecting**, or **skew** (non-parallel, non-intersecting)!",
+     "who": "euler"
+    },
+    {
+     "id": "hook",
+     "start": 218.067,
+     "end": 226.813,
+     "cap": "**Sigma:** **[HL]** Hook: **Two Lines, Two Letters, Three Checks**! Compare directions **b₁, b₂** first. If non-parallel, use distinct **λ** and **μ**, solve **x** and **y**, then ALWAYS check **z**!",
+     "who": "sigma"
+    },
+    {
+     "id": "exint",
+     "start": 227.093,
+     "end": 238.741,
+     "cap": "**Isha:** **[HL]** **L₁: (1, 2, 0) + λ(2, −1, 3)**, **L₂: (4, 0, 5) + μ(1, −1, 2)**. Non-parallel! Solving x and y gives **λ = 1, μ = −1**. Check z: **3(1) = 3** and **5 + 2(−1) = 3 ✓** → meet at **(3, 1, 3)**!",
+     "who": "isha"
+    },
+    {
+     "id": "ang",
+     "start": 239.021,
+     "end": 251.608,
+     "cap": "**Dr Wong:** **[HL]** **Acute angle θ** between ANY two 3D lines — even **skew** — uses directions only: **cos θ = |b₁ · b₂| / (|b₁||b₂|)**. Skew lines are **perpendicular** whenever **b₁ · b₂ = 0**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "kin",
+     "start": 251.888,
+     "end": 265.307,
+     "cap": "**Normal:** **[HL]** Constant-velocity kinematics (**TCAS** aviation): **r(t) = r₀ + tv** (speed **|v|**). Crossing paths allow **t₁ ≠ t₂**; **collision** needs **t₁ = t₂** — drones **(0,1,2) + t(3,2,1)** and **(3,10,−1) + t(2,−1,2)** collide at **t = 3 s**, **(9, 7, 5)**!",
+     "who": "norm"
+    },
+    {
+     "id": "close",
+     "start": 265.587,
+     "end": 274.205,
+     "cap": "**Sigma:** **[HL]** For **closest approach**, solve relative displacement perpendicular to relative velocity: **(r₂(t) − r₁(t)) · (v₂ − v₁) = 0** — faster than differentiating a square root!",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "cross",
+   "title": "3B Cross product & planes [HL]",
+   "short": "HL Cross & Planes",
+   "card": true,
+   "start": 275.105,
+   "end": 377.472,
+   "lines": [
+    {
+     "id": "def",
+     "start": 276.905,
+     "end": 288.105,
+     "cap": "**Euler:** **[HL]** The **vector (cross) product** **v × w** outputs a **3D vector** perpendicular to both **v** and **w** (right-hand rule), with magnitude **|v × w| = |v||w| sin θ** — parallelogram area!",
+     "who": "euler"
+    },
+    {
+     "id": "form",
+     "start": 288.385,
+     "end": 300.097,
+     "cap": "**Sigma:** **[HL]** **v × w = (v₂w₃ − v₃w₂, v₃w₁ − v₁w₃, v₁w₂ − v₂w₁)** — determinant signs **+ − +**, NEVER drop minus on **j**! **Anti-commutative** (**w × v = −(v × w)**); parallel iff **v × w = 0**; GDC: **crossP**!",
+     "who": "sigma"
+    },
+    {
+     "id": "exarea",
+     "start": 300.377,
+     "end": 311.599,
+     "cap": "**Isha:** **[HL]** **(2, −1, 3) × (1, 4, −2) = (−10, 7, 9)**! Dot check: **−20 − 7 + 27 = 0 ✓**, **−10 + 28 − 18 = 0 ✓**! **△OAB area = ½|u × v| = ½√230**!",
+     "who": "isha"
+    },
+    {
+     "id": "scale",
+     "start": 311.879,
+     "end": 324.039,
+     "cap": "**Dr Wong:** **[HL]** Exam rule: rescale a cross product freely for a plane's **normal**, NEVER for an **area**! Simplifying **AB × AC = (2, 4, 4)** to **(1, 2, 2)** halves triangle area from **3** to **1.5**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "planes",
+     "start": 324.319,
+     "end": 334.729,
+     "cap": "**Euler:** **[HL]** Three forms of **plane Π**: **Vector** **r = a + λb + μc**, **Normal** **r · n = a · n** (**n** perpendicular to Π), and **Cartesian** **ax + by + cz = d** — read **n = (a, b, c)** straight off!",
+     "who": "euler"
+    },
+    {
+     "id": "explane",
+     "start": 335.009,
+     "end": 349.559,
+     "cap": "**Isha:** **[HL]** Hook: **Cross to Normal, Dot to d**! Through **A(1, 2, −1)**, **B(3, 1, 0)**, **C(2, 4, 1)**: **AB × AC = (−4, −3, 5) → (4, 3, −5)**; **d = 4 + 6 + 5 = 15** → **4x + 3y − 5z = 15** (check B, C ✓)!",
+     "who": "isha"
+    },
+    {
+     "id": "spec",
+     "start": 349.839,
+     "end": 364.409,
+     "cap": "**Dr Wong:** **[HL]** Line + external point P: cross **b × AP**. Two **parallel** lines: never **b × b = 0** — cross **b × (a₂ − a₁)**! Convert Cartesian to vector form by setting **y = λ, z = μ**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "triple",
+     "start": 364.689,
+     "end": 376.572,
+     "cap": "**Normal:** **[HL]** Cross products drive 3D game **shaders** and robotic **torque τ = r × F**. Scalar triple product **|u · (v × w)|** is parallelepiped volume — **0** iff vectors are **coplanar** (in one plane)!",
+     "who": "norm"
+    }
+   ]
+  },
+  {
+   "id": "angles",
+   "title": "3B Angles & 3 planes [HL]",
+   "short": "HL Angles & 3 Planes",
+   "card": true,
+   "start": 377.472,
+   "end": 482.143,
+   "lines": [
+    {
+     "id": "lpint",
+     "start": 379.272,
+     "end": 391.261,
+     "cap": "**Dr Wong:** **[HL]** Sub parametric line **r = a + λb** into **ax + by + cz = d**: unique **λ** → **pierces at 1 point**; **0λ = k ≠ 0** → **parallel and distinct**; **0λ = 0** → **lies inside Π**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "trap",
+     "start": 391.541,
+     "end": 402.976,
+     "cap": "**Euler:** **[HL]** #1 angle trap! Laser **b** hits mirror **Π** (normal **n**). **arccos(|b · n|/(|b||n|)) = 70°** is **θ** with the **normal**! Mirror angle is **α = 90° − 70° = 20°**, so **sin α = |b · n|/(|b||n|)**!",
+     "who": "euler"
+    },
+    {
+     "id": "hook",
+     "start": 403.256,
+     "end": 417.229,
+     "cap": "**Sigma:** **[HL]** Hook: **Same-Kind = COSINE; Line-to-Plane = SINE**! Line–line and plane–plane use **arccos**; line–plane mixes direction with normal, so **arcsin**! Keep **| · |** for acute and check **degrees vs radians**!",
+     "who": "sigma"
+    },
+    {
+     "id": "exlp",
+     "start": 417.509,
+     "end": 429.349,
+     "cap": "**Isha:** **[HL]** **L: (1, 0, 2) + λ(2, −1, 2)** meets **Π: 2x + 3y + 6z = 27** at **13λ = 13 → λ = 1**, **I(3, −1, 4)**. **b · n = 13**, **|b| = 3**, **|n| = 7** → **sin α = 13/21 → 38.2°**!",
+     "who": "isha"
+    },
+    {
+     "id": "pp",
+     "start": 429.629,
+     "end": 440.339,
+     "cap": "**Euler:** **[HL]** Two planes' **acute dihedral angle** (angle between planes) uses **cos φ = |n₁ · n₂|/(|n₁||n₂|)**. Their intersection line has direction **b = n₁ × n₂** — or TI-Nspire **rref** on Paper 2!",
+     "who": "euler"
+    },
+    {
+     "id": "expp",
+     "start": 440.619,
+     "end": 452.715,
+     "cap": "**Isha:** **[HL]** **Π₁: x + 2y − z = 4**, **Π₂: 2x − y + z = 3**: **b = n₁ × n₂ = (1, −3, −5)**; **z = 0 → (2, 1, 0)**, so **r = (2, 1, 0) + λ(1, −3, −5)**. **cos φ = 1/6 → 80.4°**!",
+     "who": "isha"
+    },
+    {
+     "id": "three1",
+     "start": 452.995,
+     "end": 467.075,
+     "cap": "**Dr Wong:** **[HL]** Three planes form a 3×3 system. **det(A) ≠ 0** → **unique point** (room corner). Infinite solutions → **sheaf of planes** (open-book spine along 1 line, **[0 0 0 | 0]**) or **coincident** planes.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "three2",
+     "start": 467.355,
+     "end": 481.243,
+     "cap": "**Normal:** **[HL]** Inconsistent **[0 0 0 | k] (k ≠ 0)** → **triangular prism** (no two normals parallel) or **parallel planes** (proportional normals). NEVER stop at **det(A) = 0** — row-reduce AND check normal ratios!",
+     "who": "norm"
+    }
+   ]
+  },
+  {
+   "id": "distances",
+   "title": "3B Shortest distances [HL]",
+   "short": "HL Shortest Dist",
+   "card": true,
+   "start": 482.143,
+   "end": 573.925,
+   "lines": [
+    {
+     "id": "ptpl",
+     "start": 483.943,
+     "end": 496.956,
+     "cap": "**Euler:** **[HL]** Shortest distance from **P(x₀, y₀, z₀)** to **ax + by + cz = d**: **D = |ax₀ + by₀ + cz₀ − d| / |n|**. For **P(5, 2, −1)** to **2x + y − 2z = 5**: **D = |10 + 2 + 2 − 5|/3 = 3** — ALWAYS divide by **|n|**!",
+     "who": "euler"
+    },
+    {
+     "id": "refl",
+     "start": 497.236,
+     "end": 510.185,
+     "cap": "**Isha:** **[HL]** For **foot of perpendicular F** (closest point on Π) and **reflection P'**, sub **r = (5, 2, −1) + t(2, 1, −2)** into Π: **14 + 9t = 5 → t = −1 → F(3, 1, 1)**. Double the step: **OP' = 2OF − OP = (1, 0, 3)**!",
+     "who": "isha"
+    },
+    {
+     "id": "parpl",
+     "start": 510.465,
+     "end": 527.297,
+     "cap": "**Dr Wong:** **[HL]** **Parallel planes** (crystal **Miller indices**!) use **D = |d₁ − d₂| / |n|** ONLY with identical **(a, b, c)**! Halve **4x − 2y + 4z = 16** to **2x − y + 2z = 8** against **= 5**: **D = |8 − 5|/3 = 1**, NOT **11/3**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "ptln",
+     "start": 527.577,
+     "end": 539.289,
+     "cap": "**Sigma:** **[HL]** **Point P to line r = a + λb**: solve **PF · b = 0** for foot **F** (best when F or reflection is asked), OR use the area one-liner **D = |AP × b| / |b|**!",
+     "who": "sigma"
+    },
+    {
+     "id": "skewd",
+     "start": 539.569,
+     "end": 550.876,
+     "cap": "**Normal:** **[HL]** **Skew lines** shortest distance projects **a₂ − a₁** onto unit common normal **b₁ × b₂**: **D = |(a₂ − a₁) · (b₁ × b₂)| / |b₁ × b₂|** (or solve **PQ · b₁ = 0** and **PQ · b₂ = 0**)!",
+     "who": "norm"
+    },
+    {
+     "id": "parln",
+     "start": 551.156,
+     "end": 563.807,
+     "cap": "**Dr Wong:** **[HL]** Parallel-line trap: NEVER use the skew formula — **b × b = 0** gives **0/0**! Treat **a₂** as a point and use **D = |(a₂ − a₁) × b| / |b|**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "wrap",
+     "start": 564.087,
+     "end": 573.025,
+     "cap": "**Euler:** **[HL]** Dot products measure angles, cross products build normals and areas, and unit-normal projections nail every 3D distance across Papers 1, 2, and 3!",
+     "who": "euler"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 573.925,
+   "end": 645.913,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 575.725,
+     "end": 582.829,
+     "cap": "**Dr Wong:** Three Topic 3B HL memory hooks and six IB examiner traps — protect every vector mark.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "hooks",
+     "start": 583.109,
+     "end": 591.109,
+     "cap": "**Isha:** **Two Lines, Two Letters, Three Checks**! **Cross to Normal, Dot to d**! And **Same-Kind = COSINE; Line-to-Plane = SINE**!",
+     "who": "isha"
+    },
+    {
+     "id": "t1",
+     "start": 591.389,
+     "end": 598.728,
+     "cap": "**Sigma:** Trap 1: Dropping the **minus sign on the j cofactor** in **u × v** — always dot-check **u · n = 0** and **v · n = 0**!",
+     "who": "sigma"
+    },
+    {
+     "id": "t2",
+     "start": 599.008,
+     "end": 608.437,
+     "cap": "**Euler:** Trap 2: Using **arccos** for a **line–plane angle** instead of **arcsin**, or dropping **| · |** and leaving an obtuse angle like **124°** instead of **56°**!",
+     "who": "euler"
+    },
+    {
+     "id": "t3",
+     "start": 608.717,
+     "end": 616.632,
+     "cap": "**Dr Wong:** Trap 3: Omitting **r =** in vector line or plane equations, or writing coordinates **(3, 1, −2)** when asked for a **position vector**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t4",
+     "start": 616.912,
+     "end": 624.208,
+     "cap": "**Isha:** Trap 4: Rescaling **AB × AC** before **triangle area**, using one **λ** on two lines, or skipping the **z-check** for skew lines!",
+     "who": "isha"
+    },
+    {
+     "id": "t5",
+     "start": 624.488,
+     "end": 634.003,
+     "cap": "**Normal:** Trap 5: Forgetting to divide by **|n|** in point-to-plane distance, skipping normal matching for parallel planes, or stopping at foot **F** instead of **OP' = 2OF − OP**!",
+     "who": "norm"
+    },
+    {
+     "id": "t6",
+     "start": 634.283,
+     "end": 645.013,
+     "cap": "**Dr Wong:** Trap 6: Stopping at **det(A) = 0** without classifying **sheaf** vs **prism**, confusing **speed |v|** with **velocity v**, or rounding early before **3 s.f.**!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 645.913,
+   "end": 787.988,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 647.713,
+     "end": 654.22,
+     "cap": "**Isha:** Five rapid Topic 3B HL questions! Say each answer out loud before the timer closes.",
+     "who": "isha"
+    },
+    {
+     "id": "q1",
+     "start": 654.5,
+     "end": 663.183,
+     "cap": "**Dr Wong:** Question 1 **[HL]**: Unit vector of **(2, 2, −1)**, and integer **k** so **(3, −2, 4) ⊥ (2, k, 1)**?",
+     "who": "dr_wong"
+    },
+    {
+     "id": "a1",
+     "start": 667.463,
+     "end": 675.249,
+     "cap": "**Dr Wong:** **(2/3, 2/3, −1/3)** (length 3), and **k = 5** from **6 − 2k + 4 = 0**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "q2",
+     "start": 675.529,
+     "end": 682.527,
+     "cap": "**Normal:** Question 2 **[HL]**: How do you test non-parallel 3D lines for **intersecting vs skew**, and why does one **λ** fail?",
+     "who": "norm"
+    },
+    {
+     "id": "a2",
+     "start": 686.807,
+     "end": 693.911,
+     "cap": "**Normal:** Use **λ and μ**, solve two equations, and **check the 3rd**! One **λ** tests only simultaneous **collision**!",
+     "who": "norm"
+    },
+    {
+     "id": "q3",
+     "start": 694.191,
+     "end": 703.705,
+     "cap": "**Sigma:** Question 3 **[HL]**: Parallelogram area of **(2, −1, 0)** and **(0, 1, −1)**, and why never simplify **u × v** first?",
+     "who": "sigma"
+    },
+    {
+     "id": "a3",
+     "start": 707.985,
+     "end": 712.871,
+     "cap": "**Sigma:** **3**! **u × v = (1, 2, 2)** has length **3** — rescaling corrupts the magnitude and area!",
+     "who": "sigma"
+    },
+    {
+     "id": "q4",
+     "start": 713.151,
+     "end": 722.985,
+     "cap": "**Euler:** Question 4 **[HL]**: Exact **sin α** between line dir **(2, −1, 2)** and plane **2x + 3y + 6z = 27**, and why **arcsin**?",
+     "who": "euler"
+    },
+    {
+     "id": "a4",
+     "start": 727.265,
+     "end": 735.073,
+     "cap": "**Euler:** **sin α = 13/21** (**38.2°**)! **arccos** gives angle **θ** with the **normal**, and **α = 90° − θ**!",
+     "who": "euler"
+    },
+    {
+     "id": "q5",
+     "start": 735.353,
+     "end": 746.489,
+     "cap": "**Isha:** Question 5 **[HL]**: Distance between **2x − y + 2z = 5** and **4x − 2y + 4z = 16**, plus reflection **OP'** from foot **F**?",
+     "who": "isha"
+    },
+    {
+     "id": "a5",
+     "start": 750.769,
+     "end": 758.471,
+     "cap": "**Dr Wong:** **D = 1** (halve to **= 8**, **|8 − 5|/3 = 1**), and **OP' = 2OF − OP**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "outro",
+     "start": 758.751,
+     "end": 767.625,
+     "cap": "**Dr Wong:** Airtight 3D geometry. Now open **Practise** for the Quick check, flashcards, drills, and AI-marked IB exam questions!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sting1",
+     "start": 767.905,
+     "end": 777.121,
+     "cap": "**Euler:** Five out of five, Isha! Welcome to the **Normal & Skew Club** — every **j cofactor** signed, every **z-check** done, and every line–plane on **arcsin**!",
+     "who": "euler"
+    },
+    {
+     "id": "sting2",
+     "start": 777.401,
+     "end": 786.788,
+     "cap": "**Isha:** YES! Let me grab arccos for that laser mirror — WAIT, **line-to-plane is SINE**, **distinct λ and μ**, and **dot-check every cross product**!",
+     "who": "isha"
+    }
+   ]
+  }
+ ],
+ "total": 787.988
+}

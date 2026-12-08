@@ -1,0 +1,542 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "Check Your Domain!",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 68.473,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 11.629,
+     "cap": "IB Maths Room A1, Singapore. **Topic 1A** opens IB Maths AA with pure algebra — **FA2029** removed finance TVM.",
+     "who": "narr"
+    },
+    {
+     "id": "isha1",
+     "start": 11.909,
+     "end": 26.779,
+     "cap": "**Isha:** Grade my warm-up, Dr Wong! log(x + y) = log x + log y, sigma k = 3 to 10 has 7 terms, (2 − 3x)⁵ drops the minus, and S∞ works at r = 2. Easy 7?",
+     "who": "isha"
+    },
+    {
+     "id": "wong1",
+     "start": 27.059,
+     "end": 33.565,
+     "cap": "**Dr Wong:** Four classic IB algebra traps in one breath, Isha. Zero out of four before Paper 1 begins.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sig1",
+     "start": 33.845,
+     "end": 42.784,
+     "cap": "**Sigma:** Infinite geometric **S∞ = u₁/(1 − r)** converges **ONLY for |r| < 1** — **r = 2** diverges! And **k = 3 to 10** has **n − m + 1 = 8** terms!",
+     "who": "sigma"
+    },
+    {
+     "id": "eul1",
+     "start": 43.064,
+     "end": 51.832,
+     "cap": "**Euler:** Logs turn **products** into sums — **log(xy) = log x + log y**, NEVER **log(x + y)**! And every log argument stays strictly **positive**!",
+     "who": "euler"
+    },
+    {
+     "id": "nrm1",
+     "start": 52.112,
+     "end": 59.152,
+     "cap": "**Normal:** Keep **−3x** inside the bracket! Plus **Higher Level** adds counting, rational binomials (**|x| < 1**), and partial fractions!",
+     "who": "norm"
+    },
+    {
+     "id": "isha2",
+     "start": 59.432,
+     "end": 62.077,
+     "cap": "**Isha:** Wipe the whiteboard before my Paper 1 and Paper 2 mock!",
+     "who": "isha"
+    },
+    {
+     "id": "title",
+     "start": 62.357,
+     "end": 66.773,
+     "cap": "**PROOF OR CONSEQUENCES** — Episode 1: Check Your Domain!",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "sequences",
+   "title": "1A Sequences, sigma & S∞ [SL]",
+   "short": "SL Sequences & S∞",
+   "card": true,
+   "start": 68.473,
+   "end": 196.141,
+   "lines": [
+    {
+     "id": "std1",
+     "start": 70.273,
+     "end": 84.161,
+     "cap": "**Dr Wong:** **[SL]** **Standard form** is **a × 10ᵏ** (**1 ≤ a < 10**, **k ∈ ℤ**). Rewrite TI-Nspire **4.2E-5** as **4.2 × 10⁻⁵** — never leave E notation on an IB script!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "ap1",
+     "start": 84.441,
+     "end": 98.5,
+     "cap": "**Sigma:** **[SL]** An **arithmetic sequence** adds constant difference **d**: **uₙ = u₁ + (n − 1)d**, **Sₙ = (n/2)(2u₁ + (n − 1)d) = (n/2)(u₁ + uₙ)** via Gauss pairing, and **2b = a + c**!",
+     "who": "sigma"
+    },
+    {
+     "id": "ap2",
+     "start": 98.78,
+     "end": 114.801,
+     "cap": "**Isha:** Example: **u₃ = 11**, **u₈ = 31** → **5d = 20**, **d = 4**, **u₁ = 3**. Then **Sₙ = 2n² + n > 600**: **S₁₇ = 595**, **S₁₈ = 666** → least **n = 18**!",
+     "who": "isha"
+    },
+    {
+     "id": "gp1",
+     "start": 115.081,
+     "end": 132.105,
+     "cap": "**Sigma:** **[SL]** A **geometric sequence** multiplies by constant ratio **r**: **uₙ = u₁rⁿ⁻¹**, **Sₙ = u₁(1 − rⁿ)/(1 − r)** (**r ≠ 1**) by telescoping **Sₙ − rSₙ**, and **b² = ac**. Watch **r² = 1/4** → **r = ±1/2**!",
+     "who": "sigma"
+    },
+    {
+     "id": "sig1",
+     "start": 132.385,
+     "end": 146.337,
+     "cap": "**Dr Wong:** **[SL]** **Sigma** **∑(k=m to n) f(k)** sums **n − m + 1** terms — **k = 3 to 10** is **8** terms, not 7! And for **ANY** series, memorise **u₁ = S₁** and **uₙ = Sₙ − Sₙ₋₁** (**n ≥ 2**).",
+     "who": "dr_wong"
+    },
+    {
+     "id": "inf1",
+     "start": 146.617,
+     "end": 163.151,
+     "cap": "**Sigma:** **[SL]** An infinite geometric series **converges** to a finite limit iff **|r| < 1** (**−1 < r < 1**), sending **rⁿ → 0** so **S∞ = u₁/(1 − r)** — like an **8 m** ball rebounding **3/4**, or the **Koch snowflake**!",
+     "who": "sigma"
+    },
+    {
+     "id": "inf2",
+     "start": 163.431,
+     "end": 178.449,
+     "cap": "**Isha:** Alternating sigma: **∑(k=1 to ∞) 12(−2/3)ᵏ⁻¹**. Set **k = 1**: **u₁ = 12**, **r = −2/3**, **|r| = 2/3 < 1** → **S∞ = 12 / (5/3) = 36/5 = 7.2**!",
+     "who": "isha"
+    },
+    {
+     "id": "inf3",
+     "start": 178.729,
+     "end": 195.241,
+     "cap": "**Dr Wong:** Convergence interval: **u₁ = 2.4 × 10⁵**, **r = 2x − 1**. Require **−1 < 2x − 1 < 1** → **0 < x < 1**. At **x = 0.7**, **r = 0.4**, so **S∞ = 4 × 10⁵**!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "title": "1A Exponents, logs & proofs [SL]",
+   "short": "SL Exponents & Logs",
+   "card": true,
+   "start": 196.141,
+   "end": 323.639,
+   "lines": [
+    {
+     "id": "exp1",
+     "start": 197.941,
+     "end": 210.805,
+     "cap": "**Euler:** **[SL]** Rational exponents (**a > 0**): **a⁰ = 1**, **a⁻ⁿ = 1/aⁿ**, **a^(p/q) = (q√a)ᵖ**. Take the **root first**: **27^(2/3) = (³√27)² = 3² = 9**! Never split roots across sums!",
+     "who": "euler"
+    },
+    {
+     "id": "def1",
+     "start": 211.085,
+     "end": 228.643,
+     "cap": "**Euler:** **[SL]** A **logarithm** is the inverse of exponentiation — **y = logₐ(x)** reflects **y = aˣ** across **y = x**: **(0, 1) ↔ (1, 0)**, asymptote **x = 0**. Hook **B-E-A**: **y = logₐ(x) ⇔ aʸ = x** (**a > 0, a ≠ 1, x > 0**) — key to **decibels** and **half-life**!",
+     "who": "euler"
+    },
+    {
+     "id": "laws1",
+     "start": 228.923,
+     "end": 245.797,
+     "cap": "**Dr Wong:** **[SL]** Log laws (**x, y > 0**): **logₐ(xy) = logₐ x + logₐ y**, **logₐ(x/y) = logₐ x − logₐ y**, **logₐ(xᵏ) = k logₐ x**, **logₐ a = 1**, **logₐ 1 = 0**, **a^(logₐ x) = x**. Neither **logₐ(x + y)** nor **logₐ x / logₐ y** simplifies!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "cob1",
+     "start": 246.077,
+     "end": 263.741,
+     "cap": "**Isha:** **Change of base**: **logₐ(x) = ln(x)/ln(a)** and **log_(aᵏ)(x) = (1/k) logₐ x**. Solve **log₄(x) + log₂(x) = 9**: **(3/2) log₂(x) = 9** → **log₂(x) = 6** → **x = 2⁶ = 64**!",
+     "who": "isha"
+    },
+    {
+     "id": "eqexp",
+     "start": 264.021,
+     "end": 280.96,
+     "cap": "**Euler:** **[SL]** Exponential equations: match bases (**8ˣ = 4ˣ⁺¹ → 2³ˣ = 2²ˣ⁺² → x = 2**); take **ln**; sub **u = 2ˣ > 0** in quadratics (**2²ˣ − 5(2ˣ) + 4 = 0**); or **TI-Nspire** Intersection to **3 s.f.**!",
+     "who": "euler"
+    },
+    {
+     "id": "eqlog",
+     "start": 281.24,
+     "end": 298.584,
+     "cap": "**Isha:** Domain guard! **log₂(x + 3) + log₂(x − 1) = 5** needs **x > 1**. Combine: **(x + 3)(x − 1) = 2⁵ = 32** → **x² + 2x − 35 = 0** → **(x + 7)(x − 5) = 0**. Reject **x = −7**, leaving **x = 5**!",
+     "who": "isha"
+    },
+    {
+     "id": "prf1",
+     "start": 298.864,
+     "end": 311.088,
+     "cap": "**Dr Wong:** **[SL]** In a **deductive algebraic proof** (Show that LHS = RHS), work **strictly one-sided** from LHS to RHS — NEVER work both sides! Testing **n = 1, 2, 3, 4** proves nothing; define **n ∈ ℤ**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "prf2",
+     "start": 311.368,
+     "end": 322.739,
+     "cap": "**Euler:** Consecutive odd squares: let **n ∈ ℤ**, take **2n − 1** and **2n + 1**. **(2n − 1)² + (2n + 1)² = (4n² − 4n + 1) + (4n² + 4n + 1) = 8n² + 2** — always **2** more than a multiple of **8**!",
+     "who": "euler"
+    }
+   ]
+  },
+  {
+   "id": "binomial",
+   "title": "1A Binomial theorem [SL]",
+   "short": "SL Binomial Theorem",
+   "card": true,
+   "start": 323.639,
+   "end": 403.344,
+   "lines": [
+    {
+     "id": "comb1",
+     "start": 325.439,
+     "end": 337.257,
+     "cap": "**Normal:** **[SL]** Expanding **(a + b)⁵** multiplies five brackets: forming **a³b²** picks **b** from **2** of **5** brackets — **⁵C₂ = 10** ways! Never write **(a + b)ⁿ = aⁿ + bⁿ**!",
+     "who": "norm"
+    },
+    {
+     "id": "pasc1",
+     "start": 337.537,
+     "end": 351.447,
+     "cap": "**Normal:** **[SL]** **nCr = n!/(r!(n − r)!)** with **0! = 1** and symmetry **nCr = nC(n − r)**. **Pascal's identity**, **(n−1)C(r−1) + (n−1)Cr = nCr**, adds two entries above in **Pascal's triangle** — like **3 + 3 = 6**!",
+     "who": "norm"
+    },
+    {
+     "id": "thm1",
+     "start": 351.727,
+     "end": 363.673,
+     "cap": "**Dr Wong:** **[SL]** For **n ∈ ℕ**, **(a + b)ⁿ = ∑(r=0 to n) nCr · aⁿ⁻ʳ · bʳ** has **n + 1** terms. Remember **C-D-U** for **Tᵣ₊₁**: **C**hoose **nCr**, first powers **D**own (**n − r**), second powers **U**p (**r**), summing to **n**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "trap1",
+     "start": 363.953,
+     "end": 379.889,
+     "cap": "**Isha:** Sign & wording trap! In **(2 − 3x)⁵** at **r = 3**: **⁵C₃ · 2² · (−3x)³ = 10 · 4 · (−27x³) = −1080x³**. **Coefficient**: **−1080**; **term**: **−1080x³**!",
+     "who": "isha"
+    },
+    {
+     "id": "ind1",
+     "start": 380.169,
+     "end": 393.609,
+     "cap": "**Normal:** Term independent of **x** in **(2x² − 1/x)⁶**: **Tᵣ₊₁ = ⁶Cᵣ · 2⁶⁻ʳ · (−1)ʳ · x¹²⁻³ʳ**. Set **12 − 3r = 0** → **r = 4** → **⁶C₄ · 2² · (−1)⁴ = 15 · 4 · 1 = 60**!",
+     "who": "norm"
+    },
+    {
+     "id": "strat1",
+     "start": 393.889,
+     "end": 402.444,
+     "cap": "**Dr Wong:** Speed tip: for **(1 − 2x)(2 + x)⁵**, expand **ONLY** the powers of **x** that pair up to hit your target power — saves time and prevents algebra slips!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "counting",
+   "title": "1A Counting & rational binomial [HL]",
+   "short": "HL Counting & Binom",
+   "card": true,
+   "start": 403.344,
+   "end": 511.852,
+   "lines": [
+    {
+     "id": "pc1",
+     "start": 405.144,
+     "end": 419.48,
+     "cap": "**Normal:** **[HL]** **Permutations** **nPr = n!/(n − r)!** when **Position matters**; **Combinations** **nCr = nPr / r!** for an unordered **Committee**! For identical repeats, divide: **n! / (p! q! …)**.",
+     "who": "norm"
+    },
+    {
+     "id": "blk1",
+     "start": 419.76,
+     "end": 435.483,
+     "cap": "**Isha:** **[HL]** Block & complement for **2** people: 7 students line up so Maya and Liam are **NOT** adjacent. **7! − 6! × 2! = 5040 − 1440 = 3600** arrangements!",
+     "who": "isha"
+    },
+    {
+     "id": "gap1",
+     "start": 435.763,
+     "end": 454.557,
+     "cap": "**Normal:** **[HL]** For **3+ separated**, **7! − 5!·3!** FAILS (allows 2 together)! Use the **Gap method**: place 4 others (**4!**), slot 3 into 5 gaps (**⁵P₃**) → **24 × 60 = 1440**! **At least 1** Y13 (5 Y12, 3 Y13): **⁸C₄ − ⁵C₄ = 70 − 5 = 65**!",
+     "who": "norm"
+    },
+    {
+     "id": "gbin1",
+     "start": 454.837,
+     "end": 469.707,
+     "cap": "**Sigma:** **[HL]** **Generalised Binomial** for rational **q ∈ ℚ**: **(1 + x)^q = 1 + qx + (q(q − 1)/2!)x² + (q(q − 1)(q − 2)/3!)x³ + …** — infinite series converging **strictly for |x| < 1**!",
+     "who": "sigma"
+    },
+    {
+     "id": "fac1",
+     "start": 469.987,
+     "end": 481.315,
+     "cap": "**Dr Wong:** **[HL]** For **(a + bx)^q**, ALWAYS **factor out a^q FIRST** so the bracket begins with **1**: **a^q (1 + (b/a)x)^q**, valid strictly for **|(b/a)x| < 1**, or **|x| < |a/b|**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "exhl1",
+     "start": 481.595,
+     "end": 501.968,
+     "cap": "**Isha:** **[HL]** Expand **1/√(4 − x) = (4 − x)^(−1/2)** to **x²**: factor **4^(−1/2) = 1/2** → **(1/2)(1 − x/4)^(−1/2)** = **(1/2)(1 + x/8 + 3x²/128) = 1/2 + x/16 + 3x²/256** (all positive!), valid for **|x| < 4**!",
+     "who": "isha"
+    },
+    {
+     "id": "link1",
+     "start": 502.248,
+     "end": 510.952,
+     "cap": "**Sigma:** **[HL]** Bridge ahead: counting sizes **cryptography keyspaces**, while those rational coefficients **q(q−1)…/r!** are exact **Maclaurin derivatives f⁽ʳ⁾(0)/r!** in Topic 5B!",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "partials",
+   "title": "1A Partial fractions [HL]",
+   "short": "HL Partial Fractions",
+   "card": true,
+   "start": 511.852,
+   "end": 589.701,
+   "lines": [
+    {
+     "id": "why1",
+     "start": 513.652,
+     "end": 524.02,
+     "cap": "**Euler:** **[HL]** **Partial fractions** reverse fraction addition — splitting **P(x)/Q(x)** for **HL binomial expansions**, calculus **ln** and **arctan** integrals, and **aerospace Laplace systems**!",
+     "who": "euler"
+    },
+    {
+     "id": "pfts1",
+     "start": 524.3,
+     "end": 535.969,
+     "cap": "**Dr Wong:** **[HL]** Follow **P-F-T-S** (**Proper → Factor → Template → Sub & Compare**)! **Step 0:** Check **deg(P) < deg(Q)** — if improper like **(2x² + 3x + 1)/((x − 1)(x + 2))**, divide first: **2 + A/(x − 1) + B/(x + 2)**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "dist1",
+     "start": 536.249,
+     "end": 546.937,
+     "cap": "**Isha:** **[HL]** **Distinct linear**: **(5x + 1)/((x − 1)(x + 2)) ≡ A/(x − 1) + B/(x + 2)** → **5x + 1 ≡ A(x + 2) + B(x − 1)**. **x = 1 → 6 = 3A → A = 2**; **x = −2 → −9 = −3B → B = 3**!",
+     "who": "isha"
+    },
+    {
+     "id": "rep1",
+     "start": 547.217,
+     "end": 559.74,
+     "cap": "**Euler:** **[HL]** **Repeated linear** (#1 HL error!): **(3x² − x + 4)/((x + 1)(x − 1)²) ≡ A/(x + 1) + B/(x − 1) + C/(x − 1)²** — keep **B/(x − 1)**! **x = −1 → A = 2**; **x = 1 → C = 3**; **x² → B = 1**!",
+     "who": "euler"
+    },
+    {
+     "id": "quad1",
+     "start": 560.02,
+     "end": 575.167,
+     "cap": "**Dr Wong:** **[HL]** **Irreducible quadratic** (**b² − 4ac < 0**): **(4x² − 3x + 8)/((x − 1)(x² + 2)) ≡ A/(x − 1) + (Bx + C)/(x² + 2)** — linear **Bx + C**! **x = 1 → A = 3**, **x² → B = 1**, **x = 0 → C = −2**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "val1",
+     "start": 575.447,
+     "end": 588.801,
+     "cap": "**Sigma:** **[HL]** Sanity-check at **x = 0** or **2**! Combining with **HL binomials** uses the **INTERSECTION (narrower range)** of validity — and telescopes **∑ 1/(k(k + 1)) = 1 − 1/(n + 1)**!",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 589.701,
+   "end": 658.319,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 591.501,
+     "end": 598.2,
+     "cap": "**Dr Wong:** Four Topic 1A memory hooks and six Paper 1 and 2 examiner traps — protect every algebra mark.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "hooks",
+     "start": 598.48,
+     "end": 610.341,
+     "cap": "**Isha:** **B-E-A** (Base stays Base, Exponent Alone)! **C-D-U** (Choose, Down, Up)! **[HL] P = Position, C = Committee**! And **[HL] P-F-T-S** (Proper, Factor, Template, Sub & Compare)!",
+     "who": "isha"
+    },
+    {
+     "id": "t1",
+     "start": 610.621,
+     "end": 619.411,
+     "cap": "**Dr Wong:** Trap 1: Writing **3.45E-6** instead of **3.45 × 10⁻⁶**, or rounding intermediate values on Paper 2 instead of storing exact values for **3 s.f.**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t2",
+     "start": 619.691,
+     "end": 627.179,
+     "cap": "**Sigma:** Trap 2: Using **S∞** without checking **|r| < 1**, dropping **±** on **r² = k**, or counting **n − m** instead of **n − m + 1** sigma terms!",
+     "who": "sigma"
+    },
+    {
+     "id": "t3",
+     "start": 627.459,
+     "end": 633.816,
+     "cap": "**Euler:** Trap 3: Writing **log(x + y) = log x + log y**, or keeping extraneous roots that make any original log argument **≤ 0**!",
+     "who": "euler"
+    },
+    {
+     "id": "t4",
+     "start": 634.096,
+     "end": 641.584,
+     "cap": "**Dr Wong:** Trap 4: Manipulating **both sides** of a Show-that proof, or testing numbers instead of proving one-sided with **n ∈ ℤ**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t5",
+     "start": 641.864,
+     "end": 648.051,
+     "cap": "**Normal:** Trap 5: Confusing **coefficient** (**−1080**) with **term** (**−1080x³**), or dropping the minus sign inside **(ax + b)ⁿ**!",
+     "who": "norm"
+    },
+    {
+     "id": "t6",
+     "start": 648.331,
+     "end": 657.419,
+     "cap": "**Isha:** Trap 6 **[HL]**: Expanding **(2 + x)⁻¹** without factoring **2⁻¹** (validity **|x| < 2**), skipping improper division, or dropping **B/(x − b)** in repeated partial fractions!",
+     "who": "isha"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 658.319,
+   "end": 791.241,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 660.119,
+     "end": 665.857,
+     "cap": "**Isha:** Five rapid Topic 1A questions! Say each answer out loud before the timer closes.",
+     "who": "isha"
+    },
+    {
+     "id": "q1",
+     "start": 666.137,
+     "end": 672.772,
+     "cap": "**Sigma:** Question 1 **[SL]**: Exact sum to infinity of **18 + 6 + 2 + …**, and why does it converge?",
+     "who": "sigma"
+    },
+    {
+     "id": "a1",
+     "start": 677.052,
+     "end": 684.967,
+     "cap": "**Sigma:** **27**! **u₁ = 18**, **r = 1/3**, **|r| < 1**, so **S∞ = 18 / (2/3) = 27**!",
+     "who": "sigma"
+    },
+    {
+     "id": "q2",
+     "start": 685.247,
+     "end": 694.676,
+     "cap": "**Euler:** Question 2 **[SL]**: How many terms in **∑(k=3 to 10) uₖ**, and why reject **x = −7** in **log₂(x + 3) + log₂(x − 1) = 5**?",
+     "who": "euler"
+    },
+    {
+     "id": "a2",
+     "start": 698.956,
+     "end": 703.799,
+     "cap": "**Euler:** **8 terms** (**10 − 3 + 1**), and **x = −7** fails domain **x > 1** (makes both log arguments negative)!",
+     "who": "euler"
+    },
+    {
+     "id": "q3",
+     "start": 704.079,
+     "end": 708.772,
+     "cap": "**Normal:** Question 3 **[SL]**: Find the **coefficient** of **x³** in **(2 − 3x)⁵**.",
+     "who": "norm"
+    },
+    {
+     "id": "a3",
+     "start": 713.052,
+     "end": 718.62,
+     "cap": "**Normal:** **−1080**! **⁵C₃ · 2² · (−3)³ = 10 · 4 · (−27) = −1080** — pure number only!",
+     "who": "norm"
+    },
+    {
+     "id": "q4",
+     "start": 718.9,
+     "end": 726.964,
+     "cap": "**Isha:** Question 4 **[HL]**: Validity range of **(4 − x)^(−1/2)**, and ways **3** of **7** students stay completely separated?",
+     "who": "isha"
+    },
+    {
+     "id": "a4",
+     "start": 731.244,
+     "end": 739.692,
+     "cap": "**Dr Wong:** **|x| < 4** (from **|−x/4| < 1**), and **1440** via **Gap method** (**4! × ⁵P₃ = 24 × 60**)!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "q5",
+     "start": 739.972,
+     "end": 748.719,
+     "cap": "**Euler:** Question 5 **[HL]**: Properness and partial fractions template for **(3x² − x + 4)/((x + 1)(x − 1)²)**?",
+     "who": "euler"
+    },
+    {
+     "id": "a5",
+     "start": 752.999,
+     "end": 761.489,
+     "cap": "**Dr Wong:** **Proper** (deg **2 < 3**): **A/(x + 1) + B/(x − 1) + C/(x − 1)²** — BOTH linear and squared!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "outro",
+     "start": 761.769,
+     "end": 769.983,
+     "cap": "**Dr Wong:** Airtight algebra. Now open **Practise** for the Quick check, flashcards, drills, and AI-marked IB exam questions!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sting1",
+     "start": 770.263,
+     "end": 779.628,
+     "cap": "**Sigma:** Five out of five, Isha! Welcome to the **Domain & Proof Club** — every **|r| < 1**, every **x > 0**, and every minus sign intact!",
+     "who": "sigma"
+    },
+    {
+     "id": "sting2",
+     "start": 779.908,
+     "end": 790.041,
+     "cap": "**Isha:** YES! Celebrate on the board: log(a + b) = log a — WAIT, **products into sums**, **x > 0**, and **LHS to RHS**!",
+     "who": "isha"
+    }
+   ]
+  }
+ ],
+ "total": 791.241
+}

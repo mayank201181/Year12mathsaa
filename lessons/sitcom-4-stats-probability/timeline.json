@@ -1,0 +1,587 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "Out of Bounds!",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 67.257,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 11.757,
+     "cap": "IB Maths Room A1, Singapore. Under **FA2029**, **Topic 4** drops bivariate **r** and regression for univariate stats, probability, and distributions.",
+     "who": "narr"
+    },
+    {
+     "id": "isha1",
+     "start": 12.037,
+     "end": 24.475,
+     "cap": "**Isha:** Grade my warm-up, Dr Wong! In N(50, 16) I used σ = 16, mutually exclusive means independent, +5 adds 5 to σ, and PDF f(x) = 2 is impossible!",
+     "who": "isha"
+    },
+    {
+     "id": "wong1",
+     "start": 24.755,
+     "end": 33.053,
+     "cap": "**Dr Wong:** Four classic stats disasters before pressing Menu on your TI-Nspire CX, Isha. Zero out of four.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "nrm1",
+     "start": 33.333,
+     "end": 41.227,
+     "cap": "**Normal:** **N(μ, σ²)** puts **variance** second — **N(50, 16)** means **σ = √16 = 4**! And non-zero mutually exclusive events are **NEVER independent**!",
+     "who": "norm"
+    },
+    {
+     "id": "eul1",
+     "start": 41.507,
+     "end": 48.184,
+     "cap": "**Euler:** Adding **+5** shifts every score equally — **σ stays fixed**, while scaling by **a** multiplies variance by **a²**!",
+     "who": "euler"
+    },
+    {
+     "id": "sig1",
+     "start": 48.464,
+     "end": 58.213,
+     "cap": "**Sigma:** **[HL]** **f(x) = 2** on **[0, 0.5]** is valid **density** since **∫₀^(0.5) 2 dx = 1**! Plus HL adds 3-branch **Bayes' theorem**!",
+     "who": "sigma"
+    },
+    {
+     "id": "isha2",
+     "start": 58.493,
+     "end": 61.139,
+     "cap": "**Isha:** Wipe the whiteboard — rebuild every distribution and fence before my Paper 1 and 2 mock!",
+     "who": "isha"
+    },
+    {
+     "id": "title",
+     "start": 61.419,
+     "end": 65.557,
+     "cap": "**PROOF OR CONSEQUENCES** — Episode 6: Out of Bounds!",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "descriptive",
+   "title": "4 Descriptive stats & coding [SL]",
+   "short": "SL Stats & Coding",
+   "card": true,
+   "start": 67.257,
+   "end": 181.08,
+   "lines": [
+    {
+     "id": "samp1",
+     "start": 69.057,
+     "end": 81.388,
+     "cap": "**Dr Wong:** **[SL]** A **population** is the whole group; a **sample** is a subset. **Simple random**, **systematic** (every kth), and **stratified** (proportional random strata) cut bias; **quota** and **convenience** are non-random and risk selection bias!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "hist1",
+     "start": 81.668,
+     "end": 93.977,
+     "cap": "**Euler:** **[SL]** **Discrete** data count; **continuous** data form gapless **histograms**. Grouped mean/variance use **mid-intervals** (an estimate!); **cumulative frequency curves (ogives)** plot at **upper class boundaries** from zero!",
+     "who": "euler"
+    },
+    {
+     "id": "box1",
+     "start": 94.257,
+     "end": 112.156,
+     "cap": "**Normal:** **[SL]** Read **Q₁** (25%), **median** (50%), **Q₃** (75%), **IQR = Q₃ − Q₁**. **Outlier fences**: **Q₁ − 1.5 IQR** and **Q₃ + 1.5 IQR**! With **Q₁ = 210**, **Q₃ = 258** → **IQR = 48**, upper fence **330 ms**, so **335 ms** is an outlier past the whisker!",
+     "who": "norm"
+    },
+    {
+     "id": "var1",
+     "start": 112.436,
+     "end": 127.988,
+     "cap": "**Isha:** **[SL]** Class A (**70..78**) and Class B (**30, 72, 74, 76, 118**) share mean and median **74**, yet **σ** jumps from **2.83** to **27.9**! On TI-Nspire CX One-Variable Stats, ALWAYS read **σx**, NEVER **sx**!",
+     "who": "isha"
+    },
+    {
+     "id": "var2",
+     "start": 128.268,
+     "end": 141.239,
+     "cap": "**Dr Wong:** **[SL]** Population **variance** is **σ² = (∑x²)/n − μ²** (or **(∑f x²)/N − μ²**). With **n = 10**, **∑x = 1700**, **∑x² = 289360** → **μ = 170 cm**, **σ² = 28936 − 28900 = 36**, so **σ = 6 cm**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "code1",
+     "start": 141.519,
+     "end": 153.252,
+     "cap": "**Euler:** **[SL]** **Linear coding Y = aX + b**: hook **Shift Leaves Spread, Scale Squares Variance**! Location becomes **aμ + b**; range, IQR, and **σ** scale by **|a|** (ignore **+b**); variance scales by **a²** since **b** cancels before squaring!",
+     "who": "euler"
+    },
+    {
+     "id": "code2",
+     "start": 153.532,
+     "end": 166.375,
+     "cap": "**Isha:** Example: **X** has mean **14**, variance **9** (**σ = 3**). For **Y = −2X + 15**: mean = **−13**; SD = **|−2| × 3 = 6**; variance = **(−2)² × 9 = 36**!",
+     "who": "isha"
+    },
+    {
+     "id": "merge1",
+     "start": 166.655,
+     "end": 180.18,
+     "cap": "**Dr Wong:** Compare box plots using BOTH **median** and **IQR** in context. Merge groups via **(n₁μ₁ + n₂μ₂)/(n₁ + n₂)** and **∑x² = n(σ² + μ²)** — just as finance tracks leverage via **Var(aX) = a² Var(X)**!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "probability",
+   "title": "4 Probability & conditioning [SL]",
+   "short": "SL Conditional Prob",
+   "card": true,
+   "start": 181.08,
+   "end": 271.903,
+   "lines": [
+    {
+     "id": "add1",
+     "start": 182.88,
+     "end": 194.891,
+     "cap": "**Normal:** **[SL]** **Complement**: **P(A') = 1 − P(A)**. **Addition Law**: **P(A ∪ B) = P(A) + P(B) − P(A ∩ B)** subtracts double-counted overlap. For at-least-one questions, flip to **1 − P(none)**!",
+     "who": "norm"
+    },
+    {
+     "id": "clash1",
+     "start": 195.171,
+     "end": 209.507,
+     "cap": "**Dr Wong:** **[SL]** **Mutually exclusive** means **P(A ∩ B) = 0**; **independent** means **P(A ∩ B) = P(A)P(B)** (**P(A | B) = P(A)**). Non-zero mutually exclusive events are **NEVER independent** — if **A** happens, **P(B | A) = 0 ≠ P(B)**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "cond1",
+     "start": 209.787,
+     "end": 219.451,
+     "cap": "**Normal:** **[SL]** **Conditional probability** restricts the universe to **B**: **P(A | B) = P(A ∩ B) / P(B)**. Hook: **Given Goes Under**! Cues like given that or knowing that ALWAYS go in the denominator.",
+     "who": "norm"
+    },
+    {
+     "id": "ex1",
+     "start": 219.731,
+     "end": 235.304,
+     "cap": "**Isha:** Example: **P(A) = 0.5**, **P(B) = 0.4**, **P(A ∪ B) = 0.7** → **P(A ∩ B) = 0.2 = 0.5 × 0.4** (independent!). Then **P(A ∩ B') = 0.3**, **P(B') = 0.6** → **P(A | B') = 0.3 / 0.6 = 0.5 = P(A)**!",
+     "who": "isha"
+    },
+    {
+     "id": "tree1",
+     "start": 235.584,
+     "end": 245.461,
+     "cap": "**Euler:** **[SL]** **Without replacement**, second-stage denominators drop! Bag of **4 red, 6 blue**, draw two: **P(R₁R₂) = (4/10)(3/9) = 12/90**, **P(B₁B₂) = (6/10)(5/9) = 30/90** → **P(same) = 42/90 = 7/15**!",
+     "who": "euler"
+    },
+    {
+     "id": "rev1",
+     "start": 245.741,
+     "end": 257.453,
+     "cap": "**Isha:** Reverse conditioning: **P(R₂) = 12/90 + 24/90 = 36/90 = 4/10** (same as **P(R₁)** by draw symmetry!). Divide: **P(R₁ | R₂) = (12/90) / (36/90) = 1/3**!",
+     "who": "isha"
+    },
+    {
+     "id": "tool1",
+     "start": 257.733,
+     "end": 271.003,
+     "cap": "**Dr Wong:** Use **Venn diagrams** for simultaneous traits (fill **P(A ∩ B)** first, sum = **1**), and **tree diagrams** for sequential draws — multiply along branches, add disjoint paths!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "bayes",
+   "title": "4 Bayes' theorem [HL]",
+   "short": "HL Bayes' Theorem",
+   "card": true,
+   "start": 271.903,
+   "end": 352.653,
+   "lines": [
+    {
+     "id": "base1",
+     "start": 273.703,
+     "end": 286.46,
+     "cap": "**Normal:** **[HL]** A rapid test for a **1%** rare condition has **95%** sensitivity and **5%** false positives. Why does a random positive result mean only a **16.1%** chance of infection, not 95%?",
+     "who": "norm"
+    },
+    {
+     "id": "grid1",
+     "start": 286.74,
+     "end": 302.121,
+     "cap": "**Isha:** **[HL]** Picture **10,000** people: **100** infected (**95** test **+**) vs **9,900** healthy (**495** false **+**!). Out of **590** positives, only **95** are genuine: **95/590 = 19/118 ≈ 16.1%** — the **base-rate fallacy**!",
+     "who": "isha"
+    },
+    {
+     "id": "form1",
+     "start": 302.401,
+     "end": 315.692,
+     "cap": "**Dr Wong:** **[HL]** Partition **B₁, B₂, B₃** (summing to **1**): **Law of Total Probability** sums **P(A) = ∑ P(Bᵢ)P(A | Bᵢ)**. **Bayes' theorem** puts the **single target branch** over the **sum of ALL A-branches**: **P(Bᵢ | A) = P(Bᵢ)P(A | Bᵢ) / P(A)**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "tree3",
+     "start": 315.972,
+     "end": 332.441,
+     "cap": "**Normal:** **[HL]** Factories: **B₁** **50%×2% = 0.010**, **B₂** **30%×3% = 0.009**, **B₃** **20%×5% = 0.010** → total **P(D) = 0.029**. Given defective, **P(B₃ | D) = 0.010 / 0.029 = 10/29 ≈ 0.345**!",
+     "who": "norm"
+    },
+    {
+     "id": "p1tip",
+     "start": 332.721,
+     "end": 343.516,
+     "cap": "**Sigma:** **[HL]** Paper 1 polish: clear decimals (**0.010 / 0.029 → 10/29**) for an exact fraction! Never swap **P(A | B)** with **P(B | A)** — sketch a quick 3-branch tree first!",
+     "who": "sigma"
+    },
+    {
+     "id": "real1",
+     "start": 343.796,
+     "end": 351.753,
+     "cap": "**Euler:** **[HL]** Real-world Bayes drives confirmatory medical testing after rare-disease screening and lets Singapore wafer fabs trace batch defects to specific lithography lines!",
+     "who": "euler"
+    }
+   ]
+  },
+  {
+   "id": "binomial",
+   "title": "4 Discrete RVs & Binomial [SL]",
+   "short": "SL Discrete & Binom",
+   "card": true,
+   "start": 352.653,
+   "end": 434.385,
+   "lines": [
+    {
+     "id": "drv1",
+     "start": 354.453,
+     "end": 366.123,
+     "cap": "**Normal:** **[SL]** A **discrete RV X** takes countable values with **0 ≤ P(X = xᵢ) ≤ 1** and **∑ P(X = xᵢ) = 1**. **E(X) = ∑ xᵢ P(X = xᵢ)**; a game is **fair** iff **E(net gain) = 0**, so **E(payout) = cost**!",
+     "who": "norm"
+    },
+    {
+     "id": "fair1",
+     "start": 366.403,
+     "end": 378.648,
+     "cap": "**Isha:** Fair-game example: payouts **£0, £4, £10** with **0.5, k, 2k** → **0.5 + 3k = 1 → k = 1/6**. **E(X) = 0 + 4/6 + 20/6 = 24/6 = £4** — fair entry fee **£4**!",
+     "who": "isha"
+    },
+    {
+     "id": "bins1",
+     "start": 378.928,
+     "end": 394.139,
+     "cap": "**Dr Wong:** **[SL]** **Binomial X ~ B(n, p)** requires **B-I-N-S**: **B**inary, **I**ndependent trials, fixed **N**, **S**ame **p**. **P(X = r) = nCr · pʳ(1 − p)ⁿ⁻ʳ**, **E(X) = np**, **Var(X) = np(1 − p)**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "bars1",
+     "start": 394.419,
+     "end": 406.024,
+     "cap": "**Normal:** **[SL]** Example **X ~ B(5, 0.4)**: **E(X) = 2**, **Var(X) = 5 × 0.4 × 0.6 = 1.2**. Complement: **P(X ≥ 1) = 1 − P(X = 0) = 1 − 0.6⁵ = 1 − 0.07776 = 0.92224 ≈ 0.922**!",
+     "who": "norm"
+    },
+    {
+     "id": "ineq1",
+     "start": 406.304,
+     "end": 419.019,
+     "cap": "**Isha:** Discrete integer trap! Sketch the number line: **P(X < k) = P(X ≤ k − 1)**, **P(X ≥ k) = 1 − P(X ≤ k − 1)**, and **P(X > 4) = 1 − P(X ≤ 4)** — NEVER **1 − P(X < 4)**!",
+     "who": "isha"
+    },
+    {
+     "id": "gdc1",
+     "start": 419.299,
+     "end": 433.485,
+     "cap": "**Dr Wong:** TI-Nspire CX: **binomPdf(n, p, r)** for exact **r**, and **binomCdf(n, p, lower, upper)** with BOTH bounds inclusive! For conditional **P(X = 4 | X ≥ 2)**, compute **P(X = 4) / P(X ≥ 2)**!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "normal",
+   "title": "4 Normal & inverse normal [SL]",
+   "short": "SL Normal & Z-Score",
+   "card": true,
+   "start": 434.385,
+   "end": 526.485,
+   "lines": [
+    {
+     "id": "not1",
+     "start": 436.185,
+     "end": 449.028,
+     "cap": "**Normal:** **[SL]** **X ~ N(μ, σ²)** writes **variance σ²** second, while your GDC wants **σ**! **N(50, 16)** means **σ = √16 = 4**, NOT 16! Symmetric about **μ** (mean = median = mode), inflections at **μ ± σ**.",
+     "who": "norm"
+    },
+    {
+     "id": "bell1",
+     "start": 449.308,
+     "end": 464.647,
+     "cap": "**Euler:** **[SL]** **Empirical rule**: **68.3%** within **±1σ**, **95.4%** within **±2σ**, **99.7%** within **±3σ**. Standardise **Z = (X − μ)/σ ~ N(0, 1)**: Maya's Physics **74** (**z = +1.5**, top **6.7%**) beats Chemistry **82** (**z = +1.0**, top **15.9%**)!",
+     "who": "euler"
+    },
+    {
+     "id": "gdc2",
+     "start": 464.927,
+     "end": 481.268,
+     "cap": "**Dr Wong:** **[SL]** Sketch the bell first! Use **normCdf(lower, upper, μ, σ)** and **invNorm(left area, μ, σ)**. For right tail **P(X > a) = q**, enter **1 − q**! Central **90%** (**5%** per tail) → left area **0.95** → **k ≈ 1.645σ**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "stdz",
+     "start": 481.548,
+     "end": 493.58,
+     "cap": "**Isha:** **[SL]** Whenever **μ** or **σ** is unknown, you CANNOT type an unknown into **invNorm**! Always standardise to **Z ~ N(0, 1)** first: **z = invNorm(left area, 0, 1)**, then solve **(x − μ)/σ = z**!",
+     "who": "isha"
+    },
+    {
+     "id": "sim1",
+     "start": 493.86,
+     "end": 512.527,
+     "cap": "**Normal:** Simultaneous example: **P(X < 40) = 0.15866** (**z = −1**) → **40 − μ = −σ**; **P(X > 76) = 0.02275** (left **0.97725**, **z = +2**) → **76 − μ = 2σ**. Subtract: **36 = 3σ → σ = 12**, **μ = 52**!",
+     "who": "norm"
+    },
+    {
+     "id": "nest1",
+     "start": 512.807,
+     "end": 525.585,
+     "cap": "**Dr Wong:** Nested **Normal into Binomial**: find single-item **p = P(X > c)**, store exact unrounded **p:=** on TI-Nspire, then plug into **Y ~ B(n, p)** — never round **p** early to 3 s.f.!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "continuous",
+   "title": "4 Continuous PDFs & CDFs [HL]",
+   "short": "HL Continuous RVs",
+   "card": true,
+   "start": 526.485,
+   "end": 634.865,
+   "lines": [
+    {
+     "id": "dens1",
+     "start": 528.285,
+     "end": 541.811,
+     "cap": "**Sigma:** **[HL]** Uniform **f(x) = 2** on **[0, 0.5]** exceeds 1 because a **PDF** is **density**, NOT probability! Valid iff **f(x) ≥ 0** and **∫ f(x) dx = 1** (**2 × 0.5 = 1**). Since **P(X = c) = 0**, **≤** and **<** match!",
+     "who": "sigma"
+    },
+    {
+     "id": "cdf1",
+     "start": 542.091,
+     "end": 558.603,
+     "cap": "**Isha:** **[HL]** **CDF** **F(x) = ∫(−∞..x) f(t) dt ⇔ f(x) = F'(x)**, written **piecewise on all ℝ** (**0** below, formula inside, **1** above)! For **f(x) = kx** on **[0, 4]**: **8k = 1 → k = 1/8**, **F(x) = x²/16**, median **m = 2√2**!",
+     "who": "isha"
+    },
+    {
+     "id": "skew1",
+     "start": 558.883,
+     "end": 573.368,
+     "cap": "**Sigma:** **[HL]** Right-skewed PDF: **Mode < Median < Mean** (**E(X)** = centre of mass!). Piecewise **x/3** on **[0, 2]**, **(2/3)(3 − x)** on **(2, 3]** peaks at **Mode = 2**; first area **2/3 > 1/2**, so **m²/6 = 1/2 → m = √3**!",
+     "who": "sigma"
+    },
+    {
+     "id": "mode1",
+     "start": 573.648,
+     "end": 589.029,
+     "cap": "**Dr Wong:** **[HL]** Never assume mode only solves **f'(x) = 0** — check **endpoints and corners** too (**f(x) = 2x** on **[0, 1]** peaks at **x = 1**)! For quartiles **F(Q₁) = 0.25** and **F(Q₃) = 0.75**, reject outside roots!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "ev1",
+     "start": 589.309,
+     "end": 604.093,
+     "cap": "**Sigma:** **[HL]** **E(X) = ∫ x f(x) dx**, **E(g(X)) = ∫ g(x) f(x) dx**, and **Var(X) = E(X²) − [E(X)]² ≥ 0** — hook **Mean of the Squares minus Square of the Mean**! For ALL RVs: **E(aX + b) = a E(X) + b**, **Var(aX + b) = a² Var(X)**!",
+     "who": "sigma"
+    },
+    {
+     "id": "exhl2",
+     "start": 604.373,
+     "end": 618.901,
+     "cap": "**Isha:** **[HL]** Example **f(x) = (3/8)x²** on **[0, 2]**: **E(X) = 3/2**, **E(X²) = 12/5**, **Var(X) = 12/5 − 9/4 = 3/20**, and **Var(4X − 7) = 16 × 3/20 = 12/5**!",
+     "who": "isha"
+    },
+    {
+     "id": "pareto",
+     "start": 619.181,
+     "end": 633.965,
+     "cap": "**Dr Wong:** **[HL]** On Paper 2, write exact integral limits for M1 marks before TI-Nspire integration! Heavy-tailed finance caution: Pareto **f(x) = 1/x²** on **[1, ∞)** has area **1** and median **2**, yet **infinite mean**!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 634.865,
+   "end": 710.139,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 636.665,
+     "end": 643.641,
+     "cap": "**Dr Wong:** Four Topic 4 memory hooks and six Paper 1 and 2 examiner traps — stay strictly inside bounds.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "hooks",
+     "start": 643.921,
+     "end": 655.889,
+     "cap": "**Isha:** **Shift Leaves Spread, Scale Squares Variance**! **Given Goes Under**! **B-I-N-S** (Binary, Independent, fixed N, Same p)! And **[HL] Mean of the Squares minus Square of the Mean**!",
+     "who": "isha"
+    },
+    {
+     "id": "t1",
+     "start": 656.169,
+     "end": 666.345,
+     "cap": "**Dr Wong:** Trap 1: Reading **sx** instead of population **σx** on TI-Nspire CX, or plotting ogives at midpoints instead of **upper class boundaries**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t2",
+     "start": 666.625,
+     "end": 676.225,
+     "cap": "**Normal:** Trap 2: Entering variance **σ²** (**16** in **N(50, 16)**) into **normCdf** instead of **σ = 4**, or forgetting **1 − q** for right-tail **invNorm**!",
+     "who": "norm"
+    },
+    {
+     "id": "t3",
+     "start": 676.505,
+     "end": 685.06,
+     "cap": "**Euler:** Trap 3: Using old 3-arg **binomCdf** instead of **binomCdf(n, p, lower, upper)**, or rounding Normal **p** to 3 s.f. before Binomial!",
+     "who": "euler"
+    },
+    {
+     "id": "t4",
+     "start": 685.34,
+     "end": 692.956,
+     "cap": "**Dr Wong:** Trap 4: Calling mutually exclusive events independent, or swapping **P(A | B)** with **P(B | A)** on conditional and **[HL]** Bayes problems!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t5",
+     "start": 693.236,
+     "end": 701.449,
+     "cap": "**Sigma:** Trap 5 **[HL]**: Keeping roots of **F(m) = 0.5** outside support **[a, b]**, or omitting **0** below and **1** above in piecewise **F(x)**!",
+     "who": "sigma"
+    },
+    {
+     "id": "t6",
+     "start": 701.729,
+     "end": 709.239,
+     "cap": "**Isha:** Trap 6 **[HL]**: Finding **E(X²)** without subtracting **[E(X)]²** for **Var(X)**, or solving **f'(x) = 0** without checking mode endpoints!",
+     "who": "isha"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 710.139,
+   "end": 851.723,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 711.939,
+     "end": 717.421,
+     "cap": "**Isha:** Five rapid Topic 4 questions! Say each answer out loud before the timer closes.",
+     "who": "isha"
+    },
+    {
+     "id": "q1",
+     "start": 717.701,
+     "end": 723.952,
+     "cap": "**Euler:** Question 1 **[SL]**: Dataset **X** has variance **5**, coded by **Y = 3X − 11**. Find exact **Var(Y)**!",
+     "who": "euler"
+    },
+    {
+     "id": "a1",
+     "start": 728.232,
+     "end": 733.544,
+     "cap": "**Euler:** **45**! Shifting by **−11** leaves spread unchanged; scaling squares to **3² × 5 = 45**!",
+     "who": "euler"
+    },
+    {
+     "id": "q2",
+     "start": 733.824,
+     "end": 745.899,
+     "cap": "**Normal:** Question 2 **[SL]**: Can non-zero events be mutually exclusive AND independent? And if **P(A) = 0.6**, **P(B) = 0.5**, **P(A ∪ B) = 0.85**, find **P(A | B)**!",
+     "who": "norm"
+    },
+    {
+     "id": "a2",
+     "start": 750.179,
+     "end": 757.603,
+     "cap": "**Normal:** **No** (**0 ≠ P(A)P(B)**)! And **P(A ∩ B) = 0.25**, so **P(A | B) = 0.25 / 0.5 = 0.5**!",
+     "who": "norm"
+    },
+    {
+     "id": "q3",
+     "start": 757.883,
+     "end": 767.504,
+     "cap": "**Dr Wong:** Question 3 **[SL]**: For **X ~ N(50, 16)**, what **σ** enters **normCdf**? And for **Y ~ B(20, 0.3)**, find exact **Var(Y)**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "a3",
+     "start": 771.784,
+     "end": 779.144,
+     "cap": "**Dr Wong:** **σ = 4** (**√16**, since 16 is variance!), and **Var(Y) = 20 × 0.3 × 0.7 = 4.2**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "q4",
+     "start": 779.424,
+     "end": 790.325,
+     "cap": "**Isha:** Question 4 **[HL]**: In our factories (**B₂: 30%×3%**, total **P(D) = 0.029**), find exact **P(B₂ | D)**!",
+     "who": "isha"
+    },
+    {
+     "id": "a4",
+     "start": 794.605,
+     "end": 802.093,
+     "cap": "**Normal:** **9/29**! Branch **B₂ ∩ D = 0.009**, divided by **0.029** clears decimals to **9/29**!",
+     "who": "norm"
+    },
+    {
+     "id": "q5",
+     "start": 802.373,
+     "end": 810.523,
+     "cap": "**Sigma:** Question 5 **[HL]**: Continuous PDF **f(x) = kx²** on **[0, 3]** (**0** elsewhere). Find exact **k** and the **mode**!",
+     "who": "sigma"
+    },
+    {
+     "id": "a5",
+     "start": 814.803,
+     "end": 819.88,
+     "cap": "**Sigma:** **k = 1/9** (**∫₀³ kx² dx = 9k = 1**), and **Mode = 3** — monotonic PDF peaks at the right endpoint!",
+     "who": "sigma"
+    },
+    {
+     "id": "outro",
+     "start": 820.16,
+     "end": 828.907,
+     "cap": "**Dr Wong:** Strictly inside bounds. Now open **Practise** for the Quick check, flashcards, drills, and AI-marked IB exam questions!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sting1",
+     "start": 829.187,
+     "end": 838.957,
+     "cap": "**Normal:** Five out of five, Isha! Welcome to the **Within Bounds Club** — every **σ** rooted, every **1.5 × IQR** fenced, and every PDF integrating to **1**!",
+     "who": "norm"
+    },
+    {
+     "id": "sting2",
+     "start": 839.237,
+     "end": 850.523,
+     "cap": "**Isha:** YES! Celebrate on TI-Nspire: normCdf(40, 60, 50, 16) — WAIT, **√16 = 4**, **σx** not **sx**, and **Given Goes Under**!",
+     "who": "isha"
+    }
+   ]
+  }
+ ],
+ "total": 851.723
+}

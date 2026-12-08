@@ -1,0 +1,587 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "Complex Planes, Real Proofs!",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 70.927,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 13.699,
+     "cap": "IB Maths Room A1, Singapore. **Topic 1B** is pure **Higher Level** — complex numbers, formal proof (**FA2029** removed counterexample), and 3×3 systems.",
+     "who": "narr"
+    },
+    {
+     "id": "isha1",
+     "start": 13.979,
+     "end": 29.381,
+     "cap": "**Isha:** Grade this, Dr Wong! Im(3 − 5i) is −5i, arg(−1 − i) is π/4, induction assumes P(k) for ALL k, and [0, 0, 0 | 0] means no solution. Easy 7?",
+     "who": "isha"
+    },
+    {
+     "id": "wong1",
+     "start": 29.661,
+     "end": 35.635,
+     "cap": "**Dr Wong:** Four Higher Level traps in one breath, Isha. Zero out of four before Paper 1 starts.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "eul1",
+     "start": 35.915,
+     "end": 45.003,
+     "cap": "**Euler:** **Im(z)** is strictly **real** (**−5**, no i)! And **−1 − i** lies in **Quadrant III**, so principal **arg ∈ (−π, π]** is **−3π/4**, not π/4!",
+     "who": "euler"
+    },
+    {
+     "id": "sig1",
+     "start": 45.283,
+     "end": 52.92,
+     "cap": "**Sigma:** Never assume **P(k) for all k** — assume it for **SOME k**, prove **P(k + 1)**, and use **contradiction** when negating clashes!",
+     "who": "sigma"
+    },
+    {
+     "id": "nrm1",
+     "start": 53.2,
+     "end": 60.432,
+     "cap": "**Normal:** Row **[0, 0, 0 | 0]** frees a parameter into an **infinite line**! Only **[0, 0, 0 | q]** (**q ≠ 0**) has no solution.",
+     "who": "norm"
+    },
+    {
+     "id": "isha2",
+     "start": 60.712,
+     "end": 63.635,
+     "cap": "**Isha:** Reset the Argand axes before my HL Paper 1 and Paper 2 mock!",
+     "who": "isha"
+    },
+    {
+     "id": "title",
+     "start": 63.915,
+     "end": 69.227,
+     "cap": "**PROOF OR CONSEQUENCES** — Episode 2: Complex Planes, Real Proofs!",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "argand",
+   "title": "1B Complex numbers & Argand [HL]",
+   "short": "HL Argand Plane",
+   "card": true,
+   "start": 70.927,
+   "end": 173.888,
+   "lines": [
+    {
+     "id": "cart1",
+     "start": 72.727,
+     "end": 88.129,
+     "cap": "**Euler:** **[HL]** **x² + 2x + 5 = 0** hits **(x + 1)² = −4**. Define **i² = −1** → **x = −1 ± 2i**. In **z = a + bi**, **Re(z) = a** and **Im(z) = b** are **real**, and **iⁿ** cycles every 4: **i, −1, −i, 1**!",
+     "who": "euler"
+    },
+    {
+     "id": "conj1",
+     "start": 88.409,
+     "end": 107.14,
+     "cap": "**Dr Wong:** **[HL]** Multiply via **i² = −1**: **(ac − bd) + (ad + bc)i**. Conjugate **z∗ = a − bi** gives real **z · z∗ = a² + b² = |z|²**, **Re(z) = (z + z∗)/2**, **Im(z) = (z − z∗)/(2i)**, **z = z∗** real, **z = −z∗** pure imaginary.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "div1",
+     "start": 107.42,
+     "end": 117.66,
+     "cap": "**Isha:** **[HL]** **Realise** **z = (7 + i)/(1 − 2i)** via **1 + 2i**: **(7 + 15i − 2)/(1² + 2²) = (5 + 15i)/5 = 1 + 3i**, so **|z| = √10** (check: **√50/√5 = √10**)!",
+     "who": "isha"
+    },
+    {
+     "id": "arg1",
+     "start": 117.94,
+     "end": 128.841,
+     "cap": "**Euler:** **[HL]** On the 2D **Argand plane**, **modulus** **|z| = √(a² + b²)** obeys **|zw| = |z||w|**, **|z/w| = |z|/|w|**, **|zⁿ| = |z|ⁿ**. **Principal argument** **arg(z)** lies strictly in **(−π, π]** — negative real axis is **+π**!",
+     "who": "euler"
+    },
+    {
+     "id": "quad1",
+     "start": 129.121,
+     "end": 144.929,
+     "cap": "**Dr Wong:** **[HL]** **Quadrant Rule**: ALWAYS sketch first! Acute **α = arctan(|b|/|a|)**: **Q1: α**, **Q2: π − α**, **Q3: −(π − α)**, **Q4: −α**. For **−1 − i** in Q3, **arg = −3π/4** — never blind **arctan(1) = π/4**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "exq3",
+     "start": 145.209,
+     "end": 156.623,
+     "cap": "**Isha:** **[HL]** Example: **z = −√3 − i** lies in **Q3**. **|z| = √(3 + 1) = 2**, acute **α = arctan(1/√3) = π/6**, so clockwise **arg(z) = −(π − π/6) = −5π/6**!",
+     "who": "isha"
+    },
+    {
+     "id": "loci1",
+     "start": 156.903,
+     "end": 172.988,
+     "cap": "**Normal:** **[HL]** **|z − w|** builds **Argand loci**: **|z − z₀| = R** (circle), **arg(z − z₀) = α** (open ray), and **|z − z₁| = |z − z₂|** (bisector) — e.g. **|z − (2 + i)| = |z + 4 − 3i|** → **y = 3x + 5**.",
+     "who": "norm"
+    }
+   ]
+  },
+  {
+   "id": "eulerform",
+   "title": "1B Polar, Euler & De Moivre [HL]",
+   "short": "HL Euler & De Moivre",
+   "card": true,
+   "start": 173.888,
+   "end": 276.529,
+   "lines": [
+    {
+     "id": "form1",
+     "start": 175.688,
+     "end": 188.744,
+     "cap": "**Euler:** **[HL]** Powers of **1 + i** scale by **√2** and rotate by **π/4**, predicting **(1 + i)⁸ = 16**! With **a = r cos θ**, **b = r sin θ**, **polar** **r cis θ** and **Euler** **r e^(iθ)** (**e^(iθ) = cos θ + i sin θ**) power roots!",
+     "who": "euler"
+    },
+    {
+     "id": "sign1",
+     "start": 189.024,
+     "end": 207.84,
+     "cap": "**Dr Wong:** **[HL]** Strict polar gates: **r > 0** and **+** before **i sin θ**! Rewrite **2(cos θ − i sin θ) = 2 e^(−iθ)**, **−3 e^(iπ/4) = 3 e^(−3iπ/4)**, and **(sin θ + i cos θ)ⁿ** via **cos(π/2 − θ) + i sin(π/2 − θ)** first!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "mult1",
+     "start": 208.12,
+     "end": 220.493,
+     "cap": "**Euler:** **[HL]** Hook **MM-AA** — **Moduli Multiply, Arguments Add**: **r₁r₂ e^(i(θ₁ + θ₂))**, while division divides moduli and subtracts arguments! Multiplying by **r e^(iα)** scales by **r** and rotates by **α**; adjust **±2π** into **(−π, π]**.",
+     "who": "euler"
+    },
+    {
+     "id": "dmv1",
+     "start": 220.773,
+     "end": 234.107,
+     "cap": "**Sigma:** **[HL]** **De Moivre's theorem** (**n ∈ ℤ**): **[r(cos θ + i sin θ)]ⁿ = rⁿ(cos(nθ) + i sin(nθ))**, or **(r e^(iθ))ⁿ = rⁿ e^(inθ)** — repeating a rotation by **θ** exactly **n** times rotates by **nθ**!",
+     "who": "sigma"
+    },
+    {
+     "id": "pow1",
+     "start": 234.387,
+     "end": 247.272,
+     "cap": "**Isha:** **[HL]** Example: **(1 − √3 i)⁶**! In Q4, **r = 2**, **θ = −π/3** → **2 e^(−iπ/3)**. By De Moivre: **2⁶ e^(−2iπ) = 64(cos(−2π) + i sin(−2π)) = 64**!",
+     "who": "isha"
+    },
+    {
+     "id": "trig1",
+     "start": 247.552,
+     "end": 260.48,
+     "cap": "**Dr Wong:** **[HL]** Triple-angle proof: expand **(cos θ + i sin θ)³**, equate real parts to **cos³θ − 3 cos θ sin²θ**, and sub **sin²θ = 1 − cos²θ** → **cos(3θ) = 4 cos³θ − 3 cos θ**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "red1",
+     "start": 260.76,
+     "end": 275.629,
+     "cap": "**Sigma:** **[HL]** Power-reduction: for **z = e^(iθ)**, **zⁿ + z⁻ⁿ = 2 cos(nθ)** and **zⁿ − z⁻ⁿ = 2i sin(nθ)**! Complex **phasors** **V = V₀ e^(iωt)** solve AC circuits, and quantum probability is **|ψ|² = ψ · ψ∗**.",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "nthroots",
+   "title": "1B Conjugate & nth roots [HL]",
+   "short": "HL Conjugate & Roots",
+   "card": true,
+   "start": 276.529,
+   "end": 362.251,
+   "lines": [
+    {
+     "id": "fta1",
+     "start": 278.329,
+     "end": 292.815,
+     "cap": "**Dr Wong:** **[HL]** **Fundamental Theorem of Algebra**: degree **n** has **n** complex roots. Under the **Conjugate Root Theorem**, **real coefficients** pair non-real roots **a ± bi** — so odd-degree real polynomials always have a real root!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "quadf",
+     "start": 293.095,
+     "end": 308.007,
+     "cap": "**Isha:** **[HL]** Conjugate pair **w, w∗** forms real quadratic factor **z² − 2 Re(w) z + |w|²**! Check real coefficients first — **P(z) = z − (2 + i)** has root **2 + i**, NOT **2 − i**!",
+     "who": "isha"
+    },
+    {
+     "id": "nth1",
+     "start": 308.287,
+     "end": 320.959,
+     "cap": "**Euler:** **[HL]** Solving **zⁿ = r e^(iθ)**: add **+ 2kπ** BEFORE dividing by **n**: **zₖ = r^(1/n) e^(i(θ + 2kπ)/n)** (**k = 0, …, n − 1**)! In **ℂ**, **z³ = 8** has **THREE** roots: **2**, **−1 + √3 i**, **−1 − √3 i**!",
+     "who": "euler"
+    },
+    {
+     "id": "poly1",
+     "start": 321.239,
+     "end": 330.945,
+     "cap": "**Euler:** **[HL]** All **n** roots sit on the circle of radius **r^(1/n)**, starting at **θ/n** spaced by **2π/n**, forming a **regular n-gon** (**n ≥ 3**)! Since the **zⁿ⁻¹** term is **0**, the **sum of all n roots is always 0**!",
+     "who": "euler"
+    },
+    {
+     "id": "ex3r",
+     "start": 331.225,
+     "end": 347.268,
+     "cap": "**Isha:** **[HL]** Example: **z³ = −8i = 8 e^(i(−π/2 + 2kπ))** → **zₖ = 2 e^(i(−π/6 + 2kπ/3))**: **z₀ = √3 − i**, **z₁ = 2i**, and **z₂ = 2 e^(i·7π/6)** shifts by **−2π** to **2 e^(−i·5π/6) = −√3 − i**!",
+     "who": "isha"
+    },
+    {
+     "id": "fft1",
+     "start": 347.548,
+     "end": 361.351,
+     "cap": "**Sigma:** **[HL]** Speed tip: rotate one root **w₀** by **e^(i·2π/n)** for the rest! The **Fast Fourier Transform** uses **nth roots of unity** **e^(i·2πk/n)** to power MP3 audio, 5G OFDM, and MRI scans!",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "induction",
+   "title": "1B Mathematical induction [HL]",
+   "short": "HL Induction",
+   "card": true,
+   "start": 362.251,
+   "end": 456.38,
+   "lines": [
+    {
+     "id": "why1",
+     "start": 364.051,
+     "end": 376.893,
+     "cap": "**Dr Wong:** **[HL]** Under **FA2029** (AHL 1.15), formal proof tests **Mathematical Induction** and **Proof by Contradiction** (counterexample removed). Checking **1, 4, 9, 16** tests four odd sums, never infinitely many!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "dom1",
+     "start": 377.173,
+     "end": 388.608,
+     "cap": "**Sigma:** **[HL]** Induction is a domino chain! Follow **B-H-S-C**: **B**ase case **P(n₀)** (LHS and RHS separately), **H**ypothesis (assume **P(k)** for **some k ≥ n₀**), **S**tep (prove **P(k + 1)** using **P(k)**), and **C**onclude!",
+     "who": "sigma"
+    },
+    {
+     "id": "trap1",
+     "start": 388.888,
+     "end": 401.048,
+     "cap": "**Dr Wong:** **[HL]** NEVER write 'Assume P(k) for **all** k' (circular — loses M1!), and NEVER work both sides of **P(k + 1)** to **0 = 0** — start from ONE side, and write the full R1 conclusion!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "fam1",
+     "start": 401.328,
+     "end": 411.675,
+     "cap": "**Normal:** **[HL]** Five HL induction families: **Summations** (add term **k + 1**), **Divisibility** (**f(k) = dA**), **Inequalities** (**n₀ = 4** or **5** with a bridge), **Higher Derivatives**, and **De Moivre's Theorem**!",
+     "who": "norm"
+    },
+    {
+     "id": "div1",
+     "start": 411.955,
+     "end": 427.955,
+     "cap": "**Isha:** **[HL]** Divisibility: prove **3 | (7ⁿ − 4ⁿ)** (**n ∈ ℤ⁺**). Base **n = 1**: **7 − 4 = 3** ✓. Assume **7ᵏ = 3A + 4ᵏ** (**some k**). Step: **7(3A + 4ᵏ) − 4·4ᵏ = 21A + 3·4ᵏ = 3(7A + 4ᵏ)**! Conclude!",
+     "who": "isha"
+    },
+    {
+     "id": "ineq1",
+     "start": 428.235,
+     "end": 442.485,
+     "cap": "**Sigma:** **[HL]** Inequality (**n₀ = 5**): prove **2ⁿ > n²**. Base **5**: **32 > 25** ✓. Assume **2ᵏ > k²** (**some k ≥ 5**). Step: **2ᵏ⁺¹ > 2k²**, and **2k² − (k + 1)² = (k − 1)² − 2 ≥ 14 > 0**!",
+     "who": "sigma"
+    },
+    {
+     "id": "wo1",
+     "start": 442.765,
+     "end": 455.48,
+     "cap": "**Dr Wong:** **[HL]** Induction rests on the **Well-Ordering Principle** — any failure has a **smallest** counter-case **m**, where **P(m − 1)** forces **P(m)** true, a contradiction! Software engineers use it for loop invariants.",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "contradiction",
+   "title": "1B Proof by contradiction [HL]",
+   "short": "HL Contradiction",
+   "card": true,
+   "start": 456.38,
+   "end": 528.768,
+   "lines": [
+    {
+     "id": "ndcc1",
+     "start": 458.18,
+     "end": 470.169,
+     "cap": "**Dr Wong:** **[HL]** To prove **√2** can NEVER be a fraction, use **Proof by Contradiction**! Follow **N-D-C-C**: **N**egate **P** (**¬P**), **D**educe valid steps, hit a logical **C**lash (**⊥**), and **C**onclude **P** is true!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "neg1",
+     "start": 470.449,
+     "end": 479.964,
+     "cap": "**Normal:** **[HL]** Exact negation: **'if A then B'** negates to **'A is true AND B is false'** — NEVER 'if not A then not B'! For irrationality, always assume lowest terms: **gcd(a, b) = 1**!",
+     "who": "norm"
+    },
+    {
+     "id": "rt2a",
+     "start": 480.244,
+     "end": 491.337,
+     "cap": "**Isha:** **[HL]** Prove **√2** irrational: assume **√2 = a/b** (**gcd(a, b) = 1**). Squaring gives **a² = 2b²** (even). Since odd squared **(2m + 1)² = 4m² + 4m + 1** is odd, **a** is even: **a = 2m**!",
+     "who": "isha"
+    },
+    {
+     "id": "rt2b",
+     "start": 491.617,
+     "end": 503.969,
+     "cap": "**Isha:** **[HL]** Sub **a = 2m**: **4m² = 2b²** → **b² = 2m²**, forcing **b** even too! **CONTRADICTION (⊥)!** **2** divides both **a** and **b**, clashing with **gcd(a, b) = 1** — so **√2** is irrational!",
+     "who": "isha"
+    },
+    {
+     "id": "prime1",
+     "start": 504.249,
+     "end": 515.364,
+     "cap": "**Dr Wong:** **[HL]** Always justify why **p | a² ⇒ p | a** (parity for 2; prime factorisation for prime **p** like **√3, √5**) — that step BREAKS for **√4**, since **4 | 2²** without dividing **2**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "more1",
+     "start": 515.644,
+     "end": 527.868,
+     "cap": "**Sigma:** **[HL]** Two more classics: **log₂(3) = a/b** gives **2ᵃ = 3ᵇ** (**even = odd**, ⊥)! And **Euclid's infinite primes** (**RSA**): assume finite **p₁…pₖ**; **N = p₁…pₖ + 1** leaves remainder **1** for every **pᵢ**!",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "systems",
+   "title": "1B 3×3 systems & 3D planes [HL]",
+   "short": "HL 3×3 Systems",
+   "card": true,
+   "start": 528.768,
+   "end": 616.305,
+   "lines": [
+    {
+     "id": "tobl1",
+     "start": 530.568,
+     "end": 542.131,
+     "cap": "**Euler:** **[HL]** Can three 3D planes have **NO common point** when **no two are parallel**? YES — a **Toblerone box** (triangular prism)! Every pair meets in parallel lines. **Gaussian elimination** reveals every setup!",
+     "who": "euler"
+    },
+    {
+     "id": "ops1",
+     "start": 542.411,
+     "end": 554.485,
+     "cap": "**Dr Wong:** **[HL]** Write augmented matrix **[A | d]** and use three **reversible row operations**: **Swap** (**Rᵢ ↔ Rⱼ**), **Scale** (**cRᵢ, c ≠ 0**), **Add multiple** (**Rᵢ + cRⱼ**). Put **1** in Row 1, clear column by column, label steps!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "geom1",
+     "start": 554.765,
+     "end": 566.328,
+     "cap": "**Euler:** **[HL]** Row 3 **[0, 0, p | q]**: **Pivot = Point** (**p ≠ 0**); **Zero-Zero = Line** (**p = q = 0**, sheaf, or same plane if R2 vanishes); **Zero-NonZero = No Go** (**p = 0, q ≠ 0**, prism/parallel)!",
+     "who": "euler"
+    },
+    {
+     "id": "trap1",
+     "start": 566.608,
+     "end": 577.957,
+     "cap": "**Normal:** **[HL]** **Parameter Trap**: NEVER divide a row by **(k − 3)** — at **k = 3** you divide by zero and hide the critical case! And **det(A) = 0** only rules out a unique point — inspect RHS **q**!",
+     "who": "norm"
+    },
+    {
+     "id": "par1",
+     "start": 578.237,
+     "end": 588.947,
+     "cap": "**Isha:** **[HL]** Example: **x + y + 2z = 4**, **2x + 3y + 5z = 9**, **x + 2y + kz = m**. **R₂ − 2R₁ → [0, 1, 1 | 1]**; **R₃ − R₁ → [0, 1, k − 2 | m − 4]**; **R₃ − R₂ → [0, 0, k − 3 | m − 5]**!",
+     "who": "isha"
+    },
+    {
+     "id": "par2",
+     "start": 589.227,
+     "end": 603.797,
+     "cap": "**Isha:** **[HL]** Classify **(k − 3)z = m − 5**: **Unique** (**k ≠ 3**); **Inconsistent** (**k = 3, m ≠ 5**); **Infinite** (**k = 3, m = 5**) — set **z = t** → **y = 1 − t**, **x = 3 − t** → **(3 − t, 1 − t, t)**!",
+     "who": "isha"
+    },
+    {
+     "id": "chk1",
+     "start": 604.077,
+     "end": 615.405,
+     "cap": "**Dr Wong:** **[HL]** Sub back into **all three** equations — test **t = 0** **(3, 1, 0)** and **t = 1** **(2, 0, 1)**, or verify unique **(3, 2, 1)** for **x−y+z=2, 2x+y−z=7, x+2y+z=8** — powering 3D trusses and traffic flow!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 616.305,
+   "end": 692.965,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 618.105,
+     "end": 624.249,
+     "cap": "**Dr Wong:** Four Topic 1B memory hooks and six Higher Level examiner traps — protect every mark.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "hooks",
+     "start": 624.529,
+     "end": 641.489,
+     "cap": "**Isha:** **MM-AA** (Moduli Multiply, Arguments Add)! **B-H-S-C** (Base, Hypothesis some k, Step, Conclude)! **N-D-C-C** (Negate, Deduce, Clash, Conclude)! **Pivot = Point · Zero-Zero = Line · Zero-NonZero = No Go**!",
+     "who": "isha"
+    },
+    {
+     "id": "t1",
+     "start": 641.769,
+     "end": 649.321,
+     "cap": "**Euler:** Trap 1: Putting **i** inside **Im(z)** (**Im(3 − 5i) = −5**!), or leaving **7π/6** outside **(−π, π]** — subtract **2π** and sketch the quadrant!",
+     "who": "euler"
+    },
+    {
+     "id": "t2",
+     "start": 649.601,
+     "end": 659.649,
+     "cap": "**Dr Wong:** Trap 2: Applying De Moivre directly to **(sin θ + i cos θ)ⁿ** or **cos θ − i sin θ** — rewrite with **r > 0** and **+** first!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t3",
+     "start": 659.929,
+     "end": 667.588,
+     "cap": "**Isha:** Trap 3: Dropping **+ 2kπ** before dividing by **n** (loses **n − 1** roots!), or using **Conjugate Root Theorem** without **real** coefficients!",
+     "who": "isha"
+    },
+    {
+     "id": "t4",
+     "start": 667.868,
+     "end": 675.164,
+     "cap": "**Sigma:** Trap 4: Writing 'for all k' instead of 'for **some** k', working both sides of **P(k + 1)** to **0 = 0**, skipping base checks, or dropping the **R1** conclusion!",
+     "who": "sigma"
+    },
+    {
+     "id": "t5",
+     "start": 675.444,
+     "end": 684.02,
+     "cap": "**Normal:** Trap 5: Jumping from **p | a²** to **p | a** without justifying primality/parity, or getting the negation of **'if A then B'** wrong!",
+     "who": "norm"
+    },
+    {
+     "id": "t6",
+     "start": 684.3,
+     "end": 692.065,
+     "cap": "**Dr Wong:** Trap 6: Dividing a row by **(k − 3)** (erases **k = 3**!), or calling **[0, 0, 0 | 0]** 'no solution' when it is an **infinite line**!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 692.965,
+   "end": 816.992,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 694.765,
+     "end": 700.483,
+     "cap": "**Isha:** Five rapid Topic 1B Higher Level questions! Say each answer out loud before the timer closes.",
+     "who": "isha"
+    },
+    {
+     "id": "q1",
+     "start": 700.763,
+     "end": 707.973,
+     "cap": "**Euler:** Question 1 **[HL]**: Find **|z|**, principal **arg(z) ∈ (−π, π]**, and **Im(z)** for **z = −√3 − i**.",
+     "who": "euler"
+    },
+    {
+     "id": "a1",
+     "start": 712.253,
+     "end": 718.525,
+     "cap": "**Euler:** **|z| = 2**, **arg(z) = −5π/6** (Quadrant III!), and **Im(z) = −1** (real, no i)!",
+     "who": "euler"
+    },
+    {
+     "id": "q2",
+     "start": 718.805,
+     "end": 724.373,
+     "cap": "**Sigma:** Question 2 **[HL]**: Evaluate **(1 − √3 i)⁶** in exact Cartesian form.",
+     "who": "sigma"
+    },
+    {
+     "id": "a2",
+     "start": 728.653,
+     "end": 735.587,
+     "cap": "**Sigma:** **64**! **2 e^(−iπ/3)** raised to **6** gives **64 e^(−2iπ) = 64**!",
+     "who": "sigma"
+    },
+    {
+     "id": "q3",
+     "start": 735.867,
+     "end": 743.675,
+     "cap": "**Isha:** Question 3 **[HL]**: How many roots does **z³ = 8** have in **ℂ**, what is their sum, and what condition does Conjugate Root need?",
+     "who": "isha"
+    },
+    {
+     "id": "a3",
+     "start": 747.955,
+     "end": 754.312,
+     "cap": "**Dr Wong:** **3** roots (**2**, **−1 ± √3 i**), sum is **0**, and **real coefficients**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "q4",
+     "start": 754.592,
+     "end": 760.245,
+     "cap": "**Normal:** Question 4 **[HL]**: Why write **'for some k'** in induction, and why assume **gcd(a, b) = 1** for **√2**?",
+     "who": "norm"
+    },
+    {
+     "id": "a4",
+     "start": 764.525,
+     "end": 770.883,
+     "cap": "**Dr Wong:** 'For all k' is circular (loses M1); **gcd(a, b) = 1** sparks the clash when **2** divides both **a** and **b**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "q5",
+     "start": 771.163,
+     "end": 778.864,
+     "cap": "**Euler:** Question 5 **[HL]**: Row 3 reduces to **[0, 0, k − 3 | m − 5]**. Conditions for unique, infinite, and no solution?",
+     "who": "euler"
+    },
+    {
+     "id": "a5",
+     "start": 783.144,
+     "end": 790.355,
+     "cap": "**Dr Wong:** **Unique**: **k ≠ 3**; **Infinite line**: **k = 3, m = 5**; **Inconsistent**: **k = 3, m ≠ 5**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "outro",
+     "start": 790.635,
+     "end": 799.083,
+     "cap": "**Dr Wong:** Rock-solid HL proofs and planes. Now open **Practise** for Quick check, flashcards, drills, and AI-marked IB exam questions!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sting1",
+     "start": 799.363,
+     "end": 808.429,
+     "cap": "**Euler:** Five out of five, Isha! Welcome to the **Argand & Induction Club** — principal args in **(−π, π]**, **+ 2kπ** intact, zero divisions by **(k − 3)**!",
+     "who": "euler"
+    },
+    {
+     "id": "sting2",
+     "start": 808.709,
+     "end": 815.792,
+     "cap": "**Isha:** YES! On the board: 'Assume P(k) for all k' — WAIT, **for SOME k**, check the **quadrant**, and **[0, 0, 0 | 0]** is a **LINE**!",
+     "who": "isha"
+    }
+   ]
+  }
+ ],
+ "total": 816.992
+}

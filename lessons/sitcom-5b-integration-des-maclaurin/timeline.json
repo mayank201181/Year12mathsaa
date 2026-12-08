@@ -1,0 +1,524 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "Plus C or Bust!",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 76.857,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 10.52,
+     "cap": "IB Maths Room A1, Singapore. **Topic 5B** reverses differentiation — areas, volumes, ODEs, and Maclaurin series.",
+     "who": "narr"
+    },
+    {
+     "id": "isha1",
+     "start": 10.8,
+     "end": 26.821,
+     "cap": "**Isha:** Grade my warm-up, Dr Wong! ∫ 1/(2x+3) dx = ln(2x+3), distance on v = 2t−4 is 0 m, washer is π∫(R−r)² dx, and ln(1+x) uses factorials. Easy 7?",
+     "who": "isha"
+    },
+    {
+     "id": "wong1",
+     "start": 27.101,
+     "end": 35.997,
+     "cap": "**Dr Wong:** Four integration disasters in one breath, Isha. Zero out of four — no **+ C**, no inner factor, and your TI-Nspire is in DEGREE mode!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sig1",
+     "start": 36.277,
+     "end": 46.88,
+     "cap": "**Sigma:** Integration turns **Riemann sums** into exact totals — **[HL]** adds **by-parts** and **Maclaurin** series (plain **n** on **ln(1 + x)**)!",
+     "who": "sigma"
+    },
+    {
+     "id": "eul1",
+     "start": 47.16,
+     "end": 57.869,
+     "cap": "**Euler:** **[HL] Volumes** square radii first: **π∫(R² − r²) dx**! First-order **ODEs** yield to separation, **y = vx**, and integrating factors!",
+     "who": "euler"
+    },
+    {
+     "id": "nrm1",
+     "start": 58.149,
+     "end": 67.003,
+     "cap": "**Normal:** Definite integrals are **signed** — split at roots for distance! Powers **MRT** braking, **rockets**, **IV drips**, and **calculators**!",
+     "who": "norm"
+    },
+    {
+     "id": "isha2",
+     "start": 67.283,
+     "end": 70.504,
+     "cap": "**Isha:** **RADIANS** locked, **+ C** on my sleeve — wipe the board before the mock!",
+     "who": "isha"
+    },
+    {
+     "id": "title",
+     "start": 70.784,
+     "end": 75.157,
+     "cap": "**PROOF OR CONSEQUENCES** — Episode 8: Plus C or Bust!",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "antideriv",
+   "title": "5B Antiderivatives & u-sub [SL]",
+   "short": "SL Antideriv & u-sub",
+   "card": true,
+   "start": 76.857,
+   "end": 155.045,
+   "lines": [
+    {
+     "id": "def1",
+     "start": 78.657,
+     "end": 89.409,
+     "cap": "**Sigma:** **[SL]** **Integration** reverses differentiation: if **F′(x) = f(x)**, every **antiderivative** is **F(x) + C** — a parallel family until a **boundary condition** **(x₀, y₀)** fixes **C**!",
+     "who": "sigma"
+    },
+    {
+     "id": "tbl1",
+     "start": 89.689,
+     "end": 108.527,
+     "cap": "**Dr Wong:** **[SL]** Core rules (**RADIANS**!): **xⁿ → xⁿ⁺¹/(n+1)+C** (**n ≠ −1**), **1/x → ln|x|+C**, **e^(ax+b)**, **sin → −(1/a)cos**, **cos → (1/a)sin**. Trap: **∫ 1/(2x+3) dx = (1/2) ln|2x+3| + C**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sub1",
+     "start": 108.807,
+     "end": 121.884,
+     "cap": "**Euler:** **[SL]** Reverse the chain rule by **inspection** (**f′/f → ln|f|+C**, **f′·fⁿ → fⁿ⁺¹/(n+1)+C**) or **u-substitution** (**du = g′(x) dx**). On definite integrals, **convert limits** to **u = g(a), g(b)**!",
+     "who": "euler"
+    },
+    {
+     "id": "ex1",
+     "start": 122.164,
+     "end": 140.724,
+     "cap": "**Isha:** **[SL]** Worked example: **f′(x) = 6x(x² + 1)²** through **(0, 5)**. Let **u = x² + 1**, **6x dx = 3 du** → **u³ + C = (x² + 1)³ + C**. Sub **f(0) = 5**: **1 + C = 5** → **C = 4**, **f(x) = (x² + 1)³ + 4**!",
+     "who": "isha"
+    },
+    {
+     "id": "ftc1",
+     "start": 141.004,
+     "end": 154.145,
+     "cap": "**Sigma:** **[SL]** A **definite integral** is the limit of **Riemann sums** **∑ f(xᵢ) Δx** as **Δx → 0**. By the **Fundamental Theorem of Calculus**, **A′(x) = f(x)** collapses that sum to **F(b) − F(a)** — **+ C** cancels!",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "areakin",
+   "title": "5B Signed area & kinematics [SL]",
+   "short": "SL Area & Kinematics",
+   "card": true,
+   "start": 155.045,
+   "end": 228.561,
+   "lines": [
+    {
+     "id": "sign1",
+     "start": 156.845,
+     "end": 170.2,
+     "cap": "**Normal:** **[SL]** Definite integrals compute **signed area**: above the **x**-axis adds **+A₁**, below adds **−A₂** (**A₁ − A₂**). For **total area** **∫ₐᵇ |f(x)| dx**, split at every root **c** in **(a, b)** and sum **A₁ + A₂**!",
+     "who": "norm"
+    },
+    {
+     "id": "btwn1",
+     "start": 170.48,
+     "end": 182.469,
+     "cap": "**Euler:** **[SL]** **Area between curves**: solve **f(x) = g(x)** for intersections and integrate **(y_top − y_bottom) dx**. Parity shortcut on **[−a, a]**: **odd** functions give **0**; **even** give **2 ∫₀ᵃ f(x) dx**!",
+     "who": "euler"
+    },
+    {
+     "id": "kin1",
+     "start": 182.749,
+     "end": 199.667,
+     "cap": "**Dr Wong:** **[SL]** **Kinematics** (**Singapore MRT** braking!): **v = ds/dt**, **a = dv/dt**. **∫ v dt** gives **displacement**; **∫ |v| dt** gives **total distance**! On **v = 2t − 4** over **[0, 4]**: **−4 m** then **+4 m** → displacement **0 m**, distance **8 m**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "ex2",
+     "start": 199.947,
+     "end": 217.845,
+     "cap": "**Isha:** **[SL]** Worked kinematics: **v(t) = t² − 4t + 3** on **[0, 4]**, **F(t) = t³/3 − 2t² + 3t**. Displacement **F(4) − F(0) = 64/3 − 20 = 4/3 m**. Roots **t = 1, 3** give distance **4/3 + 4/3 + 4/3 = 4 m**!",
+     "who": "isha"
+    },
+    {
+     "id": "gdc1",
+     "start": 218.125,
+     "end": 227.661,
+     "cap": "**Normal:** **[SL]** Paper 2 speed-run: enter **nInt(abs(v(t)), t, t1, t2)** on TI-Nspire CX, lock **RADIANS** mode for trig, and sketch a quick sign chart so no root escapes!",
+     "who": "norm"
+    }
+   ]
+  },
+  {
+   "id": "ibppf",
+   "title": "5B Parts, partial frac & inv-trig [HL]",
+   "short": "HL Parts & Inv-Trig",
+   "card": true,
+   "start": 228.561,
+   "end": 309.139,
+   "lines": [
+    {
+     "id": "ibp1",
+     "start": 230.361,
+     "end": 246.959,
+     "cap": "**Sigma:** **[HL]** Substitution stalls on **x eˣ**, so reverse the Product Rule into **Integration by Parts**: **∫ u (dv/dx) dx = uv − ∫ v (du/dx) dx**! Pick **u** via **LIATE** (Logs, Inverse trig, Algebraic, Trig, Exponential); for **ln x** alone, set **dv/dx = 1**!",
+     "who": "sigma"
+    },
+    {
+     "id": "ex3",
+     "start": 247.239,
+     "end": 262.023,
+     "cap": "**Isha:** **[HL]** Definite IBP: **∫₀¹ x e^(2x) dx**. Set **u = x**, **dv/dx = e^(2x)** (**v = (1/2)e^(2x)**) → **[(1/2)x e^(2x) − (1/4)e^(2x)]₀¹ = (e²/2 − e²/4) − (0 − 1/4) = (e² + 1)/4**!",
+     "who": "isha"
+    },
+    {
+     "id": "cyc1",
+     "start": 262.303,
+     "end": 277.428,
+     "cap": "**Dr Wong:** **[HL]** Run **repeated IBP** twice on **x² eˣ**. On **cyclic ('boomerang') IBP** like **e^(ax) sin(bx)** (**RL circuits**!), label **I**, run IBP twice with the same **u** family, collect **I** left, and divide!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "pf1",
+     "start": 277.708,
+     "end": 291.02,
+     "cap": "**Euler:** **[HL]** **Partial fractions** split a **proper** rational function **P(x)/Q(x)** into linear terms integrating to **ln|ax + b|** or powers. If **deg(top) ≥ deg(bottom)**, do **polynomial division FIRST** — and check **u = denominator**!",
+     "who": "euler"
+    },
+    {
+     "id": "inv1",
+     "start": 291.3,
+     "end": 308.239,
+     "cap": "**Sigma:** **[HL]** Inverse-trig rules: **∫ 1/(a² + x²) dx = (1/a) arctan(x/a) + C** vs **∫ 1/√(a² − x²) dx = arcsin(x/a) + C**. Hook: **ArcTAN takes a '1/a' TAN; ArcSIN stays SINgle!** Complete the square on **1/(x² + 4x + 13)**, or sub **a sin θ / a tan θ**!",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "volumes",
+   "title": "5B Volumes of revolution [HL]",
+   "short": "HL Volumes",
+   "card": true,
+   "start": 309.139,
+   "end": 374.993,
+   "lines": [
+    {
+     "id": "disk1",
+     "start": 310.939,
+     "end": 325.509,
+     "cap": "**Euler:** **[HL]** Rotating **2π** radians slices a solid into circular **disks** **dV = π r² dx** (like **rocket nozzles**!). About **x**-axis: **V = π ∫ₐᵇ y² dx**. About **y**-axis: **V = π ∫_c^d x² dy** — rewrite **x²** in **y** AND convert **limits to y**!",
+     "who": "euler"
+    },
+    {
+     "id": "wash1",
+     "start": 325.789,
+     "end": 342.131,
+     "cap": "**Dr Wong:** **[HL]** For a **hollow washer** between outer **R** and inner **r**: **V = π ∫ₐᵇ (R² − r²) dx** — NEVER **π ∫ (R − r)² dx**! Hook: **Square First, Subtract Second, Multiply by Pi!** Sanity-check against cylinder **π R² h**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "ex4",
+     "start": 342.411,
+     "end": 359.008,
+     "cap": "**Isha:** **[HL]** Worked volume: rotate **y = 1/√(4 + x²)** on **[0, 2]** about the **x**-axis. **y² = 1/(2² + x²)** (**a = 2**) → **V = π [(1/2) arctan(x/2)]₀² = (π/2)(π/4) = π²/8**!",
+     "who": "isha"
+    },
+    {
+     "id": "horn1",
+     "start": 359.288,
+     "end": 374.093,
+     "cap": "**Sigma:** **[HL]** About the **y**-axis: **y = √x** (**y ∈ [0, 2]**) gives **x² = y⁴** → **V = π ∫₀² y⁴ dy = 32π/5**! Paradox: **Gabriel's Horn** (**y = 1/x, x ≥ 1**) has INFINITE area yet FINITE volume **V = π**!",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "odes",
+   "title": "5B First-order ODEs [HL]",
+   "short": "HL Diff Equations",
+   "card": true,
+   "start": 374.993,
+   "end": 484.245,
+   "lines": [
+    {
+     "id": "sf1",
+     "start": 376.793,
+     "end": 389.636,
+     "cap": "**Normal:** **[HL]** A first-order **ODE** **dy/dx = F(x, y)** assigns a slope to every point **(x, y)**, forming a **slope field**. The **general solution** carries **C**; an initial condition **y(x₀) = y₀** picks the unique **particular solution**!",
+     "who": "norm"
+    },
+    {
+     "id": "sep1",
+     "start": 389.916,
+     "end": 406.044,
+     "cap": "**Dr Wong:** **[HL]** **3-step ODE tree** — (1) **Separation** (**dy/dx = g(x) h(y)**): move **y** left, **x** right, integrate with one **+ C**, sub initial conditions early, and check lost roots **h(y) = 0**! Write **ln A** on **dy/y = k dx** for **y = A e^(kx)**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "hom1",
+     "start": 406.324,
+     "end": 421.94,
+     "cap": "**Euler:** **[HL]** (2) **Homogeneous ODEs** depend purely on **y/x** (same degree — origin rays cut all curves at equal angles!). Sub **y = vx** and, by the Product Rule, **dy/dx = v + x (dv/dx)** — NEVER drop **v**!",
+     "who": "euler"
+    },
+    {
+     "id": "ex5",
+     "start": 422.22,
+     "end": 444.641,
+     "cap": "**Isha:** **[HL]** Worked homogeneous: **dy/dx = (x² + y²)/(xy)** (**x, y > 0**), **y(1) = 2**. Sub **y = vx**: **v + x(dv/dx) = 1/v + v** → **v dv = (1/x) dx** → **y²/(2x²) = ln x + C**. At **(1, 2)**, **C = 2** → **y = x √(2 ln x + 4)**!",
+     "who": "isha"
+    },
+    {
+     "id": "if1",
+     "start": 444.921,
+     "end": 461.433,
+     "cap": "**Sigma:** **[HL]** (3) **Linear ODEs** via **Integrating Factor** (**IV drips** **dC/dt + kC = R**!): obey **1-P-Mu-Product-C**! Make **dy/dx** coeff **1** (**dy/dx + Py = Q**), build **μ = e^(∫P dx)** (**e^(k ln x) = x^k**), collapse LHS to **(μy)′**, add **+ C BEFORE dividing by μ**!",
+     "who": "sigma"
+    },
+    {
+     "id": "ex6",
+     "start": 461.713,
+     "end": 483.345,
+     "cap": "**Dr Wong:** **[HL]** Worked linear ODE: **x(dy/dx) + 2y = 4x²** (**x > 0**), **y(1) = 3**. Divide by **x**: **P = 2/x**, **μ = x²** → **d/dx(x² y) = 4x³** → **x² y = x⁴ + C**. At **(1, 3)**, **C = 2** → **y = x² + 2/x²**!",
+     "who": "dr_wong"
+    }
+   ]
+  },
+  {
+   "id": "maclaurin",
+   "title": "5B Maclaurin series & ODEs [HL]",
+   "short": "HL Maclaurin",
+   "card": true,
+   "start": 484.245,
+   "end": 591.151,
+   "lines": [
+    {
+     "id": "mac1",
+     "start": 486.045,
+     "end": 500.296,
+     "cap": "**Sigma:** **[HL]** How do **calculator chips** compute **sin(0.2)** using only **+, −, ×, ÷**? A **Maclaurin series** matches every derivative at **x = 0**: **f(x) = ∑ f^(n)(0) xⁿ / n!** Dividing by **n!** cancels differentiating **xⁿ** **n** times!",
+     "who": "sigma"
+    },
+    {
+     "id": "stdm1",
+     "start": 500.576,
+     "end": 520.117,
+     "cap": "**Dr Wong:** **[HL]** Booklet table! All **x ∈ ℝ**: **eˣ**, odd **sin x**, even **cos x** (all use **n!**). Restricted: **ln(1 + x) = x − x²/2 + x³/3 − …** (**−1 < x ≤ 1**) and **arctan x = x − x³/3 + x⁵/5 − …** (**|x| ≤ 1**) — plain **n**, NO **n!** — plus **(1 + x)^p** (**|x| < 1**).",
+     "who": "dr_wong"
+    },
+    {
+     "id": "comb1",
+     "start": 520.397,
+     "end": 538.68,
+     "cap": "**Euler:** **[HL]** Shortcuts: **substitute** (**e^(−x²) = 1 − x² + x⁴/2 − …**), **multiply & truncate**, or **integrate** (**1/(1+x²) → arctan x**, capped at **|x| = 1** by complex poles **±i**!). Factor constants first: **ln(2 + x) = ln 2 + ln(1 + x/2)**!",
+     "who": "euler"
+    },
+    {
+     "id": "ex7",
+     "start": 538.96,
+     "end": 557.989,
+     "cap": "**Isha:** **[HL]** Multiply **eˣ cos x** to **x³**: **(1 + x + x²/2 + x³/6)(1 − x²/2)** → **x²** cancels (**1/2 − 1/2 = 0**), **x³** gives **(1/6 − 1/2)x³ = −x³/3** → **1 + x − x³/3**! Bonus: cracks **(sin x − x)/x³ → −1/6**!",
+     "who": "isha"
+    },
+    {
+     "id": "ode1",
+     "start": 558.269,
+     "end": 571.112,
+     "cap": "**Sigma:** **[HL]** **Maclaurin ODE solutions** tackle **dy/dx = y² + x** with NO elementary formula! Read **y(0)**, plug in for **y′(0)**, differentiate **implicitly** for **y″(0), y‴(0)**, and divide every term by **n!**!",
+     "who": "sigma"
+    },
+    {
+     "id": "ex8",
+     "start": 571.392,
+     "end": 590.251,
+     "cap": "**Isha:** **[HL]** Worked ODE: **dy/dx = y² + x**, **y(0) = 1**. **y′(0) = 1**; **y″ = 2yy′ + 1 → 3**; **y‴ = 2(y′)² + 2yy″ → 8**. Divide by **2!, 3!**: **y(x) = 1 + x + (3/2)x² + (4/3)x³**!",
+     "who": "isha"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 591.151,
+   "end": 671.011,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 592.951,
+     "end": 599.223,
+     "cap": "**Dr Wong:** Four Topic 5B memory hooks and six Paper 1 and 2 IB examiner traps — protect every mark.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "hooks",
+     "start": 599.503,
+     "end": 611.343,
+     "cap": "**Isha:** **[HL] LIATE**! **ArcTAN takes a '1/a' TAN; ArcSIN stays SINgle!** **Square First, Subtract Second, Multiply by Pi!** And **1-P-Mu-Product-C**!",
+     "who": "isha"
+    },
+    {
+     "id": "t1",
+     "start": 611.623,
+     "end": 621.009,
+     "cap": "**Dr Wong:** Trap 1 **[SL]**: Dropping **+ C**, missing **1/2** on **∫ 1/(2x + 3) dx**, or leaving TI-Nspire in **DEGREE** mode!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t2",
+     "start": 621.289,
+     "end": 629.204,
+     "cap": "**Normal:** Trap 2 **[SL]**: Not splitting at roots of **f(x) = 0** or **v(t) = 0**, or keeping old **x**-limits after **u**-substitution!",
+     "who": "norm"
+    },
+    {
+     "id": "t3",
+     "start": 629.484,
+     "end": 637.591,
+     "cap": "**Euler:** Trap 3 **[HL]**: Writing **π∫(R − r)² dx**, dropping **π**, not squaring **y**, or using **x**-limits on a **y**-axis volume!",
+     "who": "euler"
+    },
+    {
+     "id": "t4",
+     "start": 637.871,
+     "end": 646.212,
+     "cap": "**Sigma:** Trap 4 **[HL]**: Adding **1/a** to **arcsin(x/a)**, or running **partial fractions** on an improper fraction before dividing!",
+     "who": "sigma"
+    },
+    {
+     "id": "t5",
+     "start": 646.492,
+     "end": 658.823,
+     "cap": "**Dr Wong:** Trap 5 **[HL]**: Dropping **v** in **dy/dx = v + x(dv/dx)**, forgetting coeff **1** before **P(x)**, or adding **+ C** AFTER dividing by **μ(x)**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t6",
+     "start": 659.103,
+     "end": 670.111,
+     "cap": "**Isha:** Trap 6 **[HL]**: Putting **n!** in **ln(1 + x)**, forgetting to divide **f^(n)(0)** by **n!**, or expanding **ln(2 + x)** / **(4 + x)^(1/2)** without factoring constants first!",
+     "who": "isha"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 671.011,
+   "end": 797.491,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 672.811,
+     "end": 678.613,
+     "cap": "**Isha:** Five rapid Topic 5B questions! Say each answer out loud before the timer closes.",
+     "who": "isha"
+    },
+    {
+     "id": "q1",
+     "start": 678.893,
+     "end": 686.509,
+     "cap": "**Dr Wong:** Question 1 **[SL]**: Exact indefinite integral of **1/(2x + 3)** — and spot the two traps!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "a1",
+     "start": 690.789,
+     "end": 697.531,
+     "cap": "**Dr Wong:** **(1/2) ln|2x + 3| + C**! Divide by **2**, keep modulus bars, and NEVER drop **+ C**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "q2",
+     "start": 697.811,
+     "end": 704.061,
+     "cap": "**Normal:** Question 2 **[SL]**: For **v(t) = 2t − 4** on **[0, 4]**, find net displacement AND total distance.",
+     "who": "norm"
+    },
+    {
+     "id": "a2",
+     "start": 708.341,
+     "end": 713.803,
+     "cap": "**Normal:** **Displacement 0 m**, **total distance 8 m**! Split at **t = 2**: **|−4| + |+4| = 8 m**!",
+     "who": "norm"
+    },
+    {
+     "id": "q3",
+     "start": 714.083,
+     "end": 720.611,
+     "cap": "**Sigma:** Question 3 **[HL]**: Evaluate **∫₁ᵉ ln x dx** via integration by parts.",
+     "who": "sigma"
+    },
+    {
+     "id": "a3",
+     "start": 724.891,
+     "end": 730.821,
+     "cap": "**Sigma:** **1**! Set **u = ln x**, **dv/dx = 1** → **[x ln x − x]₁ᵉ = (e − e) − (0 − 1) = 1**!",
+     "who": "sigma"
+    },
+    {
+     "id": "q4",
+     "start": 731.101,
+     "end": 739.507,
+     "cap": "**Euler:** Question 4 **[HL]**: Rotate **y = √x** bounded by the **y**-axis and **y = 2** by **2π** about the **y**-axis. Exact volume?",
+     "who": "euler"
+    },
+    {
+     "id": "a4",
+     "start": 743.787,
+     "end": 748.971,
+     "cap": "**Euler:** **32π/5**! Rewrite **x = y² → x² = y⁴** with **y**-limits **0** to **2**: **π [y⁵/5]₀² = 32π/5**!",
+     "who": "euler"
+    },
+    {
+     "id": "q5",
+     "start": 749.251,
+     "end": 759.832,
+     "cap": "**Isha:** Question 5 **[HL]**: Given **dy/dx = x + 2y** with **y(0) = 1**, find the exact coefficient of **x³** in its Maclaurin series.",
+     "who": "isha"
+    },
+    {
+     "id": "a5",
+     "start": 764.112,
+     "end": 771.515,
+     "cap": "**Dr Wong:** **5/3**! **y′(0) = 2**, **y″(0) = 5**, **y‴(0) = 10**. Divide by **3! = 6**: **10/6 = 5/3**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "outro",
+     "start": 771.795,
+     "end": 780.2,
+     "cap": "**Dr Wong:** Masterful calculus. Now open **Practise** for the Quick check, flashcards, drills, and AI-marked IB exam questions!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sting1",
+     "start": 780.48,
+     "end": 788.181,
+     "cap": "**Sigma:** Five out of five, Isha! Welcome to the **Plus C Honor Roll** — limits converted, radii squared, **n!** respected!",
+     "who": "sigma"
+    },
+    {
+     "id": "sting2",
+     "start": 788.461,
+     "end": 796.291,
+     "cap": "**Isha:** YES! Victory integral on the board: **∫ 2x dx = x²** — WAIT, **+ C**! Every single time!",
+     "who": "isha"
+    }
+   ]
+  }
+ ],
+ "total": 797.491
+}

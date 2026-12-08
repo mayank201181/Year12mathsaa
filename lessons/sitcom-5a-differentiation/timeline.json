@@ -1,0 +1,524 @@
+{
+ "voice": "af_heart",
+ "speed": 0.95,
+ "chapters": [
+  {
+   "id": "cold",
+   "title": "Chain Reaction!",
+   "short": "Cold open",
+   "card": false,
+   "start": 0.0,
+   "end": 74.297,
+   "lines": [
+    {
+     "id": "open",
+     "start": 0.6,
+     "end": 10.136,
+     "cap": "IB Maths Room A1, Singapore. **Topic 5A** turns algebra into calculus — rates of change, curve geometry, and optimization.",
+     "who": "narr"
+    },
+    {
+     "id": "isha1",
+     "start": 10.416,
+     "end": 26.672,
+     "cap": "**Isha:** Grade my warm-up, Dr Wong! d/dx(sin 2x) = cos 2x, (uv)′ = u′v′, f″(0) = 0 proves x⁴ inflects, and L'Hôpital makes (x²+1)/(x+1) equal 2 at x = 1. Easy 7?",
+     "who": "isha"
+    },
+    {
+     "id": "wong1",
+     "start": 26.952,
+     "end": 34.803,
+     "cap": "**Dr Wong:** Four calculus disasters in one breath, Isha. Zero out of four — and your TI-Nspire is in DEGREE mode.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sig1",
+     "start": 35.083,
+     "end": 45.643,
+     "cap": "**Sigma:** A **derivative** is a secant limit as **h → 0** — and **[HL] L'Hôpital** applies ONLY to **0/0** or **∞/∞** forms!",
+     "who": "sigma"
+    },
+    {
+     "id": "eul1",
+     "start": 45.923,
+     "end": 53.88,
+     "cap": "**Euler:** Keep the **chain rule** inner factor! **Normals** flip slope to **−1/m_T**, and **[HL]** adds implicit circles and inverse trig!",
+     "who": "euler"
+    },
+    {
+     "id": "nrm1",
+     "start": 54.16,
+     "end": 63.419,
+     "cap": "**Normal:** **Inflection** demands a **sign change** in **f″(x)**! Plus optimization mins, kinematics speed, and **[HL]** **D–E–D–S** related rates!",
+     "who": "norm"
+    },
+    {
+     "id": "isha2",
+     "start": 63.699,
+     "end": 67.816,
+     "cap": "**Isha:** Switch to **RADIANS** and wipe the board before my Paper 1 and 2 mock!",
+     "who": "isha"
+    },
+    {
+     "id": "title",
+     "start": 68.096,
+     "end": 72.597,
+     "cap": "**PROOF OR CONSEQUENCES** — Episode 7: Chain Reaction!",
+     "who": "narr"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "5A Limits, rules & tangents [SL]",
+   "short": "SL Rules & Tangents",
+   "card": true,
+   "start": 74.297,
+   "end": 168.403,
+   "lines": [
+    {
+     "id": "lim1",
+     "start": 76.097,
+     "end": 90.775,
+     "cap": "**Sigma:** **[SL]** A **limit** is the value **f(x)** approaches from both sides. For drone height **s(t) = 5t²**, average speed **(5(2+h)² − 20)/h = 20 + 5h** (**h ≠ 0**); as **h → 0**, the secant becomes the **tangent** at **20 m s⁻¹**!",
+     "who": "sigma"
+    },
+    {
+     "id": "std1",
+     "start": 91.055,
+     "end": 109.572,
+     "cap": "**Dr Wong:** **[SL]** Standard derivatives (**RADIANS ONLY**): **xⁿ → n xⁿ⁻¹** (rewrite **√x = x^(1/2)**, **1/x² = x⁻²**), **eˣ → eˣ**, **ln x → 1/x** (**x > 0**), **sin x → cos x**, **cos x → −sin x**, constants → **0**! Degrees inject **π/180**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "cpq1",
+     "start": 109.852,
+     "end": 122.865,
+     "cap": "**Euler:** **[SL]** **Chain**: **f′(g(x))·g′(x)** (outer times inner!). **Product**: **u′v + uv′** — NEVER **u′v′** (rectangle **uv** adds strips **v du + u dv**!). **Quotient**: **(vu′ − uv′)/v²** — **Lo-D-Hi minus Hi-D-Lo, square the bottom and away we go!**",
+     "who": "euler"
+    },
+    {
+     "id": "ex1",
+     "start": 123.145,
+     "end": 135.604,
+     "cap": "**Isha:** Product + chain: **f(x) = x² e^(3x − 1)** → **2x e^(3x − 1) + 3x² e^(3x − 1) = x(2 + 3x)e^(3x − 1)**. At **x = 1/3**, **e⁰ = 1**, so **f′(1/3) = (1/3)(3)(1) = 1**!",
+     "who": "isha"
+    },
+    {
+     "id": "ex2",
+     "start": 135.884,
+     "end": 149.9,
+     "cap": "**Dr Wong:** Quotient rule on **y = (3x − 2)/(x² + 1)**: **(3(x² + 1) − (3x − 2)(2x))/(x² + 1)² = (−3x² + 4x + 3)/(x² + 1)²**, giving **4/4 = 1** at **x = 1**! Split single-term bottoms like **(3x² − 5)/x = 3x − 5x⁻¹**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "tan1",
+     "start": 150.18,
+     "end": 167.503,
+     "cap": "**Euler:** **[SL]** **Tangent & Normal** (used in **optics**!): on **y = ln(2x − 3)** at **x = 2**, **y₀ = 0**, **m_T = 2** → **y = 2x − 4**; perpendicular **normal** **m_N = −1/2** → **y = −(1/2)x + 1** (if **m_T = 0**, **x = x₀**). Evaluate **m_T** — NEVER leave **x** in slope!",
+     "who": "euler"
+    }
+   ]
+  },
+  {
+   "id": "curves",
+   "title": "5A Curves, concavity & inflection [SL]",
+   "short": "SL Curve Sketching",
+   "card": true,
+   "start": 168.403,
+   "end": 255.743,
+   "lines": [
+    {
+     "id": "stat1",
+     "start": 170.203,
+     "end": 187.035,
+     "cap": "**Normal:** **[SL]** **Increasing** (**f′ > 0**), **decreasing** (**f′ < 0**), **stationary** (**f′(c) = 0**). **First Derivative Test** always works (**+→−** max, **−→+** min, same sign = stationary inflection). **Second Derivative Test** fails when **f″(c) = 0** (**INCONCLUSIVE**!).",
+     "who": "norm"
+    },
+    {
+     "id": "align1",
+     "start": 187.315,
+     "end": 203.059,
+     "cap": "**Sigma:** **[SL]** **Concavity**: **f″ Positive = Cup (∪)**, **f″ Negative = Frown (∩)**! Align **f = x³ − 3x**, **f′ = 3x² − 3**, **f″ = 6x**: **f′ = 0** marks max **−1** and min **1**; **f″** flips **−→+** at inflection **(0, 0)** with non-zero slope **f′(0) = −3**!",
+     "who": "sigma"
+    },
+    {
+     "id": "trap1",
+     "start": 203.339,
+     "end": 222.176,
+     "cap": "**Dr Wong:** **[SL]** Inflection trap! **x³**, **x⁴**, and **−x⁴** ALL satisfy **y′(0) = 0** AND **y″(0) = 0**! Yet **x⁴** has **g″ = 12x² ≥ 0** (no sign change → **local min**!) and **−x⁴** gives **local max**! **f″(c) = 0** ALONE never proves inflection!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "cub1",
+     "start": 222.456,
+     "end": 239.651,
+     "cap": "**Isha:** Worked cubic **x³ − 6x² + 9x + 2**: **f′ = 3(x − 1)(x − 3)**, **f″ = 6x − 12**. **f″(1) = −6** → max **(1, 6)**; **f″(3) = 6** → min **(3, 2)**; **f″** flips at midpoint **x = −b/(3a) = 2** → inflection **(2, 4)**, like an **epidemic peak**!",
+     "who": "isha"
+    },
+    {
+     "id": "fprime1",
+     "start": 239.931,
+     "end": 254.843,
+     "cap": "**Normal:** **[SL]** Paper 1 trap: given a graph of **f′(x)**, check **f vs f′**! Axis crossings of **f′** are **extrema of f**; **turning points of f′** are **inflections of f**! Paper 2: TI-Nspire **Analyze Graph → Zero** to **3 s.f.**!",
+     "who": "norm"
+    }
+   ]
+  },
+  {
+   "id": "optkin",
+   "title": "5A Optimization & kinematics [SL]",
+   "short": "SL Opt & Kinematics",
+   "card": true,
+   "start": 255.743,
+   "end": 345.109,
+   "lines": [
+    {
+     "id": "opt1",
+     "start": 257.543,
+     "end": 276.145,
+     "cap": "**Dr Wong:** **[SL]** **Optimization**: (1) write **Q(x)** in one variable via the constraint and state the domain; (2) solve **dQ/dx = 0**; (3) **justify** max or min via **d²Q/dx²** or sign chart AND check endpoints — never drop **R1**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "cyl1",
+     "start": 276.425,
+     "end": 298.377,
+     "cap": "**Isha:** Closed cylinder, **V = πr²h = 128π cm³** → **h = 128/r²** (**r > 0**). **A(r) = 2πr² + 256πr⁻¹** (like **330 mL cans**!). **dA/dr = 0** → **r³ = 64** → **r = 4 cm**, **h = 8 cm**, min **96π cm²**; **d²A/dr² = 12π > 0** ✓!",
+     "who": "isha"
+    },
+    {
+     "id": "kin1",
+     "start": 298.657,
+     "end": 314.167,
+     "cap": "**Sigma:** **[SL]** **Kinematics**: **s(t)** → **v = ds/dt** → **a = dv/dt = d²s/dt²**, plus **[HL]** **a = v(dv/ds)**! **Rest**: **v = 0**; sign changes of **v** flip direction (splitting **displacement** vs **distance**!). Rockets track **Max-Q**!",
+     "who": "sigma"
+    },
+    {
+     "id": "spd1",
+     "start": 314.447,
+     "end": 327.204,
+     "cap": "**Normal:** **[SL]** Speed trap! Negative **a(t) < 0** does NOT always slow down! **Speeding up** (**|v|** rising) needs **SAME sign** (**v·a > 0**); **slowing down** needs **OPPOSITE signs** (**v·a < 0**)!",
+     "who": "norm"
+    },
+    {
+     "id": "kin2",
+     "start": 327.484,
+     "end": 344.209,
+     "cap": "**Isha:** Worked kinematics **s = t³ − 6t² + 9t** (**t ≥ 0**): **v = 3(t−1)(t−3)** (rest **t = 1, 3 s**), **a = 6(t−2)** (zero **t = 2 s**). Same sign (**v·a > 0**) on **1 < t < 2** (both **−**) and **t > 3** (both **+**)!",
+     "who": "isha"
+    }
+   ]
+  },
+  {
+   "id": "lhopital",
+   "title": "5A First principles & L'Hôpital [HL]",
+   "short": "HL Proofs & Limits",
+   "card": true,
+   "start": 345.109,
+   "end": 443.055,
+   "lines": [
+    {
+     "id": "fp1",
+     "start": 346.909,
+     "end": 363.144,
+     "cap": "**Sigma:** **[HL]** **First principles**: **f′(x) = lim_(h→0) (f(x+h) − f(x))/h**. Expand polynomials, combine fractions, multiply conjugates, or use **sin h/h → 1** and **(cos h − 1)/h → 0**! Keep **lim_(h→0)** until substituting — NEVER use L'Hôpital (**0 marks**!).",
+     "who": "sigma"
+    },
+    {
+     "id": "fp2",
+     "start": 363.424,
+     "end": 378.421,
+     "cap": "**Isha:** **[HL]** Conjugate proof for **√x** (**x > 0**): multiply **(√(x+h) − √x)/h** by **(√(x+h) + √x)/(√(x+h) + √x)** → **lim_(h→0) h/(h(√(x+h) + √x))** → cancel **h** → **1/(2√x)**!",
+     "who": "isha"
+    },
+    {
+     "id": "cont1",
+     "start": 378.701,
+     "end": 393.507,
+     "cap": "**Dr Wong:** **[HL]** **Continuous** at **a**: **lim_(x→a⁻) f = lim_(x→a⁺) f = f(a)**. **Differentiable** adds matching slopes **f′₋(a) = f′₊(a)**! **Differentiable ⇒ continuous**, NEVER the reverse — **|x|** has a sharp corner at **0** (**−1** vs **+1**)!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "pw1",
+     "start": 393.787,
+     "end": 405.541,
+     "cap": "**Euler:** **[HL]** Piecewise join: **ax² + bx** (**x ≤ 1**) and **3x + 2** (**x > 1**). Continuity gives **a + b = 5**; matching slopes give **2a + b = 3**. Subtracting gives **a = −2**, **b = 7**!",
+     "who": "euler"
+    },
+    {
+     "id": "lh1",
+     "start": 405.821,
+     "end": 421.715,
+     "cap": "**Sigma:** **[HL]** **L'Hôpital's rule**: ONLY for **0/0** or **∞/∞**, differentiate top and bottom **SEPARATELY** (**lim f′/g′**, NEVER quotient rule!) — the tangent ratio **f′(a)/g′(a)**. Direct check first: **lim_(x→1) (x²+1)/(x+1) = 1**, NOT **2**!",
+     "who": "sigma"
+    },
+    {
+     "id": "lh2",
+     "start": 421.995,
+     "end": 442.155,
+     "cap": "**Isha:** **[HL]** Repeated L'Hôpital: **(e^(2x) − 1 − 2x)/x²** as **x→0** (**0/0**) → **(2e^(2x) − 2)/(2x)** (**0/0**) → **(4e^(2x))/2 = 2**! Same gives **(1 − cos x)/x² → 1/2**! Rewrite **0·∞** like **x² ln x** as **(ln x)/x⁻²**!",
+     "who": "isha"
+    }
+   ]
+  },
+  {
+   "id": "implicit",
+   "title": "5A Implicit & related rates [HL]",
+   "short": "HL Implicit & Rates",
+   "card": true,
+   "start": 443.055,
+   "end": 540.485,
+   "lines": [
+    {
+     "id": "imp1",
+     "start": 444.855,
+     "end": 465.911,
+     "cap": "**Euler:** **[HL]** **Implicit differentiation**: every **y**-term spawns **dy/dx**, and **d/dx(const) = 0**! On **x² + y² = 25**, **2x + 2y(dy/dx) = 0** (NOT **25**!) → **dy/dx = −x/y**: perpendicular to radius at **(3, 4)**, vertical tangents at **(±5, 0)**!",
+     "who": "euler"
+    },
+    {
+     "id": "imp2",
+     "start": 466.191,
+     "end": 485.817,
+     "cap": "**Dr Wong:** **[HL]** Mixed **xy** needs the **product rule**! On **x² + xy + y² = 7** at **(1, 2)**: **2x + y + x(dy/dx) + 2y(dy/dx) = 0**. Sub **(1, 2)** immediately: **4 + 5(dy/dx) = 0** → **dy/dx = −4/5**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "rr1",
+     "start": 486.097,
+     "end": 499.751,
+     "cap": "**Normal:** **[HL]** **Related rates** link changing variables over time **t** (like **LiDAR** speed tracking!). Follow **D–E–D–S**: **D**iagram → **E**quation → **D**ifferentiate w.r.t. **t** → **S**ubstitute! NEVER sub numbers before **d/dt** — shrinking rates are **NEGATIVE**!",
+     "who": "norm"
+    },
+    {
+     "id": "cone1",
+     "start": 500.031,
+     "end": 523.796,
+     "cap": "**Isha:** **[HL]** Cone (**R = 3, H = 6**), **dV/dt = 2π m³ min⁻¹**, find **dh/dt** at **h = 4**. Similar triangles **r = h/2** → **V = (π/12)h³** → **dV/dt = (π/4)h²(dh/dt)**. Sub **h = 4**: **2π = 4π(dh/dt)** → **dh/dt = 1/2 m min⁻¹**!",
+     "who": "isha"
+    },
+    {
+     "id": "lad1",
+     "start": 524.076,
+     "end": 539.585,
+     "cap": "**Sigma:** **[HL]** Sliding ladder of constant length **L**: **x² + y² = L²** → differentiate w.r.t. **t**: **x(dx/dt) + y(dy/dt) = 0**! Constant **L²** vanishes — top sliding down (**dy/dt < 0**) pushes base right (**dx/dt > 0**)!",
+     "who": "sigma"
+    }
+   ]
+  },
+  {
+   "id": "extderiv",
+   "title": "5A Extended trig & inverse [HL]",
+   "short": "HL Extended Rules",
+   "card": true,
+   "start": 540.485,
+   "end": 606.383,
+   "lines": [
+    {
+     "id": "trig1",
+     "start": 542.285,
+     "end": 554.701,
+     "cap": "**Euler:** **[HL]** Extended trig (radians!): **tan x → sec²x**, **sec x → sec x tan x**, **csc x → −csc x cot x**, **cot x → −csc²x**! Hook: **Every 'Co-' gets a Minus!** (**cos, cot, csc, arccos** are negative!)",
+     "who": "euler"
+    },
+    {
+     "id": "exp1",
+     "start": 554.981,
+     "end": 571.152,
+     "cap": "**Dr Wong:** **[HL]** General base (**a > 0, a ≠ 1**): **d/dx(aˣ) = aˣ ln a** and **d/dx(logₐ x) = 1/(x ln a)**! Rewrite **aˣ = e^(x ln a)** and **logₐ x = (ln x)/(ln a)** — base **e** is unique since **ln e = 1**.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "inv1",
+     "start": 571.432,
+     "end": 589.075,
+     "cap": "**Sigma:** **[HL]** Implicit proof: **y = arcsin x** (**−π/2 ≤ y ≤ π/2**) → **sin y = x** → **cos y (dy/dx) = 1**. With **cos y > 0**, **dy/dx = 1/√(1 − x²)**! Plus **arccos x → −1/√(1 − x²)** and **arctan x → 1/(1 + x²)**!",
+     "who": "sigma"
+    },
+    {
+     "id": "inv2",
+     "start": 589.355,
+     "end": 605.483,
+     "cap": "**Isha:** **[HL]** Chain rule: **f(x) = arctan(2x) + 3ˣ** → **2/(1 + 4x²) + 3ˣ ln 3**! Trap alert: **d/dx(arctan(3x)) = 3/(1 + 9x²)** — NEVER **1/(1 + 3x²)**; put **g′(x)** on top AND square **(3x)² = 9x²**!",
+     "who": "isha"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Save yourself some marks",
+   "short": "★",
+   "card": true,
+   "start": 606.383,
+   "end": 684.792,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 608.183,
+     "end": 615.031,
+     "cap": "**Dr Wong:** Four Topic 5A memory hooks and six Paper 1 and 2 examiner traps — lock in every mark.",
+     "who": "dr_wong"
+    },
+    {
+     "id": "hooks",
+     "start": 615.311,
+     "end": 627.705,
+     "cap": "**Isha:** **Lo-D-Hi minus Hi-D-Lo, square the bottom and away we go!** **f″ Positive = Cup (∪), Negative = Frown (∩)!** **[HL] Every 'Co-' gets a Minus!** And **[HL] D–E–D–S**!",
+     "who": "isha"
+    },
+    {
+     "id": "t1",
+     "start": 627.985,
+     "end": 638.076,
+     "cap": "**Dr Wong:** Trap 1: TI-Nspire in **DEGREE** mode on Paper 2, or dropping the **chain rule** factor on **ln(3x − 1)** or **sin(2x)**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t2",
+     "start": 638.356,
+     "end": 645.908,
+     "cap": "**Euler:** Trap 2: Reversing quotient numerator **(uv′ − u′v)/v²**, writing **(uv)′ = u′v′**, or leaving **x** inside tangent slope **m_T**!",
+     "who": "euler"
+    },
+    {
+     "id": "t3",
+     "start": 646.188,
+     "end": 653.313,
+     "cap": "**Normal:** Trap 3: Claiming **f″(c) = 0** alone proves inflection (fails on **x⁴**!), or reading a graph of **f′(x)** as **f(x)**!",
+     "who": "norm"
+    },
+    {
+     "id": "t4",
+     "start": 653.593,
+     "end": 661.849,
+     "cap": "**Dr Wong:** Trap 4: Stopping optimization at **dQ/dx = 0** without proving max/min (loses **R1**!), or assuming **a < 0** always slows down!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "t5",
+     "start": 662.129,
+     "end": 673.201,
+     "cap": "**Sigma:** Trap 5 **[HL]**: Using L'Hôpital inside **first principles** (0 marks!), dropping **lim_(h→0)**, or using L'Hôpital when not **0/0** or **∞/∞**!",
+     "who": "sigma"
+    },
+    {
+     "id": "t6",
+     "start": 673.481,
+     "end": 683.892,
+     "cap": "**Isha:** Trap 6 **[HL]**: Plugging **h = 4** before **d/dt** in related rates, writing **d/dx(25) = 25**, or writing **1/(1 + 3x²)** for **arctan(3x)**!",
+     "who": "isha"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "title": "Quick-fire quiz",
+   "short": "?",
+   "card": true,
+   "start": 684.792,
+   "end": 803.4,
+   "lines": [
+    {
+     "id": "intro",
+     "start": 686.592,
+     "end": 692.736,
+     "cap": "**Isha:** Five rapid Topic 5A questions! Say each answer out loud before the timer closes.",
+     "who": "isha"
+    },
+    {
+     "id": "q1",
+     "start": 693.016,
+     "end": 698.904,
+     "cap": "**Euler:** Question 1 **[SL]**: Exact **normal gradient** to **y = x³ − 4x** at **x = 2**?",
+     "who": "euler"
+    },
+    {
+     "id": "a1",
+     "start": 703.184,
+     "end": 709.2,
+     "cap": "**Euler:** **−1/8**! **dy/dx = 3x² − 4** → **m_T = 8**, so **m_N = −1/8**!",
+     "who": "euler"
+    },
+    {
+     "id": "q2",
+     "start": 709.48,
+     "end": 715.56,
+     "cap": "**Normal:** Question 2 **[SL]**: On **y = x⁴**, **y″(0) = 0** — why is **(0, 0)** NOT an inflection, and what IS it?",
+     "who": "norm"
+    },
+    {
+     "id": "a2",
+     "start": 719.84,
+     "end": 724.277,
+     "cap": "**Normal:** **12x² ≥ 0** NEVER changes sign — so **(0, 0)** is a **local minimum**, not an inflection!",
+     "who": "norm"
+    },
+    {
+     "id": "q3",
+     "start": 724.557,
+     "end": 731.533,
+     "cap": "**Isha:** Question 3 **[SL]**: If **v = −4 m s⁻¹** and **a = −2 m s⁻²**, speeding up or slowing down?",
+     "who": "isha"
+    },
+    {
+     "id": "a3",
+     "start": 735.813,
+     "end": 740.229,
+     "cap": "**Dr Wong:** **Speeding up!** Same sign (**v·a = +8 > 0**), so speed **|v|** increases!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "q4",
+     "start": 740.509,
+     "end": 748.723,
+     "cap": "**Sigma:** Question 4 **[HL]**: Evaluate **lim_(x→0) (1 − cos(4x))/x²** via L'Hôpital's rule.",
+     "who": "sigma"
+    },
+    {
+     "id": "a4",
+     "start": 753.003,
+     "end": 759.979,
+     "cap": "**Sigma:** **8**! **0/0** → **(4 sin 4x)/(2x)** (**0/0**) → **(16 cos 4x)/2 = 8**!",
+     "who": "sigma"
+    },
+    {
+     "id": "q5",
+     "start": 760.259,
+     "end": 766.531,
+     "cap": "**Euler:** Question 5 **[HL]**: Find **f′(1/2)** for **f(x) = arctan(2x)**, and **d/dx(2ˣ)**.",
+     "who": "euler"
+    },
+    {
+     "id": "a5",
+     "start": 770.811,
+     "end": 775.845,
+     "cap": "**Dr Wong:** **f′(1/2) = 1** (**2/(1 + 4(1/4)) = 1**), and **d/dx(2ˣ) = 2ˣ ln 2**!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "outro",
+     "start": 776.125,
+     "end": 784.253,
+     "cap": "**Dr Wong:** Airtight calculus. Now open **Practise** for the Quick check, flashcards, drills, and AI-marked IB exam questions!",
+     "who": "dr_wong"
+    },
+    {
+     "id": "sting1",
+     "start": 784.533,
+     "end": 793.152,
+     "cap": "**Sigma:** Five out of five, Isha! Welcome to the **Chain & Concavity Club** — radian mode locked, sign changes proved, **D–E–D–S** nailed!",
+     "who": "sigma"
+    },
+    {
+     "id": "sting2",
+     "start": 793.432,
+     "end": 802.2,
+     "cap": "**Isha:** YES! Celebrate on the board: d/dx(sin 3x) = cos 3x — WAIT, **times 3**! Inner derivative **LOCKED**!",
+     "who": "isha"
+    }
+   ]
+  }
+ ],
+ "total": 803.4
+}
