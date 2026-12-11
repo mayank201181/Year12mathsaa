@@ -28,7 +28,120 @@ export interface SitcomEpisode {
   yearLabel?: string;
 }
 
-export const SITCOM_EPISODES: SitcomEpisode[] = [];
+export const SITCOM_EPISODES: SitcomEpisode[] = [
+  {
+    "num": 1,
+    "topicId": "1a-number-algebra-core",
+    "topicShort": "Topic 1A: Sequences, Series, Exponents, Logs & Binomial",
+    "title": "Check Your Domain!",
+    "logline": "Isha splits log(x + y) into a sum, miscounts a sigma series, drops a minus sign inside a binomial power, and sums a diverging geometric series with r = 2, so Dr Wong, Sigma, Euler and Normal rebuild Standard Level sequences, logs, proofs and binomials plus Higher Level counting, rational binomials and partial fractions — eight scenes.",
+    "src": "",
+    "poster": "https://i.ytimg.com/vi/6d3O2Y8DUow/hqdefault.jpg",
+    "vtt": "",
+    "durationSec": 1121,
+    "chapters": [],
+    "pauses": [],
+    "youtubeId": "6d3O2Y8DUow"
+  },
+  {
+    "num": 2,
+    "topicId": "1b-complex-proofs-systems",
+    "topicShort": "Topic 1B: Complex Numbers, Formal Proof & Linear Systems (HL)",
+    "title": "Complex Planes, Real Proofs!",
+    "logline": "Isha puts i inside Im(z), puts a Quadrant III complex number in Quadrant I, assumes P(k) for all k, and calls a row of zeros inconsistent, so Dr Wong, Euler, Sigma and Normal rebuild Higher Level Argand geometry, Euler form, De Moivre, nth roots, mathematical induction, proof by contradiction and 3×3 parametric linear systems — nine scenes.",
+    "src": "",
+    "poster": "https://i.ytimg.com/vi/CGxd86kfBSw/hqdefault.jpg",
+    "vtt": "",
+    "durationSec": 1204,
+    "chapters": [],
+    "pauses": [],
+    "youtubeId": "CGxd86kfBSw"
+  },
+  {
+    "num": 3,
+    "topicId": "2-functions",
+    "topicShort": "Topic 2: Functions, Quadratics, Rationals & Polynomials",
+    "title": "Inside Out & Upside Down!",
+    "logline": "Isha stretches f(2x − 6) by 2 and shifts right 6, calls f⁻¹(x) the reciprocal 1/f(x), misreads the horizontal asymptote of (3x + 1)/(5 − x), and multiplies a rational inequality by (x + 3), so Dr Wong, Sigma, Euler and Normal rebuild SL functions, transforms, quadratics, rationals and logs plus HL polynomials, Vieta, oblique asymptotes, parity and modulus-reciprocal graphs — nine scenes.",
+    "src": "",
+    "poster": "https://i.ytimg.com/vi/lyv_oqS-tTY/hqdefault.jpg",
+    "vtt": "",
+    "durationSec": 1202,
+    "chapters": [],
+    "pauses": [],
+    "youtubeId": "lyv_oqS-tTY"
+  },
+  {
+    "num": 4,
+    "topicId": "3a-geometry-trig",
+    "topicShort": "Topic 3A: 3D Geometry, Circular Measure & Trigonometry",
+    "title": "Degrees of Disaster!",
+    "logline": "Isha plugs 60° straight into A = ½r²θ, drops the obtuse ambiguous-case triangle, divides sin x cos x = sin x by sin x, and writes sin(A + B) = sin A + sin B, so Dr Wong, Sigma, Euler and Normal rebuild SL 3D solids, sine/cosine rules, radians, unit-circle exact values, sinusoidal waves and trig equations plus HL reciprocal, inverse and compound-angle proofs — nine scenes.",
+    "src": "",
+    "poster": "https://i.ytimg.com/vi/_3otV8ON2X8/hqdefault.jpg",
+    "vtt": "",
+    "durationSec": 1221,
+    "chapters": [],
+    "pauses": [],
+    "youtubeId": "_3otV8ON2X8"
+  },
+  {
+    "num": 5,
+    "topicId": "3b-vectors-planes",
+    "topicShort": "Topic 3B: 3D Vectors, Lines & Planes (HL)",
+    "title": "Skewed Expectations!",
+    "logline": "Isha uses the same lambda on two 3D lines, drops the minus sign on the j cofactor in a cross product, shrinks a triangle's area by rescaling AB × AC, and uses arccos for a line-to-plane angle, so Dr Wong, Sigma, Euler and Normal rebuild HL 3D vectors, dot and cross products, skew lines, planes, angles, 3-plane systems and shortest distances — eight scenes.",
+    "src": "",
+    "poster": "https://i.ytimg.com/vi/AVzoVr77U8E/hqdefault.jpg",
+    "vtt": "",
+    "durationSec": 1119,
+    "chapters": [],
+    "pauses": [],
+    "youtubeId": "AVzoVr77U8E"
+  },
+  {
+    "num": 6,
+    "topicId": "4-stats-probability",
+    "topicShort": "Topic 4: Descriptive Statistics, Probability & Distributions",
+    "title": "Out of Bounds!",
+    "logline": "Isha types variance 16 as standard deviation into normCdf, claims mutually exclusive events are independent, adds 5 to her standard deviation, and bans a continuous PDF for hitting height 2, so Dr Wong, Normal, Euler and Sigma rebuild Standard Level descriptive stats, probability, Binomial and Normal modelling plus Higher Level Bayes' theorem and continuous PDFs — nine scenes.",
+    "src": "",
+    "poster": "https://i.ytimg.com/vi/Bouz7RgwK4I/hqdefault.jpg",
+    "vtt": "",
+    "durationSec": 1252,
+    "chapters": [],
+    "pauses": [],
+    "youtubeId": "Bouz7RgwK4I"
+  },
+  {
+    "num": 7,
+    "topicId": "5a-differentiation",
+    "topicShort": "Topic 5A: Limits, Differentiation, Curve Sketching & Optimization",
+    "title": "Chain Reaction!",
+    "logline": "Isha drops the chain-rule inner derivative, splits a product into u′ times v′, calls f″(0) = 0 on y = x⁴ an inflection point, and applies L'Hôpital to a non-indeterminate limit, so Dr Wong, Sigma, Euler and Normal rebuild Standard Level differentiation, curve sketching, optimization and kinematics plus Higher Level first principles, L'Hôpital, implicit differentiation, related rates and inverse-trig rules — nine scenes.",
+    "src": "",
+    "poster": "https://i.ytimg.com/vi/_4n8owLwPhg/hqdefault.jpg",
+    "vtt": "",
+    "durationSec": 1148,
+    "chapters": [],
+    "pauses": [],
+    "youtubeId": "_4n8owLwPhg"
+  },
+  {
+    "num": 8,
+    "topicId": "5b-integration-des-maclaurin",
+    "topicShort": "Topic 5B: Integration, Volumes, Differential Equations & Maclaurin",
+    "title": "Plus C or Bust!",
+    "logline": "Isha drops plus C and the inner factor on 1/(2x + 3), claims zero total distance when velocity flips sign, squares the difference in a washer volume, and puts factorials into ln(1 + x), so Dr Wong, Sigma, Euler and Normal rebuild Standard Level antiderivatives, substitution, signed area and kinematics plus Higher Level integration by parts, partial fractions, inverse-trig integrals, volumes of revolution, analytical first-order differential equations and Maclaurin series — nine scenes.",
+    "src": "",
+    "poster": "https://i.ytimg.com/vi/K7arBfhqGZk/hqdefault.jpg",
+    "vtt": "",
+    "durationSec": 1164,
+    "chapters": [],
+    "pauses": [],
+    "youtubeId": "K7arBfhqGZk"
+  }
+];
 
 export function sitcomEpisodeFor(topicId: string): SitcomEpisode | undefined {
   return SITCOM_EPISODES.find((e) => e.topicId === topicId);
