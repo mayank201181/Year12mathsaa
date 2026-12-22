@@ -9,7 +9,7 @@ import { toMathML } from "@/lib/mathml";
 function renderCodeOrMath(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   const k = () => out.length;
-  for (const part of text.split(/(\{\{[\s\S]+?\}\})/g)) {
+  for (const part of text.split(/(\{\{[\s\S]+?\}\}(?!\}))/g)) {
     if (!part) continue;
     if (part.startsWith("{{") && part.endsWith("}}")) {
       out.push(
@@ -32,7 +32,7 @@ function renderCodeOrMath(text: string): ReactNode[] {
 function renderBoldInner(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   const k = () => out.length;
-  for (const seg of text.split(/(\{\{[\s\S]+?\}\}|`[^`]+`|\*[^*\s][^*]*\*)/g)) {
+  for (const seg of text.split(/(\{\{[\s\S]+?\}\}(?!\})|`[^`]+`|\*(?![*\s])(?:\{\{[\s\S]+?\}\}(?!\})|[^*{]|\{(?!\{))+\*)/g)) {
     if (!seg) continue;
     if (seg.startsWith("{{") && seg.endsWith("}}")) {
       out.push(
@@ -54,7 +54,7 @@ export function renderInline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   const k = () => out.length;
   const tokens = String(text ?? "").split(
-    /(\{\{[\s\S]+?\}\}|\*\*(?:\{\{[^\n]+?\}\}|`[^`\n]+`|\*(?!\*)|[^*\n])+\*\*|`[^`]+`|\*[^*\s][^*]*\*|\n)/g,
+    /(\{\{[\s\S]+?\}\}(?!\})|\*\*(?:\{\{[^\n]+?\}\}(?!\})|`[^`\n]+`|\*(?!\*)|[^*\n])+\*\*|`[^`]+`|\*(?![*\s])(?:\{\{[\s\S]+?\}\}(?!\})|[^*{]|\{(?!\{))+\*|\n)/g,
   );
   for (const t of tokens) {
     if (!t) continue;
@@ -76,8 +76,15 @@ export function renderInline(text: string): ReactNode[] {
   return out;
 }
 
-function splitRow(line: string): string[] {
-  return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+/** Cells of one table row. A | inside {{maths}}, as in {{|v|}} or {{P(A | B)}}, is not a cell wall. (splitRowKeepMaths) */
+function splitRow(l: string): string[] {
+  const bars: string[] = [];
+  const kept = l.replace(/\{\{[\s\S]*?\}\}(?!\})/g, (m) => (bars.push(m), `\u0001${bars.length - 1}\u0001`));
+  return kept
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .split("|")
+    .map((c) => c.replace(/\u0001(\d+)\u0001/g, (_m, i: string) => bars[Number(i)]).trim());
 }
 
 function renderTable(lines: string[], key: number): ReactNode {
@@ -130,7 +137,7 @@ export function renderBlocks(text: string): ReactNode[] {
       } else if (/^\s*\d+[.)]\s+/.test(line)) {
         const items: string[] = [];
         while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*\d+[.)]\s+/, ""));
-        out.push(<ol key={k()} className="rich-ol">{items.map((it, j) => <li key={j}>{renderInline(it)}</li>)}</ol>);
+        out.push(<ol key={k()} className="rich-ol" start={parseInt(line, 10)}>{items.map((it, j) => <li key={j}>{renderInline(it)}</li>)}</ol>);
       } else if (/^>\s?/.test(line)) {
         const q: string[] = [];
         while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ""));

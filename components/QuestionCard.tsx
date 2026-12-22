@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MCQ, Question, ShortQ, WrittenQ } from "@/lib/types";
-import { checkWithTraps, displayAnswer, type CheckStatus } from "@/lib/answerCheck";
+import { checkAnswer, checkWithTraps, displayAnswer, type CheckStatus } from "@/lib/answerCheck";
 import { suggestMarks } from "@/lib/writtenCheck";
 export { suggestMarks };
 import { optionOrder } from "@/lib/optionOrder";
@@ -361,6 +361,12 @@ function ShortBody({ q, mode, restored, onDone, onAnswer, topicId, onNext, nextL
     finish({ score: 0, correct: false, hints, tries: Math.max(tries, 1), solutionShown: true, answer: value, slip });
   }
 
+  // Exam mode collects answers without marking them, so warn while she can still retype an unreadable one.
+  const typed = exam && value.trim() ? checkAnswer(q.answer, value) : null;
+  const unreadable = typed?.status === "invalid" ? (typed.feedback ?? "Try writing it another way.") : null;
+  // Looking back at a finished exam: say what went wrong, as practice does.
+  const reviewNote = done && !done.correct && !msg && restored?.outcome && value.trim() ? checkWithTraps(q.answer, value, q.traps).feedback : undefined;
+
   return (
     <div>
       <AnswerInput
@@ -374,6 +380,12 @@ function ShortBody({ q, mode, restored, onDone, onAnswer, topicId, onNext, nextL
         type={q.answer.type}
         disabled={!!done && !exam}
       />
+      {unreadable ? (
+        <p className="mt-3 rounded-xl bg-info-soft px-3 py-2 text-sm" role="status" aria-live="polite">
+          <strong>I can’t read this yet, so it would score 0. </strong>
+          {unreadable}
+        </p>
+      ) : null}
       {!exam && !done ? (
         <>
           {msg ? (
@@ -406,6 +418,11 @@ function ShortBody({ q, mode, restored, onDone, onAnswer, topicId, onNext, nextL
           {!done.correct && msg?.status === "incorrect" && msg.text ? (
             <p className="font-semibold">
               <RichInline text={msg.text} />
+            </p>
+          ) : null}
+          {reviewNote ? (
+            <p className="font-semibold">
+              <RichInline text={reviewNote} />
             </p>
           ) : null}
           <p>
