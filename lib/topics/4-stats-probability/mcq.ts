@@ -7,7 +7,7 @@ export const mcqPapers: Paper[] = [
   // =========================================================================
   {
     id: "4-stats-probability-m1",
-    title: "MCQ Paper 1 — SL Core & Non-GDC Foundations",
+    title: "MCQ Set 1 — SL Core & Non-GDC Foundations",
     level: "SL",
     questions: [
       {
@@ -305,7 +305,7 @@ export const mcqPapers: Paper[] = [
   // =========================================================================
   {
     id: "4-stats-probability-m2",
-    title: "MCQ Paper 2 — SL GDC Workflows & Applied Distributions",
+    title: "MCQ Set 2 — SL GDC Workflows & Applied Distributions",
     level: "SL",
     questions: [
       {
@@ -611,7 +611,7 @@ export const mcqPapers: Paper[] = [
   // =========================================================================
   {
     id: "4-stats-probability-m3",
-    title: "MCQ Paper 3 — [HL] Bayes' Theorem & Continuous Random Variables",
+    title: "MCQ Set 3 — [HL] Bayes' Theorem & Continuous Random Variables",
     level: "HL",
     questions: [
       {

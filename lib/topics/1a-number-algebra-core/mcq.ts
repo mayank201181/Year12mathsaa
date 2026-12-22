@@ -3,7 +3,7 @@ import type { Paper } from "../../types.ts";
 export const mcqPapers: Paper[] = [
   {
     id: "1a-number-algebra-core-m1",
-    title: "MCQ Paper 1 — Core Sequences, Exponents & Logarithms (SL)",
+    title: "MCQ Set 1 — Core Sequences, Exponents & Logarithms (SL)",
     level: "SL",
     questions: [
       {
@@ -280,7 +280,7 @@ export const mcqPapers: Paper[] = [
   },
   {
     id: "1a-number-algebra-core-m2",
-    title: "MCQ Paper 2 — Series, Binomial Theorem & Proof (SL/HL)",
+    title: "MCQ Set 2 — Series, Binomial Theorem & Proof (SL/HL)",
     level: "SL",
     questions: [
       {
@@ -551,7 +551,7 @@ export const mcqPapers: Paper[] = [
   },
   {
     id: "1a-number-algebra-core-m3",
-    title: "MCQ Paper 3 — Counting, Generalised Binomial & Partial Fractions (HL Focus)",
+    title: "MCQ Set 3 — Counting, Generalised Binomial & Partial Fractions (HL Focus)",
     level: "HL",
     questions: [
       {

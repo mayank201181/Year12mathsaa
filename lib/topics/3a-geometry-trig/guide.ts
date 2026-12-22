@@ -484,11 +484,11 @@ export const guide: TopicGuide = {
       body:
         "### 1. Reciprocal Trigonometric Functions [HL]\n" +
         "- **Secant:** {{sec theta = 1 / cos theta}} (range {{(-∞, -1] ∪ [1, ∞)}}, asymptotes where {{cos theta = 0}}).\n" +
-        "- **Cosecant** (IB papers and the booklet write **cosec**): {{\"csc\" theta = 1 / sin theta}} (range {{(-∞, -1] ∪ [1, ∞)}}, asymptotes where {{sin theta = 0}}).\n" +
+        "- **Cosecant** (written **cosec** by the IB; many calculators and websites write csc): {{\"cosec\" theta = 1 / sin theta}} (range {{(-∞, -1] ∪ [1, ∞)}}, asymptotes where {{sin theta = 0}}).\n" +
         "- **Cotangent:** {{\"cot\" theta = 1 / tan theta = cos theta / sin theta}} (period {{pi}}, range {{ℝ}}, asymptotes where {{sin theta = 0}}).\n" +
         "- **Pythagorean Variants** (divide {{sin^2 theta + cos^2 theta = 1}} by {{cos^2 theta}} or {{sin^2 theta}}):\n" +
         "  - {{1 + tan^2 theta = sec^2 theta}}\n" +
-        "  - {{1 + \"cot\"^2 theta = \"csc\"^2 theta}}\n\n" +
+        "  - {{1 + \"cot\"^2 theta = \"cosec\"^2 theta}}\n\n" +
         "### 2. Inverse Trigonometric Functions [HL]\n" +
         "Because sine, cosine, and tangent are periodic (many-to-one), we restrict each domain to a maximal one-to-one interval covering its full range:\n" +
         "- **{{arcsin x}}**: domain {{[-1, 1]}}, principal range **{{[-pi/2, pi/2]}}** (Q4 & Q1).\n" +
@@ -570,9 +570,9 @@ export const guide: TopicGuide = {
         "To prove tan(A + B), divide numerator and denominator of sin(A + B)/cos(A + B) by cos A cos B.",
       ],
       whyItWorks:
-        "Why does {{1 + tan^2 theta = sec^2 theta}} hold automatically? Take {{sin^2 theta + cos^2 theta = 1}} and divide every term by {{cos^2 theta}}: {{(sin theta / cos theta)^2 + 1 = (1 / cos theta)^2}}, i.e., {{tan^2 theta + 1 = sec^2 theta}}. Dividing instead by {{sin^2 theta}} yields {{1 + \"cot\"^2 theta = \"csc\"^2 theta}}.",
+        "Why does {{1 + tan^2 theta = sec^2 theta}} hold automatically? Take {{sin^2 theta + cos^2 theta = 1}} and divide every term by {{cos^2 theta}}: {{(sin theta / cos theta)^2 + 1 = (1 / cos theta)^2}}, i.e., {{tan^2 theta + 1 = sec^2 theta}}. Dividing instead by {{sin^2 theta}} yields {{1 + \"cot\"^2 theta = \"cosec\"^2 theta}}.",
       strategies: [
-        "When stuck on an HL identity proof, convert sec, csc, cot, and tan into sin and cos, combine fractions over a common denominator, and scan for sin(A ± B), cos(A ± B), or sin 2θ patterns.",
+        "When stuck on an HL identity proof, convert sec, cosec, cot, and tan into sin and cos, combine fractions over a common denominator, and scan for sin(A ± B), cos(A ± B), or sin 2θ patterns.",
         "For composites like `sin(arccos x)`, ALWAYS let `θ = arccos x`, determine the exact quadrant from the principal range and sign of `x`, and draw a right triangle.",
         "Notice `arccos(−x) = π − arccos(x)`, whereas `arcsin(−x) = −arcsin(x)` and `arctan(−x) = −arctan(x)` (odd functions!).",
       ],
@@ -624,7 +624,7 @@ export const guide: TopicGuide = {
       },
       {
         front: "[HL] State the two reciprocal Pythagorean identities derived from sin²θ + cos²θ = 1.",
-        back: "{{1 + tan^2 theta = sec^2 theta}} and {{1 + \"cot\"^2 theta = \"csc\"^2 theta}}.",
+        back: "{{1 + tan^2 theta = sec^2 theta}} and {{1 + \"cot\"^2 theta = \"cosec\"^2 theta}}.",
         level: "HL",
       },
       {
@@ -836,8 +836,8 @@ export const guide: TopicGuide = {
       },
       {
         name: "[HL] Reciprocal Pythagorean Identities",
-        formula: "{{1 + tan^2 theta = sec^2 theta}}, {{1 + \"cot\"^2 theta = \"csc\"^2 theta}}",
-        note: "Formula Booklet AHL 3.9 (printed there with cosec for csc).",
+        formula: "{{1 + tan^2 theta = sec^2 theta}}, {{1 + \"cot\"^2 theta = \"cosec\"^2 theta}}",
+        note: "Formula Booklet AHL 3.9.",
         level: "HL",
       },
       {

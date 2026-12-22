@@ -601,7 +601,7 @@ For a continuous random variable (and analogously with sums for discrete RVs):
     ],
 
     mustKnow: [
-      "Under FA2029 (exams from May 2029; not 2027 or 2028), Topic 4 excludes bivariate correlation (`r`) and linear regression — focus 100% on univariate stats, probability, Binomial/Normal, and [HL] Bayes & continuous RVs.",
+      "**Exams in 2027 or 2028:** you still need bivariate correlation (`r`) and linear regression, which this app does not teach. **Exams from May 2029 (FA2029):** both are cut, so focus on univariate stats, probability, Binomial/Normal, and [HL] Bayes & continuous RVs.",
       "Always use **population** standard deviation `σx` (not `sx`) on the TI-Nspire CX for IB Maths AA.",
       "Outlier boundaries are strictly {{Q_1 - 1.5 * IQR}} and {{Q_3 + 1.5 * IQR}}; the box-plot whisker ends at the last non-outlier datum.",
       "In {{Y = aX + b}}, `+b` NEVER affects IQR, range, SD, or variance; variance scales by {{a^2}} and SD scales by {{|a|}}.",

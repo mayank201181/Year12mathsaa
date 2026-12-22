@@ -599,7 +599,7 @@ export const practice: TopicPractice = {
           kind: "written",
           difficulty: "challenge",
           level: "HL",
-          marks: 8,
+          marks: 9,
           commandTerm: "Determine",
           guideRef: "intersections-angles-distances",
           question:
@@ -611,20 +611,11 @@ export const practice: TopicPractice = {
           ],
           modelAnswer:
             "(a) Row reducing the augmented matrix: R2 ← R2 − 2R1 gives [0, −3, 3 | 0] (i.e. y = z); R3 ← R3 − 3R1 gives [0, −3, k + 3 | m − 9]. Then R3 ← R3 − R2 yields final row [0, 0, k | m − 9]. There is no unique solution when k = 0. (b) For a sheaf (infinitely many solutions along a line), the final row must be 0 = 0, so m − 9 = 0 ⇒ m = 9. Setting z = λ gives y = λ and x = 3 − 2λ + λ = 3 − λ, so the common line has vector equation r = (3, 0, 0) + λ(−1, 1, 1). (c) When k = 0 and m ≠ 9, the system is inconsistent (0 = m − 9 ≠ 0). Since no two normal vectors (1, 2, −1), (2, 1, 1), (3, 3, 0) are parallel, the three planes form a triangular prism (meeting pairwise in three distinct parallel lines).",
-          markScheme: [
-            { point: "Eliminates x correctly to get R₂: [0, −3, 3 | 0] and R₃: [0, −3, k + 3 | m − 9]", keywords: ["-3, 3", "k + 3", "m - 9"] },
-            { point: "Eliminates y to obtain final row [0, 0, k | m − 9]", keywords: ["0, 0, k", "k = 0"] },
-            { point: "Concludes no unique solution when k = 0", keywords: ["k = 0"] },
-            { point: "Identifies m = 9 for consistency (0 = 0, sheaf)", keywords: ["m = 9", "0 = 0"] },
-            { point: "Writes all three coordinates in terms of one parameter, e.g. z = λ ⇒ y = λ and x = 3 − λ", keywords: ["3 - λ", "y = λ"] },
-            { point: "Writes a valid vector equation of the common line, e.g. r = (3, 0, 0) + λ(−1, 1, 1) (or equivalent)", keywords: ["(3, 0, 0)", "(-1, 1, 1)"] },
-            { point: "Notes inconsistency when m ≠ 9 AND checks no two normals are parallel", keywords: ["inconsistent", "no two normal", "not parallel"] },
-            { point: "Identifies exact configuration as a triangular prism", keywords: ["triangular prism"] },
-          ],
+          markScheme: [{"point":"Eliminates x correctly to get R₂: [0, −3, 3 | 0] and R₃: [0, −3, k + 3 | m − 9]","keywords":["-3, 3","k + 3","m - 9"]},{"point":"Eliminates y to obtain final row [0, 0, k | m − 9]","keywords":["0, 0, k","k = 0"]},{"point":"Concludes no unique solution when k = 0","keywords":["k = 0"]},{"point":"Identifies m = 9 for consistency (0 = 0, sheaf)","keywords":["m = 9","0 = 0"]},{"point":"Writes all three coordinates in terms of one parameter, e.g. z = λ ⇒ y = λ and x = 3 − λ","keywords":["3 - λ","y = λ"]},{"point":"Writes a valid vector equation of the common line, e.g. r = (3, 0, 0) + λ(−1, 1, 1) (or equivalent)","keywords":["(3, 0, 0)","(-1, 1, 1)"]},{"point":"(c) Reason 1: the three planes have no common point, because the system is inconsistent (the last row becomes 0 = m − 9, and m − 9 ≠ 0)","keywords":["inconsistent","no solution","no common point"]},{"point":"(c) Reason 2: no two of the planes are parallel, because no two of the normals (1, 2, −1), (2, 1, 1), (3, 3, 0) are parallel (multiples of each other)","keywords":["no two normal","not parallel","none of the normals","no two planes are parallel","non-parallel"]},{"point":"(c) Identifies the configuration as a triangular prism","keywords":["triangular prism","prism"]}],
           markbands: [
             { band: "Developing", marks: [0, 2], descriptor: "Attempts row reduction or determinant calculation with partial progress toward k." },
             { band: "Proficient", marks: [3, 5], descriptor: "Finds k = 0 and m = 9 accurately, with partial work on the common line or prism justification." },
-            { band: "Mastery", marks: [6, 8], descriptor: "Completes full row reduction, derives the common line r = (3, 0, 0) + λ(−1, 1, 1), and rigorously justifies the triangular prism configuration." },
+            { band: "Mastery", marks: [6,9], descriptor: "Completes full row reduction, derives the common line r = (3, 0, 0) + λ(−1, 1, 1), and rigorously justifies the triangular prism configuration." },
           ],
         },
       ],
@@ -988,7 +979,7 @@ export const practice: TopicPractice = {
             "For (c), compute |**PQ**| and verify against {{|(a_2 - a_1) · (b_1 × b_2)| / |b_1 × b_2|}}.",
           ],
           modelAnswer:
-            "(a) Directions b1 = (1, 0, −1) and b2 = (0, 1, 1) are not scalar multiples. Equating x and y gives 1 + λ = 4 ⇒ λ = 3 and 2 = −1 + μ ⇒ μ = 3. In z, L1 gives −3 whereas L2 gives +3; since −3 ≠ 3, the lines are skew. (b) Let P(1 + λ, 2, −λ) and Q(4, −1 + μ, μ), so PQ = (3 − λ, −3 + μ, λ + μ). Setting PQ · b1 = 0 gives (3 − λ) − (λ + μ) = 0 ⇒ 2λ + μ = 3. Setting PQ · b2 = 0 gives (−3 + μ) + (λ + μ) = 0 ⇒ λ + 2μ = 3. Solving simultaneously yields λ = 1 and μ = 1, giving P(2, 2, −1) and Q(4, 0, 1). (c) PQ = (2, −2, 2), so shortest distance is |PQ| = √(4 + 4 + 4) = 2sqrt(3). Check via cross product: b1 × b2 = (1, −1, 1) (length √3) and a2 − a1 = (3, −3, 0), giving D = |(3, −3, 0) · (1, −1, 1)| / √3 = 6 / √3 = 2sqrt(3).",
+            "(a) Directions b1 = (1, 0, −1) and b2 = (0, 1, 1) are not scalar multiples. Equating x and y gives 1 + λ = 4 ⇒ λ = 3 and 2 = −1 + μ ⇒ μ = 3. In z, L1 gives −3 whereas L2 gives +3; since −3 ≠ 3, the lines are skew. (b) Let P(1 + λ, 2, −λ) and Q(4, −1 + μ, μ), so PQ = (3 − λ, −3 + μ, λ + μ). Setting PQ · b1 = 0 gives (3 − λ) − (λ + μ) = 0 ⇒ 2λ + μ = 3. Setting PQ · b2 = 0 gives (−3 + μ) + (λ + μ) = 0 ⇒ λ + 2μ = 3. Solving simultaneously yields λ = 1 and μ = 1, giving P(2, 2, −1) and Q(4, 0, 1). (c) PQ = (2, −2, 2), so shortest distance is |PQ| = √(4 + 4 + 4) = 2√3. Check via cross product: b1 × b2 = (1, −1, 1) (length √3) and a2 − a1 = (3, −3, 0), giving D = |(3, −3, 0) · (1, −1, 1)| / √3 = 6 / √3 = 2√3.",
           markScheme: [
             { point: "Shows directions are not parallel and solves x, y to get λ = 3, μ = 3", keywords: ["λ = 3", "μ = 3", "not scalar multiples"] },
             { point: "Demonstrates z-contradiction (−3 ≠ 3) to confirm skew", keywords: ["-3 ≠ 3", "z gives -3", "-3"] },

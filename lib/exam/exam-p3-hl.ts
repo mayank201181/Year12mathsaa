@@ -518,7 +518,7 @@ export const paper: ExamPaper = {
         },
         {
           point: "A1: States a complete vector equation, e.g. r = (3, 1, 0) + t(5, −1, −3) (any correct point on L and any multiple of the direction)",
-          keywords: ["(3, 1, 0)", "t(5, -1, -3)"],
+          keywords: ["(3, 1, 0)","t(5, -1, -3)","λ(5, -1, -3)","s(5, -1, -3)","t(-5, 1, 3)","λ(-5, 1, 3)"],
         },
         {
           point: "M1: Substitutes parametric point (3 + 5t, 1 − t, −3t) into LHS of Π_k (or factors Π_k = Π₀ + k(x − y + 2z − 2))",
@@ -606,7 +606,7 @@ export const paper: ExamPaper = {
         },
         {
           point: "R1: Justifies that k = 1/4 gives the maximum, e.g. g'(k) changes from + to − there",
-          keywords: ["g'(k) > 0", "global maximum"],
+          keywords: ["g'(k) > 0","g' > 0","g''(1/4)","global maximum","+ to -","positive to negative","changes sign","sign change"],
         },
         {
           point: "M1: Evaluates g(1/4) = (121/4)/(55/8) = 22/5",

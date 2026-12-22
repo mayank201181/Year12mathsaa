@@ -234,7 +234,7 @@ Vertical transformations act *outside* {{f}} in the **natural algebraic order** 
 | {{a f(x)}} | Vertical stretch scale factor {{|a|}} (reflect in x-axis if {{a < 0}}) | {{(x, y) -> (x, ay)}} |
 | {{f(bx)}} | Horizontal stretch scale factor {{1/|b|}} (reflect in y-axis if {{b < 0}}) | {{(x, y) -> (x/b, y)}} |
 
-(The current IB guide lists {{y = f(ax + b)}}, a stretch and a shift together inside the bracket, as HL: AHL 2.16.) When combining horizontal stretch and shift in {{f(bx + c)}}, rewrite as {{f(b(x + c/b))}}: **stretch by {{1/b}} first, then translate by {{-c/b}}** — or equivalently **translate by {{-c}} first, then stretch by {{1/b}}**.`,
+(Level note: the current IB guide lists {{y = f(ax + b)}}, a stretch and a shift together inside the bracket, as HL (AHL 2.16). If you take SL, treat it, and the questions here that use it, as extra practice.) When combining horizontal stretch and shift in {{f(bx + c)}}, rewrite as {{f(b(x + c/b))}}: **stretch by {{1/b}} first, then translate by {{-c/b}}** — or equivalently **translate by {{-c}} first, then stretch by {{1/b}}**.`,
       diagram: SVG_INVERSE_REFLECTION,
       diagramCaption:
         "Reflecting y = f(x) in y = x swaps every (a, b) with (b, a), exchanging domain and range.",
@@ -837,7 +837,7 @@ Given the graph of {{y = f(x)}}, master these four HL sketching recipes:
       {
         name: "General graph transformation",
         formula: "{{y = a f(b(x - h)) + k}}",
-        note: "Not in booklet — memorise (SL 2.11). Horizontal stretch {{1/b}}, translate right {{h}}; vertical stretch {{a}}, translate up {{k}}.",
+        note: "Not in booklet — memorise (SL 2.11; using {{b}} and {{h}} together is HL, AHL 2.16). Horizontal stretch {{1/b}}, translate right {{h}}; vertical stretch {{a}}, translate up {{k}}.",
         level: "SL",
       },
       {

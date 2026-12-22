@@ -837,13 +837,13 @@ const INVERSE_POOL: InversePrompt[] = [
 function genHlTrig(rng: Rng, tier: 1 | 2 | 3): DrillItem {
   if (tier === 1) {
     if (rng.bool(0.6)) {
-      // Exact sec / csc / cot on unit circle
+      // Exact sec / cosec / cot on unit circle
       const fn = rng.pick(["sec", "csc", "cot"] as const);
       const pool = UNIT_ANGLES.filter((e) => e[fn] !== null);
       const entry = rng.pick(pool);
       const ang = piExpr(entry.k12, 12);
       const val = exactFromKey(entry[fn]!);
-      const fnDisp = fn === "sec" ? "sec" : `"${fn}"`;
+      const fnDisp = fn === "csc" ? "cosec" : fn;
       const recipHint = fn === "sec" ? "1 / cos θ" : fn === "csc" ? "1 / sin θ" : "cos θ / sin θ";
       return {
         prompt: `[HL] Without a calculator, evaluate {{${fnDisp}(${ang.expr})}} exactly (use sqrt(...) if needed).`,

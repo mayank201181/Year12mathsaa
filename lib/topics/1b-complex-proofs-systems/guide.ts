@@ -528,7 +528,7 @@ To prove a statement {{P}} by contradiction:
       discovery: {
         problem:
           "Two lines in 2D fail to intersect uniquely only if they are parallel (or identical). Now picture three planes in 3D: can three planes have **no common point at all** even when **no two of the planes are parallel**?",
-        idea: "Yes — picture the three rectangular sides of a Toblerone box (a triangular prism)! Each pair of planes intersects along a line, yet the three lines stay parallel and never meet. **Gaussian elimination** shows whether the planes share one point, a whole line or nothing at all, just by inspecting the bottom row of the row-echelon augmented matrix! (Comparing the normal vectors then tells you which picture you have: a prism or parallel planes.)",
+        idea: "Yes — picture the three rectangular sides of a Toblerone box (a triangular prism)! Each pair of planes intersects along a line, yet the three lines stay parallel and never meet. **Gaussian elimination** shows whether the planes share one point, a whole line (or plane) or nothing at all: you just inspect the bottom rows of the row-echelon augmented matrix! (If there is no solution, comparing the normal vectors tells you which picture you have: a prism or parallel planes.)",
       },
       body: `### Augmented Matrices & Elementary Row Operations
 

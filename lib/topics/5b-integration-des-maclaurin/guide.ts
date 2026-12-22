@@ -132,7 +132,7 @@ Velocity is the derivative of displacement ({{v = ds/dt}}), and acceleration is 
         "For definite integrals involving trig functions, check that your TI-Nspire CX is in **Radians** mode.",
       ],
       thinkDeeper:
-        "If {{f(x)}} is a continuous odd function ({{f(-x) = -f(x)}}), its integral over any symmetric interval {{[-a, a]}} is always {{0}}, whereas if {{f(x)}} is even ({{f(-x) = f(x)}}), the integral over {{[-a, a]}} equals twice the integral over {{[0, a]}}. Using parity symmetry can cut Paper 1 algebra in half!",
+        "[HL] If {{f(x)}} is a continuous odd function ({{f(-x) = -f(x)}}), its integral over any symmetric interval {{[-a, a]}} is always {{0}}, whereas if {{f(x)}} is even ({{f(-x) = f(x)}}), the integral over {{[-a, a]}} equals twice the integral over {{[0, a]}}. Using parity symmetry can cut Paper 1 algebra in half!",
     },
 
     // =========================================================================
@@ -158,7 +158,7 @@ Choose {{u}} using **LIATE** (Logarithmic → Inverse trig → Algebraic → Tri
 - **Cyclic ("boomerang") IBP:** for {{e^(ax) sin(bx)}} or {{e^(ax) cos(bx)}}, apply IBP twice with the same choice of {{u}} type; the original integral {{I}} reappears on the right with a negative sign—collect like {{I}} terms and divide!
 
 ### Partial Fractions & Inverse-Trig Integrals
-- **Partial fractions:** when integrating a proper rational function {{P(x)/Q(x)}} (if improper, perform polynomial division first!), split into linear fractions so each piece integrates to a multiple of {{ln|ax + b|}} (remember to divide by {{a}}). The syllabus (AHL 1.11) needs only two different linear factors; a repeated factor, which also gives a power {{(ax + b)^(-k)}}, goes beyond it.
+- **Partial fractions:** when integrating a proper rational function {{P(x)/Q(x)}} (if improper, perform polynomial division first!), split it into fractions with linear denominators, so each piece integrates to a multiple of {{ln|ax + b|}} (remember to divide by {{a}}). The syllabus (AHL 1.11) needs only two different linear factors; a repeated factor, which also gives a power {{(ax + b)^(-k)}}, goes beyond it.
 - **Standard HL inverse-trig integrals** (in the IB Formula Booklet):
   - Integral of {{1/(a^2 + x^2)}} is {{(1/a) arctan(x/a) + C}}
   - Integral of {{1/sqrt(a^2 - x^2)}} is {{arcsin(x/a) + C}} (for {{|x| < a}})

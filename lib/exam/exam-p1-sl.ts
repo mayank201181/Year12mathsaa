@@ -419,7 +419,7 @@ export const paper: ExamPaper = {
       question:
         "[Section B · Non-GDC · 8 marks]\n(a) Show that {{cos 2x + 3 sin x - 2 = -2 sin^2 x + 3 sin x - 1}}. [2 marks]\n(b) Hence solve the equation {{cos 2x + 3 sin x = 2}} for {{0 ≤ x ≤ 2pi}}, giving all solutions in exact radians. [6 marks]",
       hints: [
-        "For (a), start strictly from the LHS and choose the double-angle identity for {{cos 2x}} expressed purely in terms of {{sin x}}.",
+        "For (a), start from the LHS and choose the double-angle identity for {{cos 2x}} expressed purely in terms of {{sin x}}.",
         "For (b), rearrange the quadratic in {{sin x}} to {{2 sin^2 x - 3 sin x + 1 = 0}} and factorise.",
         "Solve BOTH linear equations ({{sin x = 1/2}} and {{sin x = 1}}) across the entire interval {{0 ≤ x ≤ 2pi}}.",
       ],
@@ -474,7 +474,7 @@ export const paper: ExamPaper = {
         {
           band: "High (6–8 marks)",
           marks: [6, 8],
-          descriptor: "Rigorous forward proof in (a) followed by all three exact radian solutions π/6, π/2, 5π/6 with zero extra roots.",
+          descriptor: "Rigorous proof in (a) followed by all three exact radian solutions π/6, π/2, 5π/6 with zero extra roots.",
         },
       ],
       commonError: "Missing the Quadrant II solution 5π/6 for sin x = 1/2, or giving answers in degrees instead of radians.",
@@ -529,7 +529,7 @@ export const paper: ExamPaper = {
         },
         {
           point: "A1: Finds the point of inflection (1, −6), from f''(x) = 0",
-          keywords: ["(1, -6)", "changes sign"],
+          keywords: ["(1, -6)","(1,-6)"],
         },
         {
           point: "A1: States concave-up interval x > 1",

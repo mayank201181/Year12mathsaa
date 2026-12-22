@@ -380,7 +380,7 @@ export const guide: TopicGuide = {
         "3. Differentiate implicitly with respect to {{t}} using the chain rule.\n" +
         "4. **Only AFTER differentiating**, substitute the snapshot numbers to solve for the unknown rate.\n\n" +
         "### Extended HL Derivatives\n" +
-        "- **Reciprocal & tangent trig (radians):** {{d/dx(tan x) = sec^2 x}}, {{d/dx(sec x) = sec x tan x}}, {{d/dx(csc x) = -csc x cot x}}, {{d/dx(cot x) = -csc^2 x}} (IB papers and the booklet write **cosec** for csc).\n" +
+        "- **Reciprocal & tangent trig (radians):** {{d/dx(tan x) = sec^2 x}}, {{d/dx(sec x) = sec x tan x}}, {{d/dx(cosec x) = -cosec x cot x}}, {{d/dx(cot x) = -cosec^2 x}}.\n" +
         "- **General base exponentials & logs ({{a > 0, a != 1}}):** {{d/dx(a^x) = a^x ln a}} and {{d/dx(log_a x) = 1/(x ln a)}}.\n" +
         "- **Inverse trig functions:** {{d/dx(arcsin x) = 1/sqrt(1 - x^2)}}, {{d/dx(arccos x) = -1/sqrt(1 - x^2)}}, and {{d/dx(arctan x) = 1/(1 + x^2)}}.\n" +
         "Remember the chain rule whenever the argument is a function {{u(x)}}, e.g. {{d/dx(arctan(kx)) = k/(1 + k^2 x^2)}}.",
@@ -443,7 +443,7 @@ export const guide: TopicGuide = {
         "In implicit differentiation, EVERY term containing {{y}} spawns a {{dy/dx}} factor — and remember that the derivative of a constant on the RHS is {{0}}, NOT the constant itself!",
         "In related rates, NEVER plug in the instantaneous values ({{h = 4}}, {{x = 3}}, etc.) before differentiating — doing so turns variables into constants whose derivatives vanish!",
         "Pay ruthless attention to signs in related rates: 'leaking', 'shrinking', or 'sliding down' means the rate is NEGATIVE.",
-        "Watch the minus signs on co-functions: the derivative formulas of {{cos, cot, csc, arccos}} ALL carry a minus sign.",
+        "Watch the minus signs on co-functions: the derivative formulas of {{cos, cot, cosec, arccos}} ALL carry a minus sign.",
         "Rewrite {{a^x = e^(x ln a)}} and {{log_a x = (ln x)/(ln a)}} if you ever forget the general-base derivative rules during Paper 1.",
       ],
       whyItWorks:
@@ -516,8 +516,8 @@ export const guide: TopicGuide = {
         level: "HL",
       },
       {
-        front: "[HL] Differentiate {{tan x}}, {{sec x}}, {{csc x}}, and {{cot x}}.",
-        back: "{{d/dx(tan x) = sec^2 x}}, {{d/dx(sec x) = sec x tan x}}, {{d/dx(csc x) = -csc x cot x}}, {{d/dx(cot x) = -csc^2 x}}.",
+        front: "[HL] Differentiate {{tan x}}, {{sec x}}, {{cosec x}}, and {{cot x}}.",
+        back: "{{d/dx(tan x) = sec^2 x}}, {{d/dx(sec x) = sec x tan x}}, {{d/dx(cosec x) = -cosec x cot x}}, {{d/dx(cot x) = -cosec^2 x}}.",
         level: "HL",
       },
       {
@@ -616,7 +616,7 @@ export const guide: TopicGuide = {
       {
         topic: "Negative Co-Function Derivatives",
         device: "Every 'Co-' gets a Minus!",
-        explanation: "The derivative formulas of the 'co-' functions {{cos x}}, {{cot x}}, {{csc x}} and {{arccos x}} all carry a minus sign; those of {{sin, tan, sec, arcsin, arctan}} do not.",
+        explanation: "The derivative formulas of the 'co-' functions {{cos x}}, {{cot x}}, {{cosec x}} and {{arccos x}} all carry a minus sign; those of {{sin, tan, sec, arcsin, arctan}} do not.",
         level: "HL",
       },
       {
@@ -737,8 +737,8 @@ export const guide: TopicGuide = {
         level: "HL",
       },
       {
-        name: "Tangent & Reciprocal Trig Derivatives (the IB prints csc as cosec)",
-        formula: "{{d/dx(tan x) = sec^2 x}}, {{d/dx(sec x) = sec x tan x}}, {{d/dx(csc x) = -csc x cot x}}, {{d/dx(cot x) = -csc^2 x}}",
+        name: "Tangent & Reciprocal Trig Derivatives",
+        formula: "{{d/dx(tan x) = sec^2 x}}, {{d/dx(sec x) = sec x tan x}}, {{d/dx(cosec x) = -cosec x cot x}}, {{d/dx(cot x) = -cosec^2 x}}",
         note: "Formula Booklet (AHL 5.15)",
         level: "HL",
       },

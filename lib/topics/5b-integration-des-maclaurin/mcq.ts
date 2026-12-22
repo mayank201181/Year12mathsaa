@@ -7,7 +7,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "5b-integration-des-maclaurin-m1",
-    title: "MCQ Paper 1: SL Integration, Areas & Kinematics",
+    title: "MCQ Set 1: SL Integration, Areas & Kinematics",
     level: "SL",
     questions: [
       {
@@ -286,7 +286,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "5b-integration-des-maclaurin-m2",
-    title: "MCQ Paper 2: [HL] Advanced Integration & Volumes",
+    title: "MCQ Set 2: [HL] Advanced Integration & Volumes",
     level: "HL",
     questions: [
       {
@@ -566,7 +566,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "5b-integration-des-maclaurin-m3",
-    title: "MCQ Paper 3: [HL] First-Order ODEs & Maclaurin Series",
+    title: "MCQ Set 3: [HL] First-Order ODEs & Maclaurin Series",
     level: "HL",
     questions: [
       {

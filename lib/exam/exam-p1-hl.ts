@@ -338,7 +338,7 @@ export const paper: ExamPaper = {
         },
         {
           point: "A1: Identifies this as the right-hand side for n = k + 1, e.g. by writing it as ((k + 1) − 1)2^(k+1) + 1",
-          keywords: ["((k + 1) - 1)", "rhs for n = k + 1"],
+          keywords: ["((k + 1) - 1)","rhs for n = k + 1","rhs with n = k + 1","rhs when n = k + 1","formula for n = k + 1","formula with n = k + 1","result for n = k + 1"],
         },
         {
           point: "R1: Complete formal IB induction conclusion referencing both base case and inductive step",
@@ -384,7 +384,7 @@ export const paper: ExamPaper = {
       ],
       strategy: "A 5-second dot-product sanity check (n · AB = 0 and n · AC = 0) catches most cross-product slips before they carry into parts (b) and (c).",
       modelAnswer:
-        "(a) AB = (2 - 1, 2 - 0, 1 - 2) = (1, 2, -1) and AC = (3 - 1, 1 - 0, 4 - 2) = (2, 1, 2). Taking the cross product:\nAB × AC = (2(2) - (-1)(1), -((1)(2) - (-1)(2)), (1)(1) - (2)(2)) = (5, -4, -3).\nIts magnitude is |AB × AC| = √(25 + 16 + 9) = √50 = 5sqrt(2). Hence the exact area of triangle ABC is (1/2)|AB × AC| = (5sqrt(2))/2.\n(b) Using normal n = (5, -4, -3) and point A(1, 0, 2): 5x - 4y - 3z = 5(1) - 4(0) - 3(2) = -1, so Π has Cartesian equation 5x - 4y - 3z = -1.\n(c) Parametric equations of L are x = 6 + t, y = 1 - t, z = 5 + t. Substituting into Π gives 5(6 + t) - 4(1 - t) - 3(5 + t) = -1, so 30 + 5t - 4 + 4t - 15 - 3t = -1, giving 11 + 6t = -1, hence 6t = -12 and t = -2. Substituting t = -2 back into L gives Q = (4, 3, 3).",
+        "(a) AB = (2 - 1, 2 - 0, 1 - 2) = (1, 2, -1) and AC = (3 - 1, 1 - 0, 4 - 2) = (2, 1, 2). Taking the cross product:\nAB × AC = (2(2) - (-1)(1), -((1)(2) - (-1)(2)), (1)(1) - (2)(2)) = (5, -4, -3).\nIts magnitude is |AB × AC| = √(25 + 16 + 9) = √50 = 5√2. Hence the exact area of triangle ABC is (1/2)|AB × AC| = (5√2)/2.\n(b) Using normal n = (5, -4, -3) and point A(1, 0, 2): 5x - 4y - 3z = 5(1) - 4(0) - 3(2) = -1, so Π has Cartesian equation 5x - 4y - 3z = -1.\n(c) Parametric equations of L are x = 6 + t, y = 1 - t, z = 5 + t. Substituting into Π gives 5(6 + t) - 4(1 - t) - 3(5 + t) = -1, so 30 + 5t - 4 + 4t - 15 - 3t = -1, giving 11 + 6t = -1, hence 6t = -12 and t = -2. Substituting t = -2 back into L gives Q = (4, 3, 3).",
       markScheme: [
         {
           point: "A1: Computes both displacement vectors AB = (1, 2, −1) and AC = (2, 1, 2)",
@@ -396,11 +396,11 @@ export const paper: ExamPaper = {
         },
         {
           point: "M1: Computes magnitude |AB × AC| = √50 = 5√2",
-          keywords: ["sqrt(50)", "5sqrt(2)"],
+          keywords: ["sqrt(50)","5 sqrt(2)","5sqrt(2)"],
         },
         {
           point: "A1: Divides by 2 to obtain exact triangle area (5√2)/2",
-          keywords: ["(5sqrt(2))/2", "5sqrt(2)/2"],
+          keywords: ["(5 sqrt(2))/2","5 sqrt(2)/2","(5sqrt(2))/2","5sqrt(2)/2"],
         },
         {
           point: "M1: Applies r · n = a · n using normal (5, −4, −3) and a point on Π",

@@ -920,7 +920,7 @@ export const practice: TopicPractice = {
             "Using the quadratic formula: x = (−3 ± √(9 + 8)) / 4 = (−3 ± √17) / 4.\n" +
             "Since x > 0, reject (−3 − √17)/4 and keep x = (√17 − 3) / 4 (which satisfies 2x² < 1, confirming both angles sum to π/4).",
           markScheme: [
-            { point: "Finds domain [0, 2] from −1 ≤ x − 1 ≤ 1 (A1)", keywords: ["[0, 2]", "0 ≤ x ≤ 2", "0 ≤ x ≤ 2"] },
+            { point: "Finds domain [0, 2] from −1 ≤ x − 1 ≤ 1 (A1)", keywords: ["[0, 2]", "0 <= x <= 2", "0 ≤ x ≤ 2"] },
             { point: "States range [0, 2π] from 2 × [0, π] (A1)", keywords: ["[0, 2π]", "[0, 2pi]", "0 ≤ y ≤ 2π"] },
             { point: "Applies tan(A + B) to obtain (x + 2x)/(1 − 2x²) = 1 (M1)", keywords: ["1 - 2x²", "1 - 2x^2", "x + 2x"] },
             { point: "Rearranges to quadratic 2x² + 3x − 1 = 0 (A1)", keywords: ["2x² + 3x - 1", "2x^2 + 3x - 1"] },

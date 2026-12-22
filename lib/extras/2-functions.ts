@@ -73,7 +73,7 @@ export const extras: TopicExtras = {
   hook:
     "Can a curve be its own mirror image in {{y = x}}, or hide a straight line inside a hyperbola? Functions turn algebraic rules into living geometric symmetries — and once you learn to read asymptotes, discriminants, and root-coefficient laws, you can predict the exact shape of a graph before touching a calculator.",
   didYouKnow: [
-    "Every linear rational function {{f(x) = (ax + b)/(cx + d)}} with {{a + d = 0}} (and {{ad != bc}}) is its own inverse — meaning {{f(f(x)) = x}} for EVERY {{x}} in its domain, not just at any points where the curve meets {{y = x}}!",
+    "Every linear rational function {{f(x) = (ax + b)/(cx + d)}} with {{a + d = 0}} (and {{ad != bc}}) is its own inverse — meaning {{f(f(x)) = x}} for EVERY {{x}} in its domain, not only at points where the curve meets {{y = x}}!",
     "For ANY quadratic-over-linear curve {{f(x) = (ax^2 + bx + c)/(dx + e)}} that has a local maximum and a local minimum, the midpoint of those two turning points is ALWAYS the exact intersection of its vertical and oblique asymptotes.",
     "Strictly decreasing functions can intersect their inverses OFF the line {{y = x}}: for instance {{f(x) = -x^3}} meets {{f^(-1)(x)}} at {{(1, -1)}} and {{(-1, 1)}} in addition to {{(0, 0)}}.",
     "Every single function on {{ℝ}} splits uniquely into an even part plus an odd part: {{e^x = cosh x + sinh x}}, where {{cosh x = (e^x + e^(-x))/2}} is even and {{sinh x = (e^x - e^(-x))/2}} is odd.",

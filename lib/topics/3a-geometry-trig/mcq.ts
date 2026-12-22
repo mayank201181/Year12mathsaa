@@ -3,7 +3,7 @@ import type { Paper } from "../../types.ts";
 export const mcqPapers: Paper[] = [
   {
     id: "3a-geometry-trig-m1",
-    title: "MCQ Paper 1 — 3D Geometry, Sine & Cosine Rules, Bearings & Radians (SL)",
+    title: "MCQ Set 1 — 3D Geometry, Sine & Cosine Rules, Bearings & Radians (SL)",
     level: "SL",
     questions: [
       {
@@ -265,7 +265,7 @@ export const mcqPapers: Paper[] = [
   },
   {
     id: "3a-geometry-trig-m2",
-    title: "MCQ Paper 2 — Unit Circle, Identities, Sinusoidal Graphs & Equations (SL)",
+    title: "MCQ Set 2 — Unit Circle, Identities, Sinusoidal Graphs & Equations (SL)",
     level: "SL",
     questions: [
       {
@@ -552,7 +552,7 @@ export const mcqPapers: Paper[] = [
   },
   {
     id: "3a-geometry-trig-m3",
-    title: "MCQ Paper 3 — [HL] Reciprocal, Inverse & Compound-Angle Trigonometry",
+    title: "MCQ Set 3 — [HL] Reciprocal, Inverse & Compound-Angle Trigonometry",
     level: "HL",
     questions: [
       {
@@ -579,15 +579,15 @@ export const mcqPapers: Paper[] = [
         level: "HL",
         commandTerm: "Evaluate",
         guideRef: "reciprocal-inverse-compound-hl",
-        question: "[HL] Without a calculator, find the exact value of {{\"csc\"(4pi/3)}}.",
+        question: "[HL] Without a calculator, find the exact value of {{\"cosec\"(4pi/3)}}.",
         options: ["{{-2 sqrt(3)/3}}", "{{2 sqrt(3)/3}}", "{{-2}}", "{{2}}"],
         answerIndex: 0,
         hints: [
-          "Recall {{\"csc\" theta = 1 / sin theta}} (IB papers write it as cosec θ).",
+          "Recall {{\"cosec\" theta = 1 / sin theta}}.",
           "{{4pi/3}} lies in Quadrant III where sine is negative: {{sin(4pi/3) = -sqrt(3)/2}}.",
         ],
         explanation:
-          "Since {{sin(4pi/3) = -sqrt(3)/2}}, its reciprocal is {{\"csc\"(4pi/3) = -2 / sqrt(3) = -2 sqrt(3) / 3}}.",
+          "Since {{sin(4pi/3) = -sqrt(3)/2}}, its reciprocal is {{\"cosec\"(4pi/3) = -2 / sqrt(3) = -2 sqrt(3) / 3}}.",
       },
       {
         id: "3a-geometry-trig-m3-q03",
@@ -788,15 +788,15 @@ export const mcqPapers: Paper[] = [
         level: "HL",
         commandTerm: "Determine",
         guideRef: "reciprocal-inverse-compound-hl",
-        question: "[HL] Wherever all terms are defined, which expression is identically equal to {{\"csc\"^2 theta - \"cot\"^2 theta + tan^2 theta}}?",
-        options: ["{{1}}", "{{\"csc\"^2 theta}}", "{{\"cot\"^2 theta}}", "{{sec^2 theta}}"],
+        question: "[HL] Wherever all terms are defined, which expression is identically equal to {{\"cosec\"^2 theta - \"cot\"^2 theta + tan^2 theta}}?",
+        options: ["{{1}}", "{{\"cosec\"^2 theta}}", "{{\"cot\"^2 theta}}", "{{sec^2 theta}}"],
         answerIndex: 3,
         hints: [
-          "Use the identity {{1 + \"cot\"^2 theta = \"csc\"^2 theta}} to simplify the first two terms.",
+          "Use the identity {{1 + \"cot\"^2 theta = \"cosec\"^2 theta}} to simplify the first two terms.",
           "Then apply {{1 + tan^2 theta = sec^2 theta}}.",
         ],
         explanation:
-          "Since {{\"csc\"^2 theta - \"cot\"^2 theta = 1}}, the expression becomes {{1 + tan^2 theta = sec^2 theta}}.",
+          "Since {{\"cosec\"^2 theta - \"cot\"^2 theta = 1}}, the expression becomes {{1 + tan^2 theta = sec^2 theta}}.",
       },
       {
         id: "3a-geometry-trig-m3-q15",

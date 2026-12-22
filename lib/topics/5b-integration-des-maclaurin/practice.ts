@@ -527,8 +527,8 @@ export const practice: TopicPractice = {
             { point: "States both intersection x-coordinates x = 0 and x = 3", keywords: ["x = 0", "x = 3"] },
             { point: "Forms correct upper-minus-lower integrand 6x − 2x²", keywords: ["6x - 2x^2"] },
             { point: "Integrates and obtains total enclosed area 9", keywords: ["27 - 18 = 9"] },
-            { point: "Evaluates the area from 0 to 3/2 (or from 3/2 to 3), or shows 6x − 2x² is symmetric about x = 3/2", keywords: ["27/4 - 9/4"] },
-            { point: "Concludes the two parts are equal (each 9/2, half of 9)", keywords: ["9/2"] },
+            { point: "Evaluates the area from 0 to 3/2 (or from 3/2 to 3), or shows 6x − 2x² is symmetric about x = 3/2", keywords: ["27/4 - 9/4","27/4","symmetric about","symmetry","from 0 to 3/2","from 3/2 to 3"] },
+            { point: "Concludes the two parts are equal (each 9/2, half of 9)", keywords: ["9/2","4.5","half of 9","equal areas","areas are equal","split in half","same area"] },
           ],
           markbands: [
             { band: "0–2", marks: [0, 2], descriptor: "Finds intersection points or sets up difference of curves." },
@@ -989,7 +989,7 @@ export const practice: TopicPractice = {
         { point: "Applies IBP formula cleanly with limits", keywords: ["x arctan x"] },
         { point: "Evaluates boundary term to π/4", keywords: ["pi/4"] },
         { point: "Integrates x/(1 + x²) to (1/2) ln(1 + x²)", keywords: ["(1/2) ln(1 + x^2)"] },
-        { point: "Evaluates the second term as (1/2) ln 2 (since ln 1 = 0) and reaches the target result", keywords: ["ln(1) = 0"] },
+        { point: "Evaluates the second term as (1/2) ln 2 (since ln 1 = 0) and reaches the target result", keywords: ["ln(1) = 0","ln 1 = 0","(1/2) ln(2)","1/2 ln 2","1/2 ln(2)","0.5 ln 2","(ln 2)/2"] },
       ],
       markbands: [
         { band: "0–2", marks: [0, 2], descriptor: "Identifies correct IBP choices u = arctan x, dv/dx = 1." },
@@ -1046,7 +1046,7 @@ export const practice: TopicPractice = {
         "(a) Salt enters at {{2 * 5 = 10}} g min⁻¹ and leaves at {{(S/100) * 5 = S/20}} g min⁻¹, giving {{dS/dt + (1/20)S = 10}} with {{S(0) = 0}}. (b) Integrating factor is {{mu(t) = e^(t/20)}}. Multiplying through yields {{d/dt(S e^(t/20)) = 10 e^(t/20)}}. Integrating gives {{S e^(t/20) = 200 e^(t/20) + C}}. Using {{S(0) = 0}} gives {{C = -200}}, so {{S(t) = 200(1 - e^(-t/20))}}. (c) As {{t -> ∞}}, {{e^(-t/20) -> 0}}, so the steady-state mass is {{200}} g. Setting {{200(1 - e^(-t/20)) = 100}} gives {{e^(-t/20) = 1/2}}, hence {{t = 20 ln 2}} minutes.",
       markScheme: [
         { point: "Computes salt inflow 10 g/min and outflow S/20 g/min", keywords: ["s/20"] },
-        { point: "States a correct ODE: dS/dt + (1/20)S = 10, or dS/dt = 10 − S/20", keywords: ["(1/20)s = 10"] },
+        { point: "States a correct ODE: dS/dt + (1/20)S = 10, or dS/dt = 10 − S/20", keywords: ["(1/20)s = 10","10 - s/20","s/20 = 10","10 - 0.05s","10 - (1/20)s","10 - 5s/100"] },
         { point: "Finds integrating factor μ(t) = e^(t/20)", keywords: ["e^(t/20)"] },
         { point: "Integrates to S e^(t/20) = 200 e^(t/20) + C", keywords: ["200 e^(t/20)"] },
         { point: "Uses S(0) = 0 to find C = −200 and S(t) = 200(1 − e^(−t/20))", keywords: ["200(1 - e^(-t/20))"] },

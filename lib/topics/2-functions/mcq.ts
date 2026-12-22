@@ -6,7 +6,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "2-functions-m1",
-    title: "MCQ Paper 1 — SL Core: Functions, Transforms, Quadratics & Rationals",
+    title: "MCQ Set 1 — SL Core: Functions, Transforms, Quadratics & Rationals",
     level: "SL",
     questions: [
       {
@@ -319,7 +319,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "2-functions-m2",
-    title: "MCQ Paper 2 — SL & HL Bridge: Models, Polynomials & Vieta",
+    title: "MCQ Set 2 — SL & HL Bridge: Models, Polynomials & Vieta",
     level: "SL",
     questions: [
       {
@@ -624,7 +624,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "2-functions-m3",
-    title: "MCQ Paper 3 — [HL] Polynomials, Parity, Modulus & Reciprocal Graphs",
+    title: "MCQ Set 3 — [HL] Polynomials, Parity, Modulus & Reciprocal Graphs",
     level: "HL",
     questions: [
       {

@@ -6,7 +6,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "1b-complex-proofs-systems-m1",
-    title: "MCQ Paper 1 — Complex Plane, Conjugates & Euler Form (HL)",
+    title: "MCQ Set 1 — Complex Plane, Conjugates & Euler Form (HL)",
     level: "HL",
     questions: [
       {
@@ -287,7 +287,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "1b-complex-proofs-systems-m2",
-    title: "MCQ Paper 2 — De Moivre, nth Roots & Formal Proof (HL)",
+    title: "MCQ Set 2 — De Moivre, nth Roots & Formal Proof (HL)",
     level: "HL",
     questions: [
       {
@@ -578,7 +578,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "1b-complex-proofs-systems-m3",
-    title: "MCQ Paper 3 — 3×3 Linear Systems & HL Synthesis (HL)",
+    title: "MCQ Set 3 — 3×3 Linear Systems & HL Synthesis (HL)",
     level: "HL",
     questions: [
       {

@@ -378,8 +378,8 @@ export const paper: ExamPaper = {
           keywords: ["5.92", "5.920"],
         },
         {
-          point: "M1: Subtracts the two times, t₂ − t₁ (high tide at t = 4 lies between them)",
-          keywords: ["5.92025 - 2.07975", "t = 4"],
+          point: "M1: Subtracts the two times from part (b), t₂ − t₁",
+          keywords: ["5.92025 - 2.07975","5.92 - 2.08","5.920 - 2.080","t_2 - t_1"],
         },
         {
           point: "A1: Obtains total duration 3.84 hours (3 s.f.)",

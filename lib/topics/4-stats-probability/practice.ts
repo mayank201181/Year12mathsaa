@@ -1002,11 +1002,11 @@ export const practice: TopicPractice = {
           markScheme: [
             {
               point: "R1: States one correct advantage of stratified sampling: every year group is represented in proportion to its size, OR students are chosen at random within each year group so there is less selection bias.",
-              keywords: ["proportional","representation","random","bias"],
+              keywords: ["proportion","represent","random","bias"],
             },
             {
               point: "R1: Explains that advantage for this survey by comparing with convenience sampling, e.g. asking only friends or whoever is nearby could miss or over-represent some year groups, so the results would not represent the whole school.",
-              keywords: ["friends","walk past","nearby","over-represent","miss","whole school"],
+              keywords: ["friends","walk past","nearby","near you","over-represent","left out","leave out","miss","whole school","easiest"],
             },
             {
               point: "A1: Correct combined mean = 3500 / 50 = 70.",

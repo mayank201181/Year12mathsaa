@@ -355,7 +355,7 @@ export const practice: TopicPractice = {
           ],
           modelAnswer:
             "(a) Range of f is all real numbers (y ∈ ℝ).\n(b) Swap x and y: x = 2 ln(y − 3) + 5, so ln(y − 3) = (x − 5)/2, giving f⁻¹(x) = e^((x − 5)/2) + 3 with domain x ∈ ℝ.\n(c) Starting from y = e^x: apply a horizontal stretch parallel to the x-axis with scale factor 2 to obtain y = e^(x/2), followed by a translation by vector (5, 3) (5 units right and 3 units up).",
-          markScheme: [{"point":"A1: (a) States that the range of f is all real numbers (y ∈ ℝ).","keywords":["all real","y ∈ ℝ","real numbers"]},{"point":"M1: (b) Isolates the logarithm: ln(y − 3) = (x − 5)/2, or ln(x − 3) = (y − 5)/2 if x and y are swapped at the end.","keywords":["(x - 5)/2","ln(y - 3)"]},{"point":"A1: (b) Obtains f⁻¹(x) = e^((x − 5)/2) + 3.","keywords":["e^((x - 5)/2) + 3"]},{"point":"A1: (b) States that the domain of f⁻¹ is x ∈ ℝ (all real numbers).","keywords":["domain x ∈ ℝ"]},{"point":"A1: (c) Gives a horizontal stretch (parallel to the x-axis) with scale factor 2.","keywords":["scale factor 2"]},{"point":"A1: (c) Follows it with a translation of 5 right and 3 up, vector (5, 3). Any other sequence that gives the same graph also scores both (c) marks, e.g. translate 2.5 right, stretch by scale factor 2, then translate 3 up.","keywords":["5 units right","vector (5, 3)"]}],
+          markScheme: [{"point":"A1: (a) States that the range of f is all real numbers (y ∈ ℝ).","keywords":["all real","y ∈ ℝ","real numbers"]},{"point":"M1: (b) Isolates the logarithm: ln(y − 3) = (x − 5)/2, or ln(x − 3) = (y − 5)/2 if x and y are swapped at the end.","keywords":["(x - 5)/2","ln(y - 3)"]},{"point":"A1: (b) Obtains f⁻¹(x) = e^((x − 5)/2) + 3.","keywords":["e^((x - 5)/2) + 3","3 + e^((x - 5)/2)"]},{"point":"A1: (b) States that the domain of f⁻¹ is x ∈ ℝ (all real numbers).","keywords":["domain x ∈ ℝ","x ∈ ℝ","domain is all real","domain: all real","domain of all real","f⁻¹ is all real","f⁻¹(x) is all real"]},{"point":"A1: (c) Gives a horizontal stretch (parallel to the x-axis) with scale factor 2.","keywords":["scale factor 2","factor 2","factor of 2"]},{"point":"A1: (c) Follows it with a translation of 5 right and 3 up, vector (5, 3). Any other sequence that gives the same graph also scores both (c) marks, e.g. translate 2.5 right, stretch by scale factor 2, then translate 3 up.","keywords":["5 units right","vector (5, 3)","(5, 3)","5 right","right 5","right by 5","5 to the right"]}],
           commonError: "Stating the horizontal stretch scale factor as 1/2 instead of 2, or applying the right shift of 5 before the stretch of 2.",
         },
         {
@@ -380,8 +380,8 @@ export const practice: TopicPractice = {
             { point: "A1: Expands correctly, e.g. 4k² + 16k + 16 − 4k² − 12k, and reaches 4k + 16.", keywords: ["4k² + 16k + 16", "4k² + 12k"] },
             { point: "M1: Sets 4k + 16 > 0 to find k > −4.", keywords: ["k > -4"] },
             { point: "A1: Excludes the linear case k = 0 to give k > −4, k ≠ 0.", keywords: ["k ≠ 0", "linear function"] },
-            { point: "M1: States both conditions required for f(x) > 0 everywhere: k > 0 and Δ < 0 (or works out that f(−1) = −1 for every k).", keywords: ["k > 0", "open upward"] },
-            { point: "R1: Shows that Δ < 0 gives k < −4, which contradicts k > 0, so no such k exists (checking k = 0 as well is good practice but is not needed for this mark). Or: f(−1) is negative whatever k is, so f(x) > 0 can never hold for every x.", keywords: ["k < -4", "contradicts"] },
+            { point: "M1: States both conditions required for f(x) > 0 everywhere: k > 0 and Δ < 0 (or works out that f(−1) = −1 for every k).", keywords: ["k > 0","open upward","opens upward","f(-1)"] },
+            { point: "R1: Shows that Δ < 0 gives k < −4, which contradicts k > 0, so no such k exists (checking k = 0 as well is good practice but is not needed for this mark). Or: f(−1) is negative whatever k is, so f(x) > 0 can never hold for every x.", keywords: ["k < -4","contradicts","contradiction","f(-1)"] },
           ],
           markbands: [
             { band: "Low", marks: [0, 2], descriptor: "Attempts discriminant substitution with algebraic slips or incomplete root conditions." },
@@ -521,8 +521,8 @@ export const practice: TopicPractice = {
           markScheme: [
             { point: "A1: States vertical asymptote x = −1.", keywords: ["x = -1"] },
             { point: "A1: Divides to obtain x + 1 + 4/(x + 1) and states oblique asymptote y = x + 1.", keywords: ["y = x + 1"] },
-            { point: "M1: Rearranges into a quadratic in x: x² + (2 − y)x + (5 − y) = 0 (or, with u = x + 1, u² − yu + 4 = 0).", keywords: ["(2 - y)x", "(5 - y)"] },
-            { point: "M1: Uses the fact that real x needs Δ ≥ 0: (2 − y)² − 4(5 − y) ≥ 0 (or y² − 16 ≥ 0 straight from the u version).", keywords: ["(2 - y)²", "4(5 - y)"] },
+            { point: "M1: Rearranges into a quadratic in x: x² + (2 − y)x + (5 − y) = 0 (or, with u = x + 1, u² − yu + 4 = 0).", keywords: ["(2 - y)x","(5 - y)","yu + 4"] },
+            { point: "M1: Uses the fact that real x needs Δ ≥ 0: (2 − y)² − 4(5 − y) ≥ 0 (or y² − 16 ≥ 0 straight from the u version).", keywords: ["(2 - y)²","4(5 - y)","y² - 16"] },
             { point: "A1: Simplifies to y² − 16 ≥ 0 and deduces y ≤ −4 or y ≥ 4.", keywords: ["y² - 16", "y ≤ -4", "y >= 4"] },
             { point: "A1: Finds local minimum at (1, 4).", keywords: ["(1, 4)"] },
             { point: "A1: Finds local maximum at (−3, −4).", keywords: ["(-3, -4)"] },
@@ -552,7 +552,7 @@ export const practice: TopicPractice = {
           modelAnswer:
             "(a) Completing the square gives f(x) = (x − 2)² − 9 with vertex (2, −9). Thus the largest right-hand one-to-one domain has k = 2 (x ≥ 2), with range y ≥ −9. Swapping x and y gives (y − 2)² = x + 9; choosing the positive root because y ≥ 2 yields f⁻¹(x) = 2 + √(x + 9) with domain x ≥ −9.\n(b) Since f(x) = (x − 5)(x + 1), the graph of y = 1/f(x) has vertical asymptotes x = −1 and x = 5, horizontal asymptote y = 0, y-intercept (0, −1/5), and a local maximum at (2, −1/9) (reciprocating the local minimum (2, −9)).\n(c) Rewriting as (x − 5)(x + 1)/(x − 2) ≥ 0 gives critical values x = −1, 2, 5 (with x ≠ 2). Testing signs on (−∞, −1), (−1, 2), (2, 5), (5, ∞) gives (−), (+), (−), (+). Including numerator zeros and excluding the pole x = 2 yields −1 ≤ x < 2 or x ≥ 5.",
           markScheme: [
-            { point: "A1: States k = 2, from the vertex (2, −9) found by any method (completing the square, x = −b/(2a), or midway between the roots).", keywords: ["(x - 2)² - 9", "k = 2"] },
+            { point: "A1: States k = 2, the x-coordinate of the vertex (any method; no working is needed for this mark).", keywords: ["(x - 2)² - 9", "k = 2"] },
             { point: "A1: Derives f⁻¹(x) = 2 + √(x + 9) selecting the positive root.", keywords: ["2 + √(x + 9)", "2 + sqrt(x + 9)"] },
             { point: "A1: States domain of f⁻¹ is x ≥ −9.", keywords: ["x ≥ -9", "x >= -9"] },
             { point: "A1: States VAs x = −1 and x = 5 and HA y = 0 for y = 1/f(x).", keywords: ["x = -1", "x = 5", "y = 0"] },
@@ -1134,9 +1134,9 @@ export const practice: TopicPractice = {
         { point: "A1: Proves E(−x) = E(x) directly from definition.", keywords: ["equals e(x)", "proving e is even"] },
         { point: "A1: Proves O(−x) = −O(x) directly from definition.", keywords: ["equals -o(x)", "proving o is odd"] },
         { point: "A1: Verifies E(x) + O(x) = (2f(x))/2 = f(x).", keywords: ["2f(x)", "cancels"] },
-        { point: "M1: Assumes a second decomposition f = G + H (G even, H odd) and deduces f(−x) = G(x) − H(x), or writes E − G = H − O.", keywords: ["g(x) - h(x)", "another decomposition"] },
-        { point: "A1: Adds the equations to show 2G(x) = f(x) + f(−x), forcing G = E, or notes that E − G is even while H − O is odd, so this function is both even and odd.", keywords: ["2g(x)", "forcing g(x)"] },
-        { point: "A1: Subtracts the equations to show 2H(x) = f(x) − f(−x), forcing H = O, or notes that only the zero function is both even and odd, so G = E and H = O.", keywords: ["2h(x)", "forcing h(x)"] },
+        { point: "M1: Assumes a second decomposition f = G + H (G even, H odd) and deduces f(−x) = G(x) − H(x), or writes E − G = H − O.", keywords: ["g(x) - h(x)","another decomposition","= h - o","= h(x) - o(x)"] },
+        { point: "A1: Adds the equations to show 2G(x) = f(x) + f(−x), forcing G = E, or notes that E − G is even while H − O is odd, so this function is both even and odd.", keywords: ["2g(x)","forcing g(x)","both even and odd","both odd and even"] },
+        { point: "A1: Subtracts the equations to show 2H(x) = f(x) − f(−x), forcing H = O, or notes that only the zero function is both even and odd, so G = E and H = O.", keywords: ["2h(x)","forcing h(x)","zero function","identically zero"] },
         { point: "A1: Writes E(x) = (e^x + e^(−x))/2 and O(x) = (e^x − e^(−x))/2.", keywords: ["(e^x + e^(-x))/2", "(e^x - e^(-x))/2"] },
         { point: "A1: Proves [E(x)]² − [O(x)]² = e^x · e^(−x) = 1 cleanly.", keywords: ["e^0 = 1", "difference of squares"] },
       ],

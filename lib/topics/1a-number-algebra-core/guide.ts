@@ -788,7 +788,7 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
       {
         title: "Fractals & Infinite Geometric Geometry",
         detail:
-          "The Koch snowflake adds ever smaller triangles whose areas form a convergent geometric series ({{r = 4/9}}): a finite area inside an infinite perimeter! The Sierpiński triangle removes triangles instead ({{r = 3/4}}), and the removed areas add up to the whole triangle.",
+          "The Koch snowflake adds ever smaller triangles. Each stage adds {{4/9}} as much area as the stage before (4 times as many triangles, each with {{1/9}} of the area), so the series converges: a finite area inside an infinite perimeter! The Sierpiński triangle removes triangles instead: each stage removes {{3/4}} as much area as the one before, and the removed areas add up to the whole triangle.",
         emoji: "❄️",
       },
       {
@@ -911,13 +911,13 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
         level: "HL",
       },
       {
-        name: "[HL] Repeated linear partial fractions",
+        name: "[Beyond HL syllabus] Repeated linear partial fractions",
         formula: "{{P(x) / ((x - a)(x - b)^2) ≡ A/(x - a) + B/(x - b) + C/(x - b)^2}}",
         note: "Beyond the syllabus (AHL 1.11 has two distinct linear factors only), and not in the booklet.",
         level: "HL",
       },
       {
-        name: "[HL] Irreducible quadratic partial fractions",
+        name: "[Beyond HL syllabus] Irreducible quadratic partial fractions",
         formula: "{{P(x) / ((x - a)(x^2 + bx + c)) ≡ A/(x - a) + (Bx + C)/(x^2 + bx + c)}}",
         note: "Beyond the syllabus (AHL 1.11 has two distinct linear factors only), and not in the booklet.",
         level: "HL",

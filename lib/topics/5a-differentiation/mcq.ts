@@ -6,7 +6,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "5a-differentiation-m1",
-    title: "MCQ Paper 1: Limits, Differentiation Rules, Tangents & Normals (SL)",
+    title: "MCQ Set 1: Limits, Differentiation Rules, Tangents & Normals (SL)",
     level: "SL",
     questions: [
       {
@@ -317,7 +317,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "5a-differentiation-m2",
-    title: "MCQ Paper 2: Curve Sketching, Concavity, Optimization & Kinematics (SL)",
+    title: "MCQ Set 2: Curve Sketching, Concavity, Optimization & Kinematics (SL)",
     level: "SL",
     questions: [
       {
@@ -624,7 +624,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "5a-differentiation-m3",
-    title: "MCQ Paper 3: [HL] First Principles, L'Hôpital, Implicit & Related Rates",
+    title: "MCQ Set 3: [HL] First Principles, L'Hôpital, Implicit & Related Rates",
     level: "HL",
     questions: [
       {
