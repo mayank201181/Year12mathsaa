@@ -104,7 +104,7 @@ export async function POST(req: Request) {
     modelAnswer = wq.modelAnswer;
     const bands = (wq as { markbands?: Array<{ band: string; descriptor: string }> }).markbands;
     if (bands && bands.length) {
-      extraContext = `Official markbands:\n${bands.map((b) => `- ${b.band} marks: ${b.descriptor}`).join("\n")}`;
+      extraContext = `Level descriptions written for this app, not by the IB (background only: award marks from the numbered mark scheme):\n${bands.map((b) => `- ${b.band} marks: ${b.descriptor}`).join("\n")}`;
     }
   } else {
     question = typeof body.question === "string" ? body.question.trim().slice(0, 1500) : "";

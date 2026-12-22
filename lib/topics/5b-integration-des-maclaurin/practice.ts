@@ -98,7 +98,7 @@ export const practice: TopicPractice = {
         "The region bounded by {{y = x^2}}, the {{x}}-axis, and {{x = 2}} is rotated {{2pi}} radians about the {{x}}-axis. Find the exact value of {{V/pi}} as an improper fraction.",
       answer: { type: "fraction", n: 32, d: 5, simplest: true },
       traps: [
-        { spec: { type: "fraction", n: 8, d: 3 }, feedback: "You integrated y instead of y²! Volume uses π∫y² dx = π∫x⁴ dx." },
+        { spec: { type: "fraction", n: 8, d: 3 }, feedback: "You integrated y instead of y². Volume uses π∫y² dx = π∫x⁴ dx." },
       ],
       hints: [
         "Use {{V/pi =}} integral of {{y^2 dx}} from {{0}} to {{2}}.",
@@ -271,7 +271,7 @@ export const practice: TopicPractice = {
           ],
           hints: [
             "The antiderivative of {{6 sin(3x)}} is {{-2 cos(3x)}}.",
-            "Remember {{cos(0) = 1}}, not {{0}}!",
+            "Remember {{cos(0) = 1}}, not {{0}}.",
           ],
           solution: [
             "Antiderivative: {{-2 cos(3x)}}.",
@@ -527,8 +527,8 @@ export const practice: TopicPractice = {
             { point: "States both intersection x-coordinates x = 0 and x = 3", keywords: ["x = 0", "x = 3"] },
             { point: "Forms correct upper-minus-lower integrand 6x − 2x²", keywords: ["6x - 2x^2"] },
             { point: "Integrates and obtains total enclosed area 9", keywords: ["27 - 18 = 9"] },
-            { point: "Evaluates left-hand area from 0 to 3/2", keywords: ["27/4 - 9/4"] },
-            { point: "Concludes left area equals 9/2 = half of 9", keywords: ["9/2"] },
+            { point: "Evaluates the area from 0 to 3/2 (or from 3/2 to 3), or shows 6x − 2x² is symmetric about x = 3/2", keywords: ["27/4 - 9/4"] },
+            { point: "Concludes the two parts are equal (each 9/2, half of 9)", keywords: ["9/2"] },
           ],
           markbands: [
             { band: "0–2", marks: [0, 2], descriptor: "Finds intersection points or sets up difference of curves." },
@@ -574,7 +574,7 @@ export const practice: TopicPractice = {
           answer: { type: "expression", expr: "pi/2 - 1", display: "{{pi/2 - 1}}" },
           hints: [
             "Integrate by parts with {{u = x}} and {{dv/dx = cos x}}.",
-            "Watch the lower limit: {{cos(0) = 1}}, not {{0}}!",
+            "Watch the lower limit: {{cos(0) = 1}}, not {{0}}.",
           ],
           solution: [
             "IBP gives antiderivative {{x sin x + cos x}}.",
@@ -614,7 +614,7 @@ export const practice: TopicPractice = {
             "Verify against the formula for a hemisphere of radius {{3}}.",
           ],
           solution: [
-            "{{V = pi}}∫{{_0^3 (9 - x^2) dx = pi [9x - x^3/3]_0^3 = pi(27 - 9) = 18pi}}.",
+            "{{V = pi ∫_0^3 (9 - x^2) dx = pi [9x - x^3/3]_0^3 = pi(27 - 9) = 18pi}}.",
           ],
         },
         {
@@ -628,7 +628,7 @@ export const practice: TopicPractice = {
             "The region in the first quadrant bounded by {{y = 2 sqrt(x)}}, the {{y}}-axis, and the horizontal line {{y = 4}} is rotated {{2pi}} radians about the **{{y}}-axis**. Find the exact value of {{V/pi}} as a simplified improper fraction.",
           answer: { type: "fraction", n: 64, d: 5, simplest: true },
           traps: [
-            { spec: { type: "fraction", n: 32, d: 1 }, feedback: "You rotated around the x-axis (∫4x dx = 32)! For the y-axis, express x² in terms of y." },
+            { spec: { type: "fraction", n: 32, d: 1 }, feedback: "You rotated around the x-axis (∫4x dx = 32). For the y-axis, express x² in terms of y." },
           ],
           hints: [
             "Rearrange {{y = 2 sqrt(x)}} to get {{x = y^2/4}}, hence {{x^2 = y^4/16}}.",
@@ -687,7 +687,7 @@ export const practice: TopicPractice = {
           commandTerm: "Find",
           guideRef: "maclaurin-series-hl",
           question: "Find the Maclaurin polynomial of degree {{3}} for {{f(x) = sqrt(1 + 2x)}}.",
-          answer: { type: "expression", expr: "1 + x - x^2/2 + x^3/2", form: "expanded", display: "{{1 + x - x^2/2 + x^3/2}}" },
+          answer: { type: "expression", expr: "1 + x - x^2/2 + x^3/2", form: "simplified", display: "{{1 + x - x^2/2 + x^3/2}}" },
           hints: [
             "Expand {{(1 + u)^(1/2) = 1 + u/2 - u^2/8 + u^3/16 + ...}}.",
             "Substitute {{u = 2x}} and simplify each fraction.",
@@ -790,7 +790,7 @@ export const practice: TopicPractice = {
             "For the {{y}}-axis, rearrange to {{x^2 = 1/y^2 - 1}} and integrate from {{y = 1/sqrt(2)}} to {{y = 1}}.",
           ],
           modelAnswer:
-            "Intersection occurs where {{1 + x^2 = 2}}, so {{x = 1}} (for {{x >= 0}}). (a) Rotating about the {{x}}-axis uses washers with outer radius {{1/sqrt(1 + x^2)}} and inner radius {{1/sqrt(2)}}: {{V_x = pi}}∫{{_0^1 (1/(1 + x^2) - 1/2) dx = pi [arctan x - x/2]_0^1 = pi(pi/4 - 1/2) = pi^2/4 - pi/2}}. (b) For rotation about the {{y}}-axis, {{y^2 = 1/(1 + x^2)}} implies {{x^2 = y^(-2) - 1}}, with {{y}} from {{1/sqrt(2)}} to {{1}}. Thus {{V_y = pi}}∫{{(y^(-2) - 1) dy = pi [-1/y - y]}} evaluated from {{1/sqrt(2)}} to {{1}}, giving {{pi((-1 - 1) - (-sqrt(2) - 1/sqrt(2))) = pi(3 sqrt(2)/2 - 2)}}.",
+            "Intersection occurs where {{1 + x^2 = 2}}, so {{x = 1}} (for {{x >= 0}}). (a) Rotating about the {{x}}-axis uses washers with outer radius {{1/sqrt(1 + x^2)}} and inner radius {{1/sqrt(2)}}: {{V_x = pi ∫_0^1 (1/(1 + x^2) - 1/2) dx = pi [arctan x - x/2]_0^1 = pi(pi/4 - 1/2) = pi^2/4 - pi/2}}. (b) For rotation about the {{y}}-axis, {{y^2 = 1/(1 + x^2)}} implies {{x^2 = y^(-2) - 1}}, with {{y}} from {{1/sqrt(2)}} to {{1}}. Thus {{V_y = pi}}∫{{(y^(-2) - 1) dy = pi [-1/y - y]}} evaluated from {{1/sqrt(2)}} to {{1}}, giving {{pi((-1 - 1) - (-sqrt(2) - 1/sqrt(2))) = pi(3 sqrt(2)/2 - 2)}}.",
           markScheme: [
             { point: "Finds intersection x = 1", keywords: ["x = 1"] },
             { point: "Sets up washer integral π∫(1/(1+x²) − 1/2) dx for x-axis rotation", keywords: ["1/(1 + x^2) - 1/2"] },
@@ -876,11 +876,11 @@ export const practice: TopicPractice = {
           question:
             "The function {{y(x)}} satisfies the differential equation {{dy/dx = x + y^2}} with initial condition {{y(0) = 1}}. (a) Find the Maclaurin polynomial of degree {{4}} for {{y(x)}}. (b) Use your degree-{{4}} polynomial to estimate {{y(0.1)}} to {{4}} decimal places.",
           hints: [
-            "Differentiate implicitly step by step: {{y'' = 1 + 2y y'}}, {{y''' = 2(y')^2 + 2y y''}}, and {{y^(4) = 6 y' y'' + 2y y'''}}.",
-            "Remember to divide each {{y^(n)(0)}} by {{n!}} ({{2, 6, 24}}) before substituting {{x = 0.1}}.",
+            "Differentiate implicitly step by step: {{y'' = 1 + 2y y'}}, {{y''' = 2(y')^2 + 2y y''}}, and {{y^((4)) = 6 y' y'' + 2y y'''}}.",
+            "Remember to divide each {{y^((n))(0)}} by {{n!}} ({{2, 6, 24}}) before substituting {{x = 0.1}}.",
           ],
           modelAnswer:
-            "(a) We have {{y(0) = 1}} and {{y'(0) = 0 + 1^2 = 1}}. Differentiating implicitly: {{y'' = 1 + 2y y'}}, so {{y''(0) = 1 + 2(1)(1) = 3}}. Differentiating again: {{y''' = 2(y')^2 + 2y y''}}, so {{y'''(0) = 2(1) + 2(1)(3) = 8}}. Differentiating a third time: {{y^(4) = 6y' y'' + 2y y'''}}, giving {{y^(4)(0) = 6(1)(3) + 2(1)(8) = 34}}. Dividing by {{n!}} yields {{P_4(x) = 1 + x + (3/2)x^2 + (4/3)x^3 + (17/12)x^4}}. (b) At {{x = 0.1}}: {{P_4(0.1) = 1 + 0.1 + 0.015 + 0.001333 + 0.000142 = 1.116475}}, which rounds to {{1.1165}} (4 d.p.).",
+            "(a) We have {{y(0) = 1}} and {{y'(0) = 0 + 1^2 = 1}}. Differentiating implicitly: {{y'' = 1 + 2y y'}}, so {{y''(0) = 1 + 2(1)(1) = 3}}. Differentiating again: {{y''' = 2(y')^2 + 2y y''}}, so {{y'''(0) = 2(1) + 2(1)(3) = 8}}. Differentiating a third time: {{y^((4)) = 6y' y'' + 2y y'''}}, giving {{y^((4))(0) = 6(1)(3) + 2(1)(8) = 34}}. Dividing by {{n!}} yields {{P_4(x) = 1 + x + (3/2)x^2 + (4/3)x^3 + (17/12)x^4}}. (b) At {{x = 0.1}}: {{P_4(0.1) = 1 + 0.1 + 0.015 + 0.001333 + 0.000142 = 1.116475}}, which rounds to {{1.1165}} (4 d.p.).",
           markScheme: [
             { point: "Finds y'(0) = 1 from ODE", keywords: ["y'(0) = 0 + 1^2 = 1"] },
             { point: "Differentiates implicitly to y'' = 1 + 2yy' and gets y''(0) = 3", keywords: ["y''(0) = 1 + 2(1)(1) = 3"] },
@@ -941,7 +941,7 @@ export const practice: TopicPractice = {
       solution: [
         "Write {{sin^3 x cos^2 x = (1 - cos^2 x) cos^2 x sin x}}.",
         "Let {{u = cos x}}, {{du = -sin x dx}}; limits change from {{[0, pi/2]}} to {{[1, 0]}}.",
-        "Swapping limits cancels the minus sign: ∫{{_0^1 (u^2 - u^4) du = [u^3/3 - u^5/5]_0^1 = 1/3 - 1/5 = 2/15}}.",
+        "Swapping limits cancels the minus sign: {{∫_0^1 (u^2 - u^4) du = [u^3/3 - u^5/5]_0^1 = 1/3 - 1/5 = 2/15}}.",
       ],
     },
     {
@@ -989,7 +989,7 @@ export const practice: TopicPractice = {
         { point: "Applies IBP formula cleanly with limits", keywords: ["x arctan x"] },
         { point: "Evaluates boundary term to π/4", keywords: ["pi/4"] },
         { point: "Integrates x/(1 + x²) to (1/2) ln(1 + x²)", keywords: ["(1/2) ln(1 + x^2)"] },
-        { point: "Uses ln(1) = 0 to evaluate second term and reach target result", keywords: ["ln(1) = 0"] },
+        { point: "Evaluates the second term as (1/2) ln 2 (since ln 1 = 0) and reaches the target result", keywords: ["ln(1) = 0"] },
       ],
       markbands: [
         { band: "0–2", marks: [0, 2], descriptor: "Identifies correct IBP choices u = arctan x, dv/dx = 1." },
@@ -1012,7 +1012,7 @@ export const practice: TopicPractice = {
         "Simplify the integrand to {{4 sin^2 theta}} and apply the double-angle identity {{2 sin^2 theta = 1 - cos(2 theta)}}.",
       ],
       modelAnswer:
-        "Let {{x = 2 sin theta}}, so {{dx = 2 cos theta d theta}} and {{sqrt(4 - x^2) = 2 cos theta}} on {{[0, pi/6]}}. Convert limits: {{x = 0}} gives {{theta = 0}}; {{x = 1}} gives {{sin theta = 1/2}}, so {{theta = pi/6}}. Substituting transforms the integral to ∫{{_0^(pi/6) (4 sin^2 theta / (2 cos theta)) * (2 cos theta d theta) =}} ∫{{_0^(pi/6) 4 sin^2 theta d theta}}. Using {{4 sin^2 theta = 2(1 - cos(2 theta))}}, integrate to {{[2 theta - sin(2 theta)]_0^(pi/6)}}. Substituting limits gives {{(2(pi/6) - sin(pi/3)) - 0 = pi/3 - sqrt(3)/2}}.",
+        "Let {{x = 2 sin theta}}, so {{dx = 2 cos theta d theta}} and {{sqrt(4 - x^2) = 2 cos theta}} on {{[0, pi/6]}}. Convert limits: {{x = 0}} gives {{theta = 0}}; {{x = 1}} gives {{sin theta = 1/2}}, so {{theta = pi/6}}. Substituting transforms the integral to {{∫_0^(pi/6) ((4 sin^2 theta)/(2 cos theta)) * (2 cos theta d theta) = ∫_0^(pi/6) 4 sin^2 theta d theta}}. Using {{4 sin^2 theta = 2(1 - cos(2 theta))}}, integrate to {{[2 theta - sin(2 theta)]_0^(pi/6)}}. Substituting limits gives {{(2(pi/6) - sin(pi/3)) - 0 = pi/3 - sqrt(3)/2}}.",
       markScheme: [
         { point: "Differentiates substitution to dx = 2 cos θ dθ", keywords: ["2 cos theta"] },
         { point: "Converts limits to θ = 0 and θ = π/6", keywords: ["theta = pi/6"] },
@@ -1046,7 +1046,7 @@ export const practice: TopicPractice = {
         "(a) Salt enters at {{2 * 5 = 10}} g min⁻¹ and leaves at {{(S/100) * 5 = S/20}} g min⁻¹, giving {{dS/dt + (1/20)S = 10}} with {{S(0) = 0}}. (b) Integrating factor is {{mu(t) = e^(t/20)}}. Multiplying through yields {{d/dt(S e^(t/20)) = 10 e^(t/20)}}. Integrating gives {{S e^(t/20) = 200 e^(t/20) + C}}. Using {{S(0) = 0}} gives {{C = -200}}, so {{S(t) = 200(1 - e^(-t/20))}}. (c) As {{t -> ∞}}, {{e^(-t/20) -> 0}}, so the steady-state mass is {{200}} g. Setting {{200(1 - e^(-t/20)) = 100}} gives {{e^(-t/20) = 1/2}}, hence {{t = 20 ln 2}} minutes.",
       markScheme: [
         { point: "Computes salt inflow 10 g/min and outflow S/20 g/min", keywords: ["s/20"] },
-        { point: "States linear ODE dS/dt + (1/20)S = 10 with S(0) = 0", keywords: ["(1/20)s = 10"] },
+        { point: "States a correct ODE: dS/dt + (1/20)S = 10, or dS/dt = 10 − S/20", keywords: ["(1/20)s = 10"] },
         { point: "Finds integrating factor μ(t) = e^(t/20)", keywords: ["e^(t/20)"] },
         { point: "Integrates to S e^(t/20) = 200 e^(t/20) + C", keywords: ["200 e^(t/20)"] },
         { point: "Uses S(0) = 0 to find C = −200 and S(t) = 200(1 − e^(−t/20))", keywords: ["200(1 - e^(-t/20))"] },
@@ -1101,16 +1101,16 @@ export const practice: TopicPractice = {
       question:
         "A function {{y(x)}} satisfies the second-order differential equation {{y'' - x y' - y = 0}} with {{y(0) = 1}} and {{y'(0) = 0}}. (a) By repeated implicit differentiation, find the Maclaurin polynomial of {{y(x)}} up to and including the term in {{x^6}}. (b) Deduce the exact closed-form function for {{y(x)}} and verify that it satisfies the ODE.",
       hints: [
-        "Isolate {{y'' = x y' + y}}, then differentiate repeatedly using the Product Rule to see the pattern {{y^(n+2) = x y^(n+1) + (n + 1) y^(n)}}.",
-        "Rewrite {{1 + x^2/2 + x^4/8 + x^6/48}} in powers of {{u = x^2/2}} and compare with {{e^u}}!",
+        "Isolate {{y'' = x y' + y}}, then differentiate repeatedly using the Product Rule to see the pattern {{y^((n+2)) = x y^((n+1)) + (n + 1) y^((n))}}.",
+        "Rewrite {{1 + x^2/2 + x^4/8 + x^6/48}} in powers of {{u = x^2/2}} and compare with {{e^u}}.",
       ],
       modelAnswer:
-        "(a) From {{y'' = x y' + y}}, we get {{y''(0) = 0 + 1 = 1}}. Differentiating repeatedly: {{y''' = x y'' + 2y'}}, so {{y'''(0) = 0}}; {{y^(4) = x y''' + 3y''}}, so {{y^(4)(0) = 3}}; {{y^(5) = x y^(4) + 4y'''}}, so {{y^(5)(0) = 0}}; {{y^(6) = x y^(5) + 5y^(4)}}, so {{y^(6)(0) = 15}}. Dividing by {{n!}} gives {{P_6(x) = 1 + x^2/2! + (3/4!)x^4 + (15/6!)x^6 = 1 + x^2/2 + x^4/8 + x^6/48}}. (b) Writing {{u = x^2/2}}, this is {{1 + u + u^2/2! + u^3/3!}}, which is the Maclaurin series of {{y(x) = e^(x^2/2)}}. Verification: {{y' = x e^(x^2/2)}} and {{y'' = e^(x^2/2) + x^2 e^(x^2/2) = y + x y'}}, confirming {{y'' - x y' - y = 0}} with {{y(0) = 1}} and {{y'(0) = 0}}.",
+        "(a) From {{y'' = x y' + y}}, we get {{y''(0) = 0 + 1 = 1}}. Differentiating repeatedly: {{y''' = x y'' + 2y'}}, so {{y'''(0) = 0}}; {{y^((4)) = x y''' + 3y''}}, so {{y^((4))(0) = 3}}; {{y^((5)) = x y^((4)) + 4y'''}}, so {{y^((5))(0) = 0}}; {{y^((6)) = x y^((5)) + 5y^((4))}}, so {{y^((6))(0) = 15}}. Dividing by {{n!}} gives {{P_6(x) = 1 + x^2/2! + (3/4!)x^4 + (15/6!)x^6 = 1 + x^2/2 + x^4/8 + x^6/48}}. (b) Writing {{u = x^2/2}}, this is {{1 + u + u^2/2! + u^3/3!}}, which is the Maclaurin series of {{y(x) = e^(x^2/2)}}. Verification: {{y' = x e^(x^2/2)}} and {{y'' = e^(x^2/2) + x^2 e^(x^2/2) = y + x y'}}, confirming {{y'' - x y' - y = 0}} with {{y(0) = 1}} and {{y'(0) = 0}}.",
       markScheme: [
         { point: "Finds y''(0) = 1 directly from the ODE", keywords: ["y''(0) = 0 + 1 = 1"] },
         { point: "Differentiates to y''' = x y'' + 2y' and obtains y'''(0) = 0", keywords: ["y'''(0) = 0"] },
-        { point: "Finds y^(4)(0) = 3 and y^(5)(0) = 0", keywords: ["y^(4)(0) = 3"] },
-        { point: "Finds y^(6)(0) = 15", keywords: ["y^(6)(0) = 15"] },
+        { point: "Finds y^(4)(0) = 3 and y^(5)(0) = 0", keywords: ["y^((4))(0) = 3","y^(4)(0) = 3"] },
+        { point: "Finds y^(6)(0) = 15", keywords: ["y^((6))(0) = 15","y^(6)(0) = 15"] },
         { point: "Assembles simplified polynomial 1 + x²/2 + x⁴/8 + x⁶/48", keywords: ["x^6/48"] },
         { point: "Recognises powers of x²/2 matching exponential series", keywords: ["u = x^2/2"] },
         { point: "Deduces closed-form function y(x) = e^(x²/2)", keywords: ["e^(x^2/2)"] },

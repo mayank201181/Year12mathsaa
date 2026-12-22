@@ -384,7 +384,7 @@ export const practice: TopicPractice = {
             "Base case ({{n = 1}}): LHS = {{1(1 + 1) = 2}}, and RHS = {{1(2)(3)/3 = 2}}. Since LHS = RHS, {{P(1)}} holds.\n\nInductive hypothesis: Assume the result holds for some integer {{k >= 1}}, namely {{sum_(r=1)^k r(r + 1) = k(k + 1)(k + 2)/3}}.\n\nInductive step ({{n = k + 1}}): Split the series as {{sum_(r=1)^(k+1) r(r + 1) = [sum_(r=1)^k r(r + 1)] + (k + 1)(k + 2)}}.\nUsing the hypothesis, this equals {{k(k + 1)(k + 2)/3 + (k + 1)(k + 2)}}.\nFactor out {{(k + 1)(k + 2)}}: {{(k + 1)(k + 2)(k/3 + 1) = (k + 1)(k + 2)(k + 3)/3}}, which matches the target formula with {{k + 1}} in place of {{n}}.\n\nConclusion: Since {{P(1)}} holds and {{P(k)}} implies {{P(k + 1)}}, by the principle of mathematical induction the summation identity holds for all integers {{n >= 1}}.",
           markScheme: [
             { point: "Base case n = 1 explicitly verified (LHS = 2 and RHS = 2)", keywords: ["lhs = 2", "rhs = 2", "1(2)(3)/3 = 2"] },
-            { point: "Valid inductive hypothesis stated for SOME integer k ≥ 1", keywords: ["some integer k", "for some k", "assume the result"] },
+            { point: "Valid inductive hypothesis: assumes the result is true for n = k (accept 'assume true for n = k'; not 'true for all k')", keywords: ["some integer k", "for some k", "assume the result"] },
             { point: "Inductive step splits sum and adds (k + 1)(k + 2)", keywords: ["(k + 1)(k + 2)", "(k+1)(k+2)"] },
             { point: "Substitutes inductive hypothesis cleanly into the k + 1 expression", keywords: ["k(k + 1)(k + 2)/3", "k(k+1)(k+2)/3"] },
             { point: "Factors cleanly to arrive at (k + 1)(k + 2)(k + 3)/3", keywords: ["(k + 1)(k + 2)(k + 3)/3", "(k+1)(k+2)(k+3)/3", "k/3 + 1"] },
@@ -415,7 +415,7 @@ export const practice: TopicPractice = {
             "Base case ({{n = 1}}): {{5^1 + 2(11^1) = 5 + 22 = 27 = 3(9)}}, which is a multiple of 3. Thus {{P(1)}} holds.\n\nInductive hypothesis: Assume {{5^k + 2 · 11^k = 3A}} for some integer {{k >= 1}} and some integer {{A}}, so {{5^k = 3A - 2 · 11^k}}.\n\nInductive step ({{n = k + 1}}): Rewrite {{5^(k+1) + 2 · 11^(k+1) = 5 · 5^k + 22 · 11^k}}.\nSubstitute {{5^k = 3A - 2 · 11^k}}: {{5(3A - 2 · 11^k) + 22 · 11^k = 15A - 10 · 11^k + 22 · 11^k = 15A + 12 · 11^k = 3(5A + 4 · 11^k)}}.\nSince {{5A + 4 · 11^k}} is an integer, {{5^(k+1) + 2 · 11^(k+1)}} is a multiple of 3, establishing {{P(k + 1)}}.\n\nConclusion: Because {{P(1)}} holds and {{P(k)}} implies {{P(k + 1)}}, by the principle of mathematical induction the expression is a multiple of 3 for every integer {{n >= 1}}.",
           markScheme: [
             { point: "Base case n = 1 evaluated to 27 = 3(9)", keywords: ["27", "3(9)"] },
-            { point: "Inductive hypothesis sets expression equal to 3A for some integer k and A", keywords: ["= 3a", "some integer k", "3a - 2"] },
+            { point: "Inductive hypothesis: assumes the result for n = k and writes the expression as 3A, where A is an integer", keywords: ["= 3a", "some integer k", "3a - 2"] },
             { point: "Rewrites k + 1 expression as 5·5^k + 22·11^k", keywords: ["22", "5(3a"] },
             { point: "Simplifies to 15A + 12·11^k", keywords: ["15a + 12", "15a"] },
             { point: "Factors as 3(5A + 4·11^k) and notes integer factor", keywords: ["3(5a + 4", "5a + 4"] },
@@ -475,7 +475,7 @@ export const practice: TopicPractice = {
             "Base case ({{n = 1}}): LHS = {{(cos(theta) + i sin(theta))^1 = cos(theta) + i sin(theta)}}, and RHS = {{cos(1 · theta) + i sin(1 · theta)}}. LHS = RHS, so {{P(1)}} holds.\n\nInductive hypothesis: Assume the identity holds for some integer {{k >= 1}}: {{(cos(theta) + i sin(theta))^k = cos(k theta) + i sin(k theta)}}.\n\nInductive step ({{n = k + 1}}):\n{{(cos(theta) + i sin(theta))^(k+1) = (cos(theta) + i sin(theta))^k (cos(theta) + i sin(theta))}}\nBy the hypothesis, this becomes {{(cos(k theta) + i sin(k theta))(cos(theta) + i sin(theta))}}.\nExpanding and applying {{i^2 = -1}} separates real and imaginary parts:\n{{[cos(k theta)cos(theta) - sin(k theta)sin(theta)] + i[sin(k theta)cos(theta) + cos(k theta)sin(theta)]}}.\nApplying the compound-angle identities {{cos(A + B)}} and {{sin(A + B)}} collapses this to:\n{{cos(k theta + theta) + i sin(k theta + theta) = cos((k + 1)theta) + i sin((k + 1)theta)}}, proving {{P(k + 1)}}.\n\nConclusion: Since {{P(1)}} holds and {{P(k)}} implies {{P(k + 1)}}, by the principle of mathematical induction De Moivre's identity holds for every {{n ∈ ℤ^+}}.",
           markScheme: [
             { point: "Verifies base case n = 1 explicitly (LHS = RHS)", keywords: ["lhs = rhs", "1 · theta", "p(1) holds"] },
-            { point: "States valid hypothesis for SOME integer k ≥ 1", keywords: ["some integer k", "for some k", "assume the identity"] },
+            { point: "States valid hypothesis: assumes the identity is true for n = k (accept 'assume true for n = k'; not 'true for all k')", keywords: ["some integer k", "for some k", "assume the identity"] },
             { point: "Splits (k + 1)th power and substitutes the hypothesis", keywords: ["(cos(k theta) + i sin(k theta))(cos(theta)", "by the hypothesis"] },
             { point: "Expands product using i² = −1 correctly", keywords: ["i^2 = -1", "i2 = -1", "expanding"] },
             { point: "Groups real part cos(kθ)cosθ − sin(kθ)sinθ and imaginary part sin(kθ)cosθ + cos(kθ)sinθ", keywords: ["cos(k theta)cos(theta) - sin(k theta)sin(theta)", "sin(k theta)cos(theta) + cos(k theta)sin(theta)"] },
@@ -509,7 +509,7 @@ export const practice: TopicPractice = {
             { point: "Notes positivity so a, b are positive integers (a, b ≥ 1)", keywords: ["positive integers", "a, b >= 1", "3 > 1"] },
             { point: "Converts to exponential form 2^(a/b) = 3", keywords: ["2^(a/b) = 3", "exponential form"] },
             { point: "Raises to power b to derive 2^a = 3^b", keywords: ["2^a = 3^b", "2a = 3b"] },
-            { point: "Identifies parity clash: 2^a is even whereas 3^b is odd", keywords: ["always even", "always odd", "even integer cannot equal an odd"] },
+            { point: "Identifies the clash: 2^a is even whereas 3^b is odd (or cites unique prime factorisation)", keywords: ["always even", "always odd", "even integer cannot equal an odd"] },
             { point: "Concludes supposition is false so log₂(3) is irrational", keywords: ["supposition is false", "clear contradiction", "cannot be expressed"] },
           ],
           markbands: [
@@ -533,14 +533,14 @@ export const practice: TopicPractice = {
             "Complete the square in both {{x}} and {{y}}, and check whether {{-2}} lies on the circle!",
           ],
           modelAnswer:
-            "Substitute {{z = x + yi}}: {{w = (x + (y - 2)i)/((x + 2) + yi)}}.\nMultiply numerator and denominator by the conjugate {{(x + 2) - yi}}:\nDenominator: {{(x + 2)^2 + y^2 > 0}} (since {{z ≠ -2}}).\nNumerator: {{[x(x + 2) + y(y - 2)] + [(x + 2)(y - 2) - xy]i}}.\n\nFor {{w}} to be purely imaginary, its real part must vanish:\n{{x^2 + 2x + y^2 - 2y = 0}}.\n\nCompleting the square in {{x}} and {{y}} gives:\n{{(x + 1)^2 - 1 + (y - 1)^2 - 1 = 0 => (x + 1)^2 + (y - 1)^2 = 2}}.\n\nGeometrically, this is a circle with centre {{(-1, 1)}} and radius {{sqrt(2)}}, with the point {{(-2, 0)}} omitted because the denominator vanishes at {{z = -2}} (and {{(0, 2)}} yields {{w = 0}}).",
+            "Substitute {{z = x + yi}}: {{w = (x + (y - 2)i)/((x + 2) + yi)}}.\nMultiply numerator and denominator by the conjugate {{(x + 2) - yi}}:\nDenominator: {{(x + 2)^2 + y^2 > 0}} (since {{z ≠ -2}}).\nNumerator: {{[x(x + 2) + y(y - 2)] + [(x + 2)(y - 2) - xy]i}}.\n\nFor {{w}} to be purely imaginary, its real part must vanish:\n{{x^2 + 2x + y^2 - 2y = 0}}.\n\nCompleting the square in {{x}} and {{y}} gives:\n{{(x + 1)^2 - 1 + (y - 1)^2 - 1 = 0 => (x + 1)^2 + (y - 1)^2 = 2}}.\n\nGeometrically, this is a circle with centre {{(-1, 1)}} and radius {{sqrt(2)}}, with the point {{(-2, 0)}} omitted because the denominator vanishes at {{z = -2}}. (At {{(0, 2)}}, {{w = 0}}: its real part is 0, so the point stays on the locus; if you define purely imaginary numbers to exclude 0, leave it out too.)",
           markScheme: [
             { point: "Substitutes z = x + yi and multiplies by conjugate (x + 2) − yi", keywords: ["(x + 2) - yi", "conjugate"] },
             { point: "Extracts real part of numerator x(x + 2) + y(y − 2)", keywords: ["x(x + 2) + y(y - 2)", "x^2 + 2x + y^2 - 2y"] },
             { point: "Sets real part equal to zero", keywords: ["real part must vanish", "= 0"] },
             { point: "Completes the square to obtain (x + 1)² + (y − 1)² = 2", keywords: ["(x + 1)^2 + (y - 1)^2 = 2", "completing the square"] },
             { point: "Identifies circle with centre (−1, 1) and radius √2", keywords: ["(-1, 1)", "sqrt(2)", "radius"] },
-            { point: "Notes that (−2, 0) is omitted since z ≠ −2", keywords: ["(-2, 0)", "omitted", "denominator vanishes"] },
+            { point: "Notes that (−2, 0) is omitted since z ≠ −2 (also leaving out (0, 2), where w = 0, is acceptable)", keywords: ["(-2, 0)", "omitted", "denominator vanishes"] },
           ],
           markbands: [
             { band: "Low", marks: [0, 2], descriptor: "Substitutes x + yi and attempts to realise the denominator with algebraic slips." },
@@ -566,7 +566,7 @@ export const practice: TopicPractice = {
             "Base case ({{n = 2}}): LHS = {{3^2 = 9}}, while RHS = {{2^2 + 2(2) = 8}}. Since {{9 > 8}}, {{P(2)}} holds.\n\nInductive hypothesis: Assume {{3^k > k^2 + 2k}} for some integer {{k >= 2}}.\n\nInductive step ({{n = k + 1}}): Multiply both sides of the hypothesis by 3:\n{{3^(k+1) = 3 · 3^k > 3(k^2 + 2k) = 3k^2 + 6k}}.\n\nCompare {{3k^2 + 6k}} against the target {{(k + 1)^2 + 2(k + 1) = k^2 + 4k + 3}}:\n{{(3k^2 + 6k) - (k^2 + 4k + 3) = 2k^2 + 2k - 3}}.\nSince {{k >= 2}}, {{2k^2 + 2k - 3 >= 2(4) + 2(2) - 3 = 9 > 0}}, so {{3k^2 + 6k > (k + 1)^2 + 2(k + 1)}}.\nChaining inequalities yields {{3^(k+1) > (k + 1)^2 + 2(k + 1)}}, establishing {{P(k + 1)}}.\n\nConclusion: Since {{P(2)}} holds and {{P(k)}} implies {{P(k + 1)}}, by the principle of mathematical induction the inequality holds for every integer {{n >= 2}}.",
           markScheme: [
             { point: "Verifies base case n = 2: LHS = 9 and RHS = 8, 9 > 8", keywords: ["9 > 8", "lhs = 3^2 = 9", "rhs = 2^2"] },
-            { point: "States valid hypothesis 3^k > k² + 2k for some integer k ≥ 2", keywords: ["some integer k", "3^k > k^2 + 2k"] },
+            { point: "States valid hypothesis: assumes 3^k > k² + 2k, i.e. the result for n = k (accept 'assume true for n = k'; not 'true for all k')", keywords: ["some integer k", "3^k > k^2 + 2k"] },
             { point: "Writes 3^(k+1) = 3 · 3^k > 3k² + 6k via hypothesis", keywords: ["3k^2 + 6k", "3(k^2 + 2k)"] },
             { point: "Expands target (k + 1)² + 2(k + 1) = k² + 4k + 3", keywords: ["k^2 + 4k + 3", "(k + 1)^2 + 2(k + 1)"] },
             { point: "Computes difference 2k² + 2k − 3", keywords: ["2k^2 + 2k - 3"] },
@@ -944,7 +944,7 @@ export const practice: TopicPractice = {
             "Base case ({{n = 1}}): By the product rule, LHS = {{d/dx (x^2 e^x) = 2x e^x + x^2 e^x = (x^2 + 2x) e^x}}. RHS = {{(x^2 + 2(1)x + 1(0)) e^x = (x^2 + 2x) e^x}}. Since LHS = RHS, {{P(1)}} holds.\n\nInductive hypothesis: Assume the derivative formula holds for some integer {{k >= 1}}, namely {{d^k/dx^k (x^2 e^x) = (x^2 + 2kx + k(k - 1)) e^x}}.\n\nInductive step ({{n = k + 1}}): Differentiate the assumed {{k}}th derivative with respect to {{x}} via the product rule:\n{{d^(k+1)/dx^(k+1) (x^2 e^x) = d/dx [(x^2 + 2kx + k(k - 1)) e^x]}}\n{{= (2x + 2k) e^x + (x^2 + 2kx + k^2 - k) e^x}}.\nCombine like powers of {{x}} inside the bracket:\n{{= (x^2 + (2k + 2)x + k^2 + k) e^x = (x^2 + 2(k + 1)x + (k + 1)k) e^x}}.\nThis matches the target formula with {{n}} replaced by {{k + 1}}, establishing {{P(k + 1)}}.\n\nConclusion: Since {{P(1)}} holds and {{P(k)}} implies {{P(k + 1)}}, by the principle of mathematical induction the derivative formula holds for every integer {{n >= 1}}.",
           markScheme: [
             { point: "Base case n = 1 verified via product rule giving (x² + 2x)eˣ on both sides", keywords: ["2x e^x + x^2 e^x", "(x^2 + 2x) e^x", "lhs = rhs"] },
-            { point: "Valid inductive hypothesis stated for SOME integer k ≥ 1", keywords: ["some integer k", "for some k", "assume the derivative"] },
+            { point: "Valid inductive hypothesis: assumes the result is true for n = k (accept 'assume true for n = k'; not 'true for all k')", keywords: ["some integer k", "for some k", "assume the derivative"] },
             { point: "Differentiates k-th derivative using product rule", keywords: ["product rule", "(2x + 2k) e^x"] },
             { point: "Expands both terms correctly: (2x + 2k)eˣ + (x² + 2kx + k² − k)eˣ", keywords: ["k^2 - k", "2x + 2k"] },
             { point: "Collects terms to (x² + (2k + 2)x + k² + k)eˣ", keywords: ["(2k + 2)x", "k^2 + k"] },
@@ -1094,7 +1094,7 @@ export const practice: TopicPractice = {
         "Base case ({{n = 1}}): LHS = {{1 · 2^1 = 2}}; RHS = {{(1 - 1) · 2^2 + 2 = 0 + 2 = 2}}. Since LHS = RHS, {{P(1)}} holds.\n\nInductive hypothesis: Assume the summation holds for some integer {{k >= 1}}: {{sum_(r=1)^k r · 2^r = (k - 1) 2^(k+1) + 2}}.\n\nInductive step ({{n = k + 1}}):\n{{sum_(r=1)^(k+1) r · 2^r = [sum_(r=1)^k r · 2^r] + (k + 1) 2^(k+1)}}.\nInvoke the hypothesis:\n{{= (k - 1) 2^(k+1) + 2 + (k + 1) 2^(k+1)}}.\nFactor {{2^(k+1)}} from the two exponential terms:\n{{= [(k - 1) + (k + 1)] 2^(k+1) + 2 = 2k · 2^(k+1) + 2}}.\nApply index law {{2 · 2^(k+1) = 2^(k+2)}}:\n{{= k · 2^(k+2) + 2 = ((k + 1) - 1) 2^((k + 1) + 1) + 2}}, proving {{P(k + 1)}}.\n\nConclusion: Since {{P(1)}} holds and {{P(k)}} implies {{P(k + 1)}}, by the principle of mathematical induction the summation holds for every integer {{n >= 1}}.",
       markScheme: [
         { point: "Verifies base case n = 1: LHS = 2 and RHS = 2", keywords: ["1 · 2^1 = 2", "0 + 2 = 2", "lhs = rhs"] },
-        { point: "States valid hypothesis for SOME integer k ≥ 1", keywords: ["some integer k", "for some k", "assume the summation"] },
+        { point: "States valid hypothesis: assumes the result is true for n = k (accept 'assume true for n = k'; not 'true for all k')", keywords: ["some integer k", "for some k", "assume the summation"] },
         { point: "Splits sum and adds (k + 1)2^(k+1)", keywords: ["(k + 1) 2^(k+1)", "(k+1)2^(k+1)"] },
         { point: "Substitutes hypothesis (k − 1)2^(k+1) + 2", keywords: ["(k - 1) 2^(k+1) + 2"] },
         { point: "Factors 2^(k+1) cleanly to obtain 2k · 2^(k+1) + 2", keywords: ["2k · 2^(k+1)", "[(k - 1) + (k + 1)]"] },
@@ -1126,16 +1126,16 @@ export const practice: TopicPractice = {
       markScheme: [
         { point: "Assumes finitely many primes and lists all of them as p₁, p₂, …, pₖ", keywords: ["finitely many", "p_1, p_2", "complete list"] },
         { point: "Constructs N = p₁p₂…pₖ + 1", keywords: ["p_1 p_2 … p_k + 1", "+ 1"] },
-        { point: "Notes N > 1 so N has at least one prime factor q (does not falsely assume N itself is prime)", keywords: ["prime divisor", "prime factor", "greater than 1"] },
-        { point: "Notes q must belong to the supposedly complete list, say q = p_j", keywords: ["p_j", "some index"] },
+        { point: "Notes N > 1, so N has at least one prime factor q (or argues that, as no listed prime divides N, N would itself have to be prime; no credit for an unsupported claim that N is always prime)", keywords: ["prime divisor", "prime factor", "greater than 1"] },
+        { point: "Links this prime to the supposedly complete list: q must be some p_j (or: it is a prime that is not on the list)", keywords: ["p_j", "some index"] },
         { point: "Shows dividing N by p_j leaves remainder 1 (or p_j divides N − product = 1)", keywords: ["remainder 1", "divide their difference", "= 1"] },
-        { point: "Explains contradiction: no prime can divide 1 (primes ≥ 2)", keywords: ["no prime can divide 1", ">= 2", "explicit contradiction"] },
+        { point: "Explains the contradiction: no prime can divide 1 (primes ≥ 2), or a prime has been found that the 'complete' list misses", keywords: ["no prime can divide 1", ">= 2", "explicit contradiction"] },
         { point: "Concludes supposition is false so there are infinitely many primes", keywords: ["finite list is false", "set of primes is infinite"] },
       ],
       markbands: [
         { band: "Low", marks: [0, 2], descriptor: "Sets up finite list and N = p₁…pₖ + 1 without justifying prime factor or remainder." },
-        { band: "Mid", marks: [3, 5], descriptor: "Largely valid Euclid argument but falsely claims N itself must be prime instead of having a prime divisor." },
-        { band: "High", marks: [6, 7], descriptor: "Watertight Euclid proof by contradiction avoiding the 'N is prime' fallacy and explicitly demonstrating the contradiction." },
+        { band: "Mid", marks: [3, 5], descriptor: "Largely valid Euclid argument but claims without justification that N itself is always prime." },
+        { band: "High", marks: [6, 7], descriptor: "Watertight Euclid proof by contradiction that never treats N as automatically prime and explicitly demonstrates the contradiction." },
       ],
     },
     {

@@ -27,6 +27,34 @@ function fmtLinear(m: number, q: number): string {
   return `${mPart}${rq > 0 ? ` + ${rq}` : ` − ${Math.abs(rq)}`}`;
 }
 
+/** n/d as an exact fraction in lowest terms (n and d are multiples of ½): −2/3, 5, 1/4. */
+function fmtRatio(n: number, d: number): string {
+  let p = Math.round(2 * n);
+  let q = Math.round(2 * d);
+  if (q === 0) return "—";
+  if (q < 0) {
+    p = -p;
+    q = -q;
+  }
+  let [g, r] = [Math.abs(p), q];
+  while (r) [g, r] = [r, g % r];
+  p /= g;
+  q /= g;
+  return `${p < 0 ? "−" : ""}${Math.abs(p)}${q === 1 ? "" : `/${q}`}`;
+}
+
+/** The same with its sign in front, to follow another term: " + 2/3", " − 5", and nothing for 0. */
+function fmtSignedRatio(n: number, d: number): string {
+  const s = fmtRatio(n, d);
+  if (s === "0" || s === "—") return "";
+  return s.startsWith("−") ? ` − ${s.slice(1)}` : ` + ${s}`;
+}
+
+/** "=" when v is exact at 2 decimal places, "≈" when it is being rounded. */
+function eqSign(v: number): string {
+  return Math.abs(v - +v.toFixed(2)) < 1e-9 ? "=" : "≈";
+}
+
 /**
  * Sample a function y = fn(x) across [xMin, xMax] into disjoint SVG path strings,
  * breaking cleanly across vertical asymptotes or steep jumps.
@@ -160,6 +188,13 @@ function TransformSandbox() {
         prevX = x;
         prevV = v;
       }
+      if (Math.abs(a) < 1e-9 || Math.abs(b) < 1e-9) {
+        zeros.length = 0; // g is constant: no separate zeros, so no asymptotes
+      } else if (base === BASE_FNS.parabola && Math.abs(a * base.anchor[1] + d) < 1e-9) {
+        // The vertex is on the x-axis: a repeated zero, which has no sign change for the scan to find.
+        zeros.length = 0;
+        zeros.push((base.anchor[0] - c) / b);
+      }
     }
 
     let img: [number, number] | null = null;
@@ -223,20 +258,22 @@ function TransformSandbox() {
     hlMode === "none"
       ? Math.abs(b) < 1e-9
         ? "Because b = 0, bx + c is constant, collapsing the graph to a flat horizontal line."
-        : `Factoring bx + c = ${fmtNum(b)}(x${fmtSigned(c / b)}) shows a horizontal stretch by 1/${fmtNum(Math.abs(b))} and horizontal translation by ${fmtNum(horizShift)} units.`
+        : `Factoring bx + c = ${fmtNum(b)}(x${fmtSignedRatio(c, b)}) shows a horizontal stretch with scale factor ${fmtRatio(1, Math.abs(b))}${b < 0 ? ", a reflection in the y-axis" : ""}, then ${c === 0 ? "no horizontal translation" : `a horizontal translation of ${fmtRatio(Math.abs(c), Math.abs(b))} units ${b * c < 0 ? "right" : "left"}`}.`
       : hlMode === "abs-out"
         ? "|g(x)| reflects every negative branch (y < 0) upward across the x-axis, creating sharp corners at simple zeros."
         : hlMode === "abs-in"
           ? "g(|x|) erases the x < 0 half and mirrors the x ≥ 0 half across the y-axis, guaranteeing an even function."
           : hlMode === "recip"
-            ? "1/g(x) turns zeros of g into dashed vertical asymptotes, keeps y = ±1 invariant (orange dots), and flips local minima ↔ local maxima!"
+            ? Math.abs(a) < 1e-9 || Math.abs(b) < 1e-9
+              ? "g(x) is constant here, so 1/g(x) is a flat line (or undefined everywhere if that constant is 0)."
+              : "1/g(x) turns zeros of g into dashed vertical asymptotes, keeps y = ±1 invariant (orange dots), and flips local minima ↔ local maxima!"
             : "[g(x)]² turns every simple zero into a smooth tangent minimum on the x-axis, shrinking outputs inside (0, 1) and amplifying outputs above 1.";
 
   return (
     <WidgetFrame
       title="Live Graph Transformation Sandbox (SL + HL)"
       tryThis={[
-        "Set {{b = 2, c = -6}}: confirm the vertex shifts right by {{3}} units (not {{6}}) because {{2x - 6 = 2(x - 3)}}!",
+        "Set {{b = 2, c = -6}}: the vertex moves from {{x = 1}} to {{x = 3.5}}. The stretch halves {{1}} to {{0.5}}, then the shift is {{3}} units right (not {{6}}), because {{2x - 6 = 2(x - 3)}}!",
         "Switch to **[HL] 1/g(x)** on {{x^2 - 2x - 2}}: watch zeros become vertical asymptotes and the vertex {{(1, -3)}} flip to a local maximum at {{(1, -1/3)}}.",
         "Compare **|g(x)|** vs **g(|x|)** vs **[g(x)]²** to see cusps, y-axis mirroring, and smooth tangent zeros.",
       ]}
@@ -402,18 +439,18 @@ function TransformSandbox() {
           <div className="space-y-3 md:col-span-5">
             <Slider label="Vertical scale a" value={a} min={-3} max={3} step={0.5} onChange={setA} format={(v) => fmtNum(v, 1)} />
             <Slider label="Horizontal factor b" value={b} min={-3} max={3} step={0.5} onChange={setB} format={(v) => fmtNum(v, 1)} />
-            <Slider label="Inner constant c" value={c} min={-4} max={4} step={0.5} onChange={setC} format={(v) => fmtNum(v, 1)} />
+            <Slider label="Inner constant c" value={c} min={-6} max={6} step={0.5} onChange={setC} format={(v) => fmtNum(v, 1)} />
             <Slider label="Vertical shift d" value={d} min={-4} max={4} step={0.5} onChange={setD} format={(v) => fmtNum(v, 1)} />
 
             <div className="grid grid-cols-2 gap-2 pt-1">
               <Readout
                 label="Horiz. shift (−c/b)"
-                value={Number.isFinite(horizShift) ? fmtNum(horizShift) : "flat"}
+                value={Number.isFinite(horizShift) ? fmtRatio(-c, b) : "flat"}
                 tone="brand"
               />
               <Readout
                 label="Anchor image"
-                value={anchorImg ? `(${fmtNum(anchorImg[0], 1)}, ${fmtNum(anchorImg[1], 1)})` : "mirrored"}
+                value={anchorImg ? `(${fmtNum(anchorImg[0])}, ${fmtNum(anchorImg[1])})` : hlMode === "abs-in" ? "mirrored" : "none"}
                 tone="ink"
               />
             </div>
@@ -479,19 +516,24 @@ function DiscriminantAsymptoteExplorer() {
   // Derived data for SL Linear Rational
   const linRatData = useMemo(() => {
     const denZero = Math.abs(rc) < 1e-9;
+    const undefinedAll = denZero && Math.abs(rd) < 1e-9;
     const hole = !denZero && Math.abs(ra * rd - rb * rc) < 1e-9;
     const va = denZero ? NaN : -rd / rc;
     const ha = denZero ? NaN : ra / rc;
-    const selfInverse = !denZero && !hole && Math.abs(ra + rd) < 1e-9;
+    // With c = 0 the graph is a line: self-inverse if its gradient a/d is −1, or if f(x) = x.
+    const selfInverse =
+      !hole &&
+      !undefinedAll &&
+      (Math.abs(ra + rd) < 1e-9 || (denZero && Math.abs(ra - rd) < 1e-9 && Math.abs(rb) < 1e-9));
     const fn = (x: number) => {
       const den = rc * x + rd;
       if (Math.abs(den) < 1e-4) return NaN;
       return (ra * x + rb) / den;
     };
     const paths = buildCurvePaths(fn, plane, 420);
-    const xInt = Math.abs(ra) > 1e-9 && !hole ? -rb / ra : NaN;
+    const xInt = Math.abs(ra) > 1e-9 && !hole && !undefinedAll ? -rb / ra : NaN;
     const yInt = Math.abs(rd) > 1e-9 ? rb / rd : NaN;
-    return { paths, denZero, hole, va, ha, selfInverse, xInt, yInt };
+    return { paths, denZero, undefinedAll, hole, va, ha, selfInverse, xInt, yInt };
   }, [ra, rb, rc, rd, plane]);
 
   // Derived data for HL Oblique Rational (oa x^2 + ob x + oc)/(x - op)
@@ -535,32 +577,37 @@ function DiscriminantAsymptoteExplorer() {
         <div>
           Vertex form:{" "}
           <strong className="text-brand">
-            y = {fmtNum(qa)}(x{fmtSigned(-quadData.h)})²{fmtSigned(quadData.k)}
+            y = {qa === 1 ? "" : qa === -1 ? "−" : fmtNum(qa)}(x{fmtSignedRatio(qb, 2 * qa)})²
+            {fmtSignedRatio(4 * qa * qc - qb * qb, 4 * qa)}
           </strong>
           .{" "}
           {quadData.disc > 1e-9
-            ? `Δ = ${fmtNum(quadData.disc)} > 0 gives 2 distinct real roots at x = ${fmtNum(quadData.roots[0])} and x = ${fmtNum(quadData.roots[1])}.`
+            ? `Δ = ${fmtNum(quadData.disc)} > 0 gives 2 distinct real roots at x ${eqSign(quadData.roots[0])} ${fmtNum(quadData.roots[0])} and x ${eqSign(quadData.roots[1])} ${fmtNum(quadData.roots[1])}.`
             : Math.abs(quadData.disc) <= 1e-9
-              ? `Δ = 0 gives 1 repeated root: the parabola is tangent to the x-axis at (${fmtNum(quadData.h)}, 0).`
+              ? `Δ = 0 gives 1 repeated root: the parabola is tangent to the x-axis at (${fmtRatio(-qb, 2 * qa)}, 0).`
               : `Δ = ${fmtNum(quadData.disc)} < 0 gives 0 real roots — the parabola stays strictly ${qa > 0 ? "above" : "below"} the x-axis.`}
         </div>
       )
     ) : mode === "linear-rat" ? (
       linRatData.denZero ? (
         <div>
-          With <strong>c = 0</strong>, the denominator is constant ({fmtNum(rd)}), so the function is linear rather than a hyperbola.
+          With <strong>c = 0</strong>, the denominator is{" "}
+          {linRatData.undefinedAll
+            ? "always 0, so f(x) is undefined for every x: you can never divide by zero."
+            : `constant (${fmtNum(rd)}), so the function is linear rather than a hyperbola.`}
+          {linRatData.selfInverse ? " It is still self-inverse: reflecting this line in y = x gives the same line." : ""}
         </div>
       ) : linRatData.hole ? (
         <div>
           <strong>Removable hole!</strong> Because <M>{"ad - bc = 0"}</M>, numerator and denominator share a factor, leaving a horizontal line{" "}
-          <span className="font-bold text-brand">y = {fmtNum(linRatData.ha)}</span> with a hole at{" "}
-          <span className="font-bold text-bad">x = {fmtNum(linRatData.va)}</span>.
+          <span className="font-bold text-brand">y = {fmtRatio(ra, rc)}</span> with a hole at{" "}
+          <span className="font-bold text-bad">x = {fmtRatio(-rd, rc)}</span>.
         </div>
       ) : (
         <div>
           Asymptotes meet at{" "}
           <strong className="text-brand">
-            ({fmtNum(linRatData.va)}, {fmtNum(linRatData.ha)})
+            ({fmtRatio(-rd, rc)}, {fmtRatio(ra, rc)})
           </strong>
           .{" "}
           {linRatData.selfInverse
@@ -579,13 +626,15 @@ function DiscriminantAsymptoteExplorer() {
         Polynomial division:{" "}
         <strong className="text-brand">
           f(x) = {fmtLinear(obliqueData.m, obliqueData.q)}
-          {obliqueData.rem >= 0 ? ` + ${fmtNum(obliqueData.rem)}` : ` − ${fmtNum(Math.abs(obliqueData.rem))}`}/(x
+          {obliqueData.rem >= 0 ? ` + ${fmtNum(obliqueData.rem, 3)}` : ` − ${fmtNum(Math.abs(obliqueData.rem), 3)}`}/(x
           {fmtSigned(-op)})
         </strong>
         .{" "}
         {obliqueData.extrema.length === 2
-          ? `Because a·R > 0, there are 2 turning points leaving a forbidden gap between y = ${fmtNum(Math.min(obliqueData.extrema[0].y, obliqueData.extrema[1].y))} and y = ${fmtNum(Math.max(obliqueData.extrema[0].y, obliqueData.extrema[1].y))}.`
-          : "Because a·R ≤ 0, there are NO turning points and the range is all real numbers ℝ!"}
+          ? `Because a·R > 0, there are 2 turning points leaving a forbidden gap between y ${eqSign(obliqueData.extrema[0].y)} ${fmtNum(Math.min(obliqueData.extrema[0].y, obliqueData.extrema[1].y))} and y ${eqSign(obliqueData.extrema[1].y)} ${fmtNum(Math.max(obliqueData.extrema[0].y, obliqueData.extrema[1].y))}.`
+          : obliqueData.isQuadraticNum
+            ? "Because a·R < 0, there are NO turning points and the range is all real numbers ℝ!"
+            : `With a = 0 this is a linear rational function: its asymptote y = ${fmtNum(obliqueData.q)} is horizontal, there are NO turning points and the range is y ≠ ${fmtNum(obliqueData.q)}.`}
       </div>
     );
 
@@ -594,7 +643,7 @@ function DiscriminantAsymptoteExplorer() {
       title="Discriminant & Rational Asymptote Explorer (SL + HL)"
       tryThis={[
         "**Quadratic:** Keep {{a = 1, b = -2}} and slide {{c}} past {{1}} to watch {{Δ}} cross from positive to {{0}} (tangent) to negative.",
-        "**SL Rational:** Set {{a = 2, d = -2}} to watch the asymptote centre land on {{y = x}} (self-inverse!).",
+        "**SL Rational:** Start from {{a = 2, d = -2}}, where the asymptotes meet on {{y = x}} (self-inverse!). Slide {{d}} and watch the centre leave that line, then find the {{a}} that brings it back.",
         "**[HL] Oblique:** Flip the sign of {{c}} so the remainder {{R}} changes sign — watch the turning points and range gap vanish!",
       ]}
       caption={captionNode}
@@ -768,7 +817,7 @@ function DiscriminantAsymptoteExplorer() {
                   />
                   <Readout
                     label="Vertex (h, k)"
-                    value={quadData.isDegenerate ? "None" : `(${fmtNum(quadData.h)}, ${fmtNum(quadData.k)})`}
+                    value={quadData.isDegenerate ? "None" : `(${fmtRatio(-qb, 2 * qa)}, ${fmtRatio(4 * qa * qc - qb * qb, 4 * qa)})`}
                     tone="brand"
                   />
                 </div>
@@ -782,22 +831,22 @@ function DiscriminantAsymptoteExplorer() {
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <Readout
                     label="Vertical Asymp."
-                    value={linRatData.denZero || linRatData.hole ? "None" : `x = ${fmtNum(linRatData.va)}`}
+                    value={linRatData.denZero || linRatData.hole ? "None" : `x = ${fmtRatio(-rd, rc)}`}
                     tone="bad"
                   />
                   <Readout
                     label="Horizontal Asymp."
-                    value={linRatData.denZero || linRatData.hole ? "None" : `y = ${fmtNum(linRatData.ha)}`}
+                    value={linRatData.denZero || linRatData.hole ? "None" : `y = ${fmtRatio(ra, rc)}`}
                     tone="brand"
                   />
                   <Readout
                     label="Self-Inverse?"
-                    value={linRatData.selfInverse ? "Yes (a+d=0)" : "No"}
+                    value={linRatData.selfInverse ? (ra + rd === 0 ? "Yes (a+d=0)" : "Yes (f(x) = x)") : "No"}
                     tone={linRatData.selfInverse ? "good" : "ink"}
                   />
                   <Readout
                     label="y-intercept"
-                    value={Number.isFinite(linRatData.yInt) ? `(0, ${fmtNum(linRatData.yInt)})` : "None"}
+                    value={Number.isFinite(linRatData.yInt) ? `(0, ${fmtRatio(rb, rd)})` : "None"}
                     tone="ink"
                   />
                 </div>
@@ -811,18 +860,28 @@ function DiscriminantAsymptoteExplorer() {
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <Readout label="Vertical Asymp." value={obliqueData.isHole ? "Hole!" : `x = ${fmtNum(op)}`} tone="bad" />
                   <Readout
-                    label="Oblique Asymp."
+                    label={obliqueData.isQuadraticNum ? "Oblique Asymp." : "Horizontal Asymp."}
                     value={obliqueData.isHole ? "None" : `y = ${fmtLinear(obliqueData.m, obliqueData.q)}`}
                     tone="brand"
                   />
                   <Readout
                     label="Remainder R"
-                    value={fmtNum(obliqueData.rem)}
+                    value={fmtNum(obliqueData.rem, 3)}
                     tone={obliqueData.isHole ? "bad" : "ink"}
                   />
                   <Readout
                     label="Turning Points"
-                    value={obliqueData.extrema.length === 2 ? "2 (Range Gap)" : "0 (Range = ℝ)"}
+                    value={
+                      obliqueData.extrema.length === 2
+                        ? "2 (Range Gap)"
+                        : obliqueData.isHole
+                          ? obliqueData.isQuadraticNum
+                            ? `0 (y ≠ ${fmtNum(obliqueData.m * op + obliqueData.q)})`
+                            : "0 (constant)"
+                          : obliqueData.isQuadraticNum
+                            ? "0 (Range = ℝ)"
+                            : `0 (y ≠ ${fmtNum(obliqueData.q)})`
+                    }
                     tone={obliqueData.extrema.length === 2 ? "good" : "ink"}
                   />
                 </div>

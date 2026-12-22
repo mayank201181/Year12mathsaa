@@ -14,7 +14,7 @@ import {
 
 function fmtVal(n: number): string {
   if (!Number.isFinite(n)) return "—";
-  if (Math.abs(n) >= 10000) return n.toExponential(2);
+  if (Number.isInteger(n)) return n < 0 ? `−${Math.abs(n)}` : `${n}`;
   const rounded = Math.round(n * 1000) / 1000;
   return rounded < 0 ? `−${Math.abs(rounded)}` : `${rounded}`;
 }
@@ -277,7 +277,7 @@ function LogBinomialLab() {
   }, [base, mVal, nVal, kExp]);
 
   const plane = useMemo(
-    () => makePlane({ width: 380, height: 240, xMin: -2, xMax: 10, yMin: -3, yMax: 6, pad: 24 }),
+    () => makePlane({ width: 380, height: 297, xMin: -2, xMax: 10, yMin: -3, yMax: 6, pad: 24 }),
     [],
   );
 
@@ -334,7 +334,7 @@ function LogBinomialLab() {
             ]
           : [
               "Click any circle in Pascal's triangle to inspect {{nCr}} and see the two blue parent entries above it add up to it!",
-              "Set {{b = -1}} and step {{r}} from {{0}} to {{n}} to watch the signs of the binomial coefficients alternate.",
+              "Keep {{a}} positive, set {{b = -1}} and step {{r}} from {{0}} to {{n}}: the coefficient of {{x^r}} alternates in sign, while {{nCr}} itself is always positive.",
             ]
       }
       caption={

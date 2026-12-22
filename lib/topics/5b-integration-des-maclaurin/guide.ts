@@ -37,7 +37,7 @@ Integration is the reverse of differentiation. If {{F'(x) = f(x)}}, then every a
 
 ### Inspection & Simple {{u}}-Substitution
 When an integrand contains a composite function multiplied by a constant multiple of the inner derivative, reverse the chain rule directly:
-- **By inspection:** recognise patterns like {{f'(x)/f(x)}} integrating to {{ln|f(x)| + C}}, or {{f'(x) [f(x)]^n}} integrating to {{[f(x)]^(n+1)/(n+1) + C}}.
+- **By inspection:** recognise patterns like {{f'(x)/f(x)}} integrating to {{ln|f(x)| + C}}, or {{f'(x) [f(x)]^n}} integrating to {{[f(x)]^(n+1)/(n+1) + C}} (for {{n != -1}}).
 - **By {{u}}-substitution:** let {{u = g(x)}}, differentiate to get {{du/dx = g'(x)}} (so {{du = g'(x) dx}}), rewrite the entire integral in terms of {{u}}, integrate, and substitute back—or, for a definite integral, **transform the limits** from {{x = a, b}} to {{u = g(a), g(b)}} so you never have to substitute back.
 
 ### Definite Integrals, Signed Area & Area Between Curves
@@ -58,17 +58,17 @@ Velocity is the derivative of displacement ({{v = ds/dt}}), and acceleration is 
   <polygon points="70,24 66,32 74,32" fill="var(--ink-2)" />
   <text x="434" y="124" font-size="12" font-weight="700" fill="var(--ink)">x</text>
   <text x="76" y="30" font-size="12" font-weight="700" fill="var(--ink)">y</text>
-  <path d="M 100 120 Q 170 28 240 120 L 240 120 Z" fill="var(--good)" fill-opacity="0.24" />
-  <path d="M 240 120 Q 310 198 380 120 L 380 120 Z" fill="var(--bad)" fill-opacity="0.24" />
-  <path d="M 82 146 Q 170 28 240 120 Q 310 198 398 92" fill="none" stroke="var(--brand)" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M 100 120 C 140 60 205 78 240 120 Z" fill="var(--good)" fill-opacity="0.24" />
+  <path d="M 240 120 C 275 162 345 162 380 120 Z" fill="var(--bad)" fill-opacity="0.24" />
+  <path d="M 86 141 L 100 120 C 140 60 205 78 240 120 C 275 162 345 162 380 120 L 398 98" fill="none" stroke="var(--brand)" stroke-width="2.8" stroke-linecap="round" />
   <circle cx="100" cy="120" r="4" fill="var(--brand)" />
   <circle cx="240" cy="120" r="4" fill="var(--brand)" />
   <circle cx="380" cy="120" r="4" fill="var(--brand)" />
-  <text x="100" y="138" font-size="11" text-anchor="middle" font-weight="700" fill="var(--ink)">a</text>
-  <text x="240" y="108" font-size="11" text-anchor="middle" font-weight="700" fill="var(--ink)">c (root)</text>
-  <text x="380" y="138" font-size="11" text-anchor="middle" font-weight="700" fill="var(--ink)">b</text>
-  <text x="170" y="96" font-size="13" text-anchor="middle" font-weight="800" fill="var(--good)">+A₁</text>
-  <text x="310" y="150" font-size="13" text-anchor="middle" font-weight="800" fill="var(--bad)">−A₂</text>
+  <text x="107" y="137" font-size="11" text-anchor="middle" font-weight="700" fill="var(--ink)">a</text>
+  <text x="234" y="138" font-size="11" text-anchor="end" font-weight="700" fill="var(--ink)">c (root)</text>
+  <text x="389" y="137" font-size="11" text-anchor="middle" font-weight="700" fill="var(--ink)">b</text>
+  <text x="168" y="110" font-size="13" text-anchor="middle" font-weight="800" fill="var(--good)">+A₁</text>
+  <text x="310" y="139" font-size="13" text-anchor="middle" font-weight="800" fill="var(--bad)">−A₂</text>
   <rect x="200" y="14" width="244" height="50" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2" />
   <text x="212" y="34" font-size="11" font-weight="700" fill="var(--ink)">Signed integral (a → b):  A₁ − A₂</text>
   <text x="212" y="53" font-size="11" font-weight="700" fill="var(--brand)">Total geometric area:  A₁ + A₂ = ∫|f(x)| dx</text>
@@ -132,7 +132,7 @@ Velocity is the derivative of displacement ({{v = ds/dt}}), and acceleration is 
         "For definite integrals involving trig functions, check that your TI-Nspire CX is in **Radians** mode.",
       ],
       thinkDeeper:
-        "If {{f(x)}} is an odd function ({{f(-x) = -f(x)}}), its integral over any symmetric interval {{[-a, a]}} is always {{0}}, whereas if {{f(x)}} is even ({{f(-x) = f(x)}}), the integral over {{[-a, a]}} equals twice the integral over {{[0, a]}}. Using parity symmetry can cut Paper 1 algebra in half!",
+        "If {{f(x)}} is a continuous odd function ({{f(-x) = -f(x)}}), its integral over any symmetric interval {{[-a, a]}} is always {{0}}, whereas if {{f(x)}} is even ({{f(-x) = f(x)}}), the integral over {{[-a, a]}} equals twice the integral over {{[0, a]}}. Using parity symmetry can cut Paper 1 algebra in half!",
     },
 
     // =========================================================================
@@ -146,7 +146,7 @@ Velocity is the derivative of displacement ({{v = ds/dt}}), and acceleration is 
         problem:
           "You know how to integrate {{x e^(x^2)}} by substitution because {{2x}} is the derivative of {{x^2}}. Why does substitution stall completely on {{x e^x}}, and how can we turn the Product Rule backwards to crack it?",
         idea:
-          "Differentiating {{u v}} gives {{(uv)' = u'v + uv'}}. Rearranging and integrating yields **Integration by Parts**: choosing {{u = x}} knocks its power down to {{1}} when differentiated, leaving a trivial exponential integral!",
+          "Differentiating {{u v}} gives {{(uv)' = u'v + uv'}}. Rearranging and integrating yields **Integration by Parts**: choosing {{u = x}} turns it into the constant {{1}} when you differentiate, leaving a trivial exponential integral!",
       },
       body: `### Integration by Parts (IBP)
 Reversing the product rule gives:
@@ -158,7 +158,7 @@ Choose {{u}} using **LIATE** (Logarithmic → Inverse trig → Algebraic → Tri
 - **Cyclic ("boomerang") IBP:** for {{e^(ax) sin(bx)}} or {{e^(ax) cos(bx)}}, apply IBP twice with the same choice of {{u}} type; the original integral {{I}} reappears on the right with a negative sign—collect like {{I}} terms and divide!
 
 ### Partial Fractions & Inverse-Trig Integrals
-- **Partial fractions:** when integrating a proper rational function {{P(x)/Q(x)}} (if improper, perform polynomial division first!), split into linear or repeated-linear fractions so each piece integrates to {{ln|ax + b|}} or a power {{(ax + b)^(-k)}}.
+- **Partial fractions:** when integrating a proper rational function {{P(x)/Q(x)}} (if improper, perform polynomial division first!), split into linear fractions so each piece integrates to a multiple of {{ln|ax + b|}} (remember to divide by {{a}}). The syllabus (AHL 1.11) needs only two different linear factors; a repeated factor, which also gives a power {{(ax + b)^(-k)}}, goes beyond it.
 - **Standard HL inverse-trig integrals** (in the IB Formula Booklet):
   - Integral of {{1/(a^2 + x^2)}} is {{(1/a) arctan(x/a) + C}}
   - Integral of {{1/sqrt(a^2 - x^2)}} is {{arcsin(x/a) + C}} (for {{|x| < a}})
@@ -169,7 +169,7 @@ Choose {{u}} using **LIATE** (Logarithmic → Inverse trig → Algebraic → Tri
 Rotating a region {{2pi}} radians (a full turn) around an axis slices the solid into thin circular disks:
 - **About the {{x}}-axis** (radius {{y}}, thickness {{dx}}): {{V = pi}} times the integral from {{a}} to {{b}} of {{y^2 dx}}.
 - **About the {{y}}-axis** (radius {{x}}, thickness {{dy}}): {{V = pi}} times the integral from {{c}} to {{d}} of {{x^2 dy}} (rearrange to express {{x^2}} in terms of {{y}}, and use **{{y}}-limits**!).
-- **Washer (ring) between two curves** about the {{x}}-axis: {{V = pi}} times the integral of {{(y_"outer"^2 - y_"inner"^2) dx}}—**never** {{(y_"outer" - y_"inner")^2}}!`,
+- **Washer (ring) between two curves** about the {{x}}-axis: {{V = pi}} times the integral of {{(y_"outer"^2 - y_"inner"^2) dx}}—**never** {{(y_"outer" - y_"inner")^2}}.`,
       diagram: `<svg viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Volume of revolution solid showing a thin circular disk slice of radius y and thickness dx rotated about the x-axis">
   <rect x="0" y="0" width="460" height="225" rx="12" fill="var(--surface-2)" />
   <line x1="36" y1="120" x2="430" y2="120" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="5 4" />
@@ -189,8 +189,8 @@ Rotating a region {{2pi}} radians (a full turn) around an axis slices the solid 
   <text x="235" y="196" font-size="11" text-anchor="middle" font-weight="700" fill="var(--accent)">dx</text>
   <text x="110" y="166" font-size="11" text-anchor="middle" font-weight="700" fill="var(--ink)">a</text>
   <text x="360" y="212" font-size="11" text-anchor="middle" font-weight="700" fill="var(--ink)">b</text>
-  <rect x="14" y="10" width="212" height="36" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2" />
-  <text x="24" y="33" font-size="11" font-weight="700" fill="var(--ink)">Thin disk volume: dV = π [f(x)]² dx</text>
+  <rect x="98" y="8" width="212" height="28" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2" />
+  <text x="108" y="26" font-size="11" font-weight="700" fill="var(--ink)">Thin disk volume: dV = π [f(x)]² dx</text>
 </svg>`,
       diagramCaption:
         "Each cross-section perpendicular to the {{x}}-axis is a disk of radius {{y = f(x)}} and thickness {{dx}}, giving {{dV = pi y^2 dx}}.",
@@ -237,7 +237,7 @@ Rotating a region {{2pi}} radians (a full turn) around an axis slices the solid 
       keyPoints: [
         "Follow **LIATE** when choosing {{u}} for integration by parts; for {{ln x}} or {{arctan x}} alone, take {{dv/dx = 1}}.",
         "Always check whether a rational integrand is proper before partial fractions; if degree(top) ≥ degree(bottom), divide first.",
-        "Recognise {{1/(a^2 + x^2)}} → {{(1/a) arctan(x/a)}} and {{1/sqrt(a^2 - x^2)}} → {{arcsin(x/a)}} immediately—notice the missing {{1/a}} factor on {{arcsin}}!",
+        "Recognise {{1/(a^2 + x^2)}} → {{(1/a) arctan(x/a)}} and {{1/sqrt(a^2 - x^2)}} → {{arcsin(x/a)}} immediately—notice the missing {{1/a}} factor on {{arcsin}}.",
         "For volumes about the {{y}}-axis, rewrite the equation as {{x^2 = g(y)}} and convert BOTH limits to {{y}}-values.",
         "For a hollow washer between outer radius {{R}} and inner radius {{r}}, integrate {{R^2 - r^2}}, NOT {{(R - r)^2}}.",
       ],
@@ -261,9 +261,9 @@ Rotating a region {{2pi}} radians (a full turn) around an axis slices the solid 
       level: "HL",
       discovery: {
         problem:
-          "How can you solve {{dy/dx + (2/x)y = 4x}} when {{x}} and {{y}} cannot be separated onto opposite sides? Look closely at the left-hand side if you multiply the entire equation by {{x^2}}: {{x^2 (dy/dx) + 2xy}}!",
+          "How can you solve {{dy/dx + (2/x)y = 4x}} when {{x}} and {{y}} cannot be separated onto opposite sides? Look closely at the left-hand side if you multiply the entire equation by {{x^2}}: {{x^2 (dy/dx) + 2xy}}.",
         idea:
-          "Multiplying by {{x^2}} turns the left-hand side into an **exact Product Rule derivative**: {{d/dx(x^2 y) = 4x^3}}! That magic multiplier {{mu(x) = e^(int P(x) dx)}}—the **integrating factor**—works for EVERY linear first-order differential equation.",
+          "Multiplying by {{x^2}} turns the left-hand side into an **exact Product Rule derivative**: {{d/dx(x^2 y) = 4x^3}}. That magic multiplier {{mu(x) = e^(int P(x) dx)}}—the **integrating factor**—works for EVERY linear first-order differential equation.",
       },
       body: `### Slope Fields & Particular Solutions
 A first-order ordinary differential equation (ODE) {{dy/dx = F(x, y)}} assigns a gradient to every point {{(x, y)}} in the plane. Plotting short line segments with slope {{F(x, y)}} produces a **slope field** (direction field). Solution curves glide tangent to these segments: the **general solution** is a one-parameter family containing constant {{C}}, and an initial condition {{y(x_0) = y_0}} selects the unique **particular solution**.
@@ -272,42 +272,47 @@ A first-order ordinary differential equation (ODE) {{dy/dx = F(x, y)}} assigns a
 When the ODE can be factored into {{dy/dx = g(x) h(y)}}:
 1. Separate all {{y}}-terms onto the LHS and all {{x}}-terms onto the RHS: {{(1/h(y)) dy = g(x) dx}}.
 2. Integrate both sides, adding a single constant {{+ C}} on the {{x}}-side.
-3. Apply any initial condition immediately (often cleanest before solving explicitly for {{y}}!).
+3. Apply any initial condition immediately (often cleanest before solving explicitly for {{y}}).
 4. Check for lost constant solutions where {{h(y) = 0}} (e.g. {{y = 0}} in exponential or logistic growth).
 
 ### Method 2: Homogeneous First-Order ODEs ({{y = vx}})
 An ODE is **homogeneous** if {{dy/dx}} can be written purely as a function of the ratio {{y/x}} (every term in numerator and denominator has the same total degree in {{x}} and {{y}}).
 1. Substitute {{y = vx}}, where {{v}} is a function of {{x}}.
 2. By the Product Rule, {{dy/dx = v + x (dv/dx)}}.
-3. Substitute both into the ODE; {{v}} will simplify so the equation becomes **separable** in {{v}} and {{x}}!
+3. Substitute both into the ODE; {{v}} will simplify so the equation becomes **separable** in {{v}} and {{x}}.
 4. Integrate, substitute back {{v = y/x}}, and apply the initial condition.
 
 ### Method 3: Linear ODEs via Integrating Factor
-Write any linear first-order ODE in **standard form** (coefficient of {{dy/dx}} MUST be {{1}}!):
+Write any linear first-order ODE in **standard form** (coefficient of {{dy/dx}} MUST be {{1}}):
     dy/dx + P(x) y = Q(x)
 1. Compute the **integrating factor** {{mu(x) = e^(I(x))}}, where {{I(x)}} is an antiderivative of {{P(x)}} (omit {{+ C}} here—any constant multiple cancels out).
 2. Multiply every term of the standard-form equation by {{mu(x)}}. The LHS automatically collapses to the exact derivative {{d/dx [mu(x) y]}}.
 3. Integrate both sides with respect to {{x}}: {{mu(x) y =}} integral of {{mu(x) Q(x) dx + C}}.
 4. Divide by {{mu(x)}} to isolate {{y(x)}} and apply any initial condition.`,
-      diagram: `<svg viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slope field for a first-order differential equation showing tangent segments and two particular solution curves">
-  <rect x="0" y="0" width="460" height="225" rx="12" fill="var(--surface-2)" />
-  <line x1="40" y1="184" x2="430" y2="184" stroke="var(--ink-2)" stroke-width="1.5" />
-  <line x1="88" y1="20" x2="88" y2="204" stroke="var(--ink-2)" stroke-width="1.5" />
-  <text x="434" y="188" font-size="12" font-weight="700" fill="var(--ink)">x</text>
-  <text x="94" y="28" font-size="12" font-weight="700" fill="var(--ink)">y</text>
-  <g stroke="var(--ink-2)" stroke-width="1.3" stroke-opacity="0.55" stroke-linecap="round">
-    <line x1="114" y1="168" x2="128" y2="162" /><line x1="164" y1="168" x2="178" y2="162" /><line x1="214" y1="168" x2="228" y2="162" /><line x1="264" y1="168" x2="278" y2="162" /><line x1="314" y1="168" x2="328" y2="162" /><line x1="364" y1="168" x2="378" y2="162" />
-    <line x1="114" y1="138" x2="128" y2="128" /><line x1="164" y1="138" x2="178" y2="128" /><line x1="214" y1="138" x2="228" y2="128" /><line x1="264" y1="138" x2="278" y2="128" /><line x1="314" y1="138" x2="328" y2="128" /><line x1="364" y1="138" x2="378" y2="128" />
-    <line x1="115" y1="108" x2="127" y2="94" /><line x1="165" y1="108" x2="177" y2="94" /><line x1="215" y1="108" x2="227" y2="94" /><line x1="265" y1="108" x2="277" y2="94" /><line x1="315" y1="108" x2="327" y2="94" /><line x1="365" y1="108" x2="377" y2="94" />
-    <line x1="116" y1="76" x2="126" y2="58" /><line x1="166" y1="76" x2="176" y2="58" /><line x1="216" y1="76" x2="226" y2="58" /><line x1="266" y1="76" x2="276" y2="58" /><line x1="316" y1="76" x2="326" y2="58" /><line x1="366" y1="76" x2="376" y2="58" />
+      diagram: `<svg viewBox="0 0 460 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slope field for dy/dx = ky with k positive: segments get steeper as y increases, and two particular solution curves follow them">
+  <rect x="0" y="0" width="460" height="246" rx="12" fill="var(--surface-2)" />
+  <line x1="44" y1="186" x2="436" y2="186" stroke="var(--ink-2)" stroke-width="1.5" />
+  <line x1="60" y1="18" x2="60" y2="200" stroke="var(--ink-2)" stroke-width="1.5" />
+  <text x="441" y="190" font-size="12" font-weight="700" fill="var(--ink)">x</text>
+  <text x="66" y="26" font-size="12" font-weight="700" fill="var(--ink)">y</text>
+  <g stroke="var(--ink-2)" stroke-width="1.3" stroke-opacity="0.6" stroke-linecap="round">
+    <line x1="71" y1="172.9" x2="89" y2="171.1" /> <line x1="119" y1="172.9" x2="137" y2="171.1" /> <line x1="167" y1="172.9" x2="185" y2="171.1" /> <line x1="215" y1="172.9" x2="233" y2="171.1" /> <line x1="263" y1="172.9" x2="281" y2="171.1" /> <line x1="311" y1="172.9" x2="329" y2="171.1" /> <line x1="359" y1="172.9" x2="377" y2="171.1" /> <line x1="407" y1="172.9" x2="425" y2="171.1" />
+    <line x1="71.4" y1="148.5" x2="88.6" y2="143.5" /> <line x1="119.4" y1="148.5" x2="136.6" y2="143.5" /> <line x1="167.4" y1="148.5" x2="184.6" y2="143.5" /> <line x1="215.4" y1="148.5" x2="232.6" y2="143.5" /> <line x1="263.4" y1="148.5" x2="280.6" y2="143.5" /> <line x1="311.4" y1="148.5" x2="328.6" y2="143.5" /> <line x1="359.4" y1="148.5" x2="376.6" y2="143.5" /> <line x1="407.4" y1="148.5" x2="424.6" y2="143.5" />
+    <line x1="71.9" y1="123.9" x2="88.1" y2="116.1" /> <line x1="119.9" y1="123.9" x2="136.1" y2="116.1" /> <line x1="167.9" y1="123.9" x2="184.1" y2="116.1" /> <line x1="215.9" y1="123.9" x2="232.1" y2="116.1" /> <line x1="263.9" y1="123.9" x2="280.1" y2="116.1" /> <line x1="311.9" y1="123.9" x2="328.1" y2="116.1" /> <line x1="359.9" y1="123.9" x2="376.1" y2="116.1" /> <line x1="407.9" y1="123.9" x2="424.1" y2="116.1" />
+    <line x1="72.5" y1="99" x2="87.5" y2="89" /> <line x1="120.5" y1="99" x2="135.5" y2="89" /> <line x1="168.5" y1="99" x2="183.5" y2="89" /> <line x1="216.5" y1="99" x2="231.5" y2="89" /> <line x1="264.5" y1="99" x2="279.5" y2="89" /> <line x1="312.5" y1="99" x2="327.5" y2="89" /> <line x1="360.5" y1="99" x2="375.5" y2="89" /> <line x1="408.5" y1="99" x2="423.5" y2="89" />
+    <line x1="73.1" y1="73.8" x2="86.9" y2="62.2" /> <line x1="121.1" y1="73.8" x2="134.9" y2="62.2" /> <line x1="169.1" y1="73.8" x2="182.9" y2="62.2" /> <line x1="217.1" y1="73.8" x2="230.9" y2="62.2" /> <line x1="265.1" y1="73.8" x2="278.9" y2="62.2" /> <line x1="313.1" y1="73.8" x2="326.9" y2="62.2" /> <line x1="361.1" y1="73.8" x2="374.9" y2="62.2" /> <line x1="409.1" y1="73.8" x2="422.9" y2="62.2" />
+    <line x1="73.8" y1="48.5" x2="86.2" y2="35.5" /> <line x1="121.8" y1="48.5" x2="134.2" y2="35.5" /> <line x1="169.8" y1="48.5" x2="182.2" y2="35.5" /> <line x1="217.8" y1="48.5" x2="230.2" y2="35.5" /> <line x1="265.8" y1="48.5" x2="278.2" y2="35.5" /> <line x1="313.8" y1="48.5" x2="326.2" y2="35.5" /> <line x1="361.8" y1="48.5" x2="374.2" y2="35.5" /> <line x1="409.8" y1="48.5" x2="422.2" y2="35.5" />
   </g>
-  <path d="M 88 156 C 170 144, 240 112, 310 34" fill="none" stroke="var(--brand)" stroke-width="2.8" />
-  <path d="M 88 172 C 190 165, 290 138, 395 54" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-dasharray="6 4" />
-  <circle cx="88" cy="156" r="4.5" fill="var(--brand)" />
-  <circle cx="88" cy="172" r="4.5" fill="var(--accent)" />
-  <rect x="218" y="14" width="226" height="48" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2" />
-  <text x="230" y="33" font-size="11" font-weight="700" fill="var(--brand)">— Curve 1: initial condition y(0) = y₁</text>
-  <text x="230" y="51" font-size="11" font-weight="700" fill="var(--accent)">--- Curve 2: initial condition y(0) = y₂</text>
+  <path d="M 60 158 C 79.9 154 99.8 149.1 119.6 143 C 139.5 136.8 159.4 129.4 179.3 119.9 C 199.2 110.4 219 99 238.9 84.5 C 258.8 69.9 278.7 52.3 298.6 30" fill="none" stroke="var(--brand)" stroke-width="2.8" />
+  <path d="M 60 176 C 84.4 174.2 108.9 172 133.3 169 C 157.7 166.1 182.2 162.3 206.6 157.3 C 231.1 152.2 255.5 145.9 279.9 137.3 C 304.4 128.7 328.8 117.9 353.2 103.4 C 377.7 88.9 402.1 70.6 426.5 46" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-dasharray="6 4" />
+  <circle cx="60" cy="158" r="4.5" fill="var(--brand)" />
+  <circle cx="60" cy="176" r="4.5" fill="var(--accent)" />
+  <text x="54" y="162" font-size="11" text-anchor="end" font-weight="700" fill="var(--brand)">y₁</text>
+  <text x="54" y="180" font-size="11" text-anchor="end" font-weight="700" fill="var(--accent)">y₂</text>
+  <rect x="14" y="208" width="432" height="28" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2" />
+  <text x="24" y="226" font-size="11" font-weight="700" fill="var(--ink)">dy/dx = ky, k &gt; 0</text>
+  <text x="142" y="226" font-size="11" font-weight="700" fill="var(--brand)">— Curve 1: y(0) = y₁</text>
+  <text x="294" y="226" font-size="11" font-weight="700" fill="var(--accent)">--- Curve 2: y(0) = y₂</text>
 </svg>`,
       diagramCaption:
         "A slope field displays the local gradient {{dy/dx = F(x, y)}} at each point. Every initial condition threads a unique particular solution curve tangent to the segments.",
@@ -350,7 +355,7 @@ Write any linear first-order ODE in **standard form** (coefficient of {{dy/dx}} 
         "Before choosing an integrating factor, ALWAYS divide through so the coefficient of {{dy/dx}} is {{1}}.",
         "Simplify {{e^(k ln x)}} directly to {{x^k}} (for {{x > 0}}) and {{e^(-ln x)}} to {{1/x}}—never leave exponentials of logs unsimplified.",
         "In a homogeneous ODE, setting {{y = vx}} ALWAYS replaces {{dy/dx}} by {{v + x (dv/dx)}} (do not forget the {{v}} term from the Product Rule!).",
-        "Add {{+ C}} immediately after integrating—never AFTER dividing by the integrating factor {{mu(x)}}!",
+        "Add {{+ C}} immediately after integrating—never AFTER dividing by the integrating factor {{mu(x)}}.",
         "Check every particular solution in 10 seconds by plugging {{y}} and {{dy/dx}} back into the original ODE and verifying the initial condition.",
       ],
       whyItWorks:
@@ -373,52 +378,56 @@ Write any linear first-order ODE in **standard form** (coefficient of {{dy/dx}} 
       level: "HL",
       discovery: {
         problem:
-          "How does your calculator compute {{sin(0.2)}} or {{e^(0.1)}} to 10 decimal places when its processor can only add, subtract, multiply, and divide?",
+          "How could a calculator compute {{sin(0.2)}} or {{e^(0.1)}} to 10 decimal places when its processor can only add, subtract, multiply, and divide?",
         idea:
-          "Build a polynomial {{P_N(x)}} that matches not only the function's value {{f(0)}}, but also its slope {{f'(0)}}, curvature {{f''(0)}}, and every higher derivative {{f^(n)(0)}} at {{x = 0}}. Dividing the {{n}}th derivative by {{n!}} guarantees that differentiating {{x^n}} {{n}} times lands cleanly on {{f^(n)(0)}}!",
+          "Build a polynomial {{P_N(x)}} that matches not only the function's value {{f(0)}}, but also its slope {{f'(0)}}, curvature {{f''(0)}}, and every higher derivative up to {{f^((N))(0)}} at {{x = 0}}. Dividing the {{n}}th derivative by {{n!}} guarantees that differentiating {{x^n}} {{n}} times lands cleanly on {{f^((n))(0)}}.",
       },
       body: `### The Maclaurin Series Formula
 If {{f}} is infinitely differentiable at {{x = 0}}, its **Maclaurin series** is:
-    f(x) = f(0) + f'(0) x + f''(0) x²/2! + f'''(0) x³/3! + … + f^(n)(0) xⁿ/n! + …
+    f(x) = f(0) + f'(0) x + f''(0) x²/2! + f'''(0) x³/3! + … + f⁽ⁿ⁾(0) xⁿ/n! + …
 
 ### Standard IB Formula Booklet Maclaurin Expansions
-Memorise the first few terms AND the **interval of validity** of each standard series:
+The first five are printed in the booklet (AHL 5.19); {{(1 + x)^p}} comes from its extended binomial theorem (AHL 1.10). Know the first few terms AND the **interval of validity** of each one:
 
 | Function | Maclaurin Expansion | Valid for |
 | --- | --- | --- |
-| {{e^x}} | {{1 + x + x^2/2! + x^3/3! + ...}} | all {{x in R}} |
-| {{sin x}} | {{x - x^3/3! + x^5/5! - ...}} | all {{x in R}} |
-| {{cos x}} | {{1 - x^2/2! + x^4/4! - ...}} | all {{x in R}} |
+| {{e^x}} | {{1 + x + x^2/2! + x^3/3! + ...}} | all real {{x}} |
+| {{sin x}} | {{x - x^3/3! + x^5/5! - ...}} | all real {{x}} |
+| {{cos x}} | {{1 - x^2/2! + x^4/4! - ...}} | all real {{x}} |
 | {{ln(1 + x)}} | {{x - x^2/2 + x^3/3 - x^4/4 + ...}} | {{-1 < x <= 1}} |
 | {{arctan x}} | {{x - x^3/3 + x^5/5 - ...}} | {{-1 <= x <= 1}} |
-| {{(1 + x)^p}} | {{1 + px + p(p-1)x^2/2! + p(p-1)(p-2)x^3/3! + ...}} | {{|x| < 1}} (for non-integer {{p}}) |
+| {{(1 + x)^p}} | {{1 + px + p(p-1)x^2/2! + p(p-1)(p-2)x^3/3! + ...}} | {{|x| < 1}} (if {{p}} is {{0, 1, 2, ...}} the series stops, so it holds for all {{x}}) |
 
 ### Combining Known Series (Fast Exam Shortcuts!)
 Instead of computing messy 4th and 5th derivatives from scratch, build new series from the standard table by:
 - **Substitution:** replace {{x}} by {{2x}}, {{-x^2}}, or {{x - x^2/2}} (e.g. {{e^(-x^2) = 1 - x^2 + x^4/2 - ...}}).
 - **Algebraic multiplication / division:** expand each factor up to the required degree {{N}} and collect only terms with degree {{<= N}}.
-- **Term-by-term differentiation or integration:** integrating {{1/(1 + x^2) = 1 - x^2 + x^4 - ...}} immediately produces {{arctan x = x - x^3/3 + x^5/5 - ...}}; integrating {{1/(1 + x)}} produces {{ln(1 + x)}}!
+- **Term-by-term differentiation or integration:** integrating {{1/(1 + x^2) = 1 - x^2 + x^4 - ...}} immediately produces {{arctan x = x - x^3/3 + x^5/5 - ...}}; integrating {{1/(1 + x)}} produces {{ln(1 + x)}}.
 
 ### Maclaurin Series Solutions of ODEs
 Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution, you can still find its Maclaurin polynomial!
 1. Read {{y(0)}} from the initial condition.
 2. Plug {{x = 0}} and {{y(0)}} directly into the ODE to get {{y'(0)}}.
 3. Differentiate the ODE **implicitly** with respect to {{x}} to express {{y''}} in terms of {{x, y, y'}}, then evaluate {{y''(0)}}.
-4. Repeat to obtain {{y'''(0)}}, {{y^(4)(0)}}, etc., and assemble {{y(x) = y(0) + y'(0)x + y''(0)x^2/2! + y'''(0)x^3/3! + ...}}.`,
-      diagram: `<svg viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maclaurin polynomials P1 and P3 progressively hugging sin x around the origin">
-  <rect x="0" y="0" width="460" height="225" rx="12" fill="var(--surface-2)" />
-  <line x1="28" y1="116" x2="432" y2="116" stroke="var(--ink-2)" stroke-width="1.4" />
-  <line x1="230" y1="18" x2="230" y2="210" stroke="var(--ink-2)" stroke-width="1.4" />
-  <text x="436" y="120" font-size="11" font-weight="700" fill="var(--ink)">x</text>
-  <text x="236" y="26" font-size="11" font-weight="700" fill="var(--ink)">y</text>
-  <line x1="158" y1="202" x2="302" y2="30" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="5 4" />
-  <path d="M 102 32 C 138 148, 178 186, 230 116 C 282 46, 322 84, 358 200" fill="none" stroke="var(--accent)" stroke-width="2.1" stroke-dasharray="8 4" />
-  <path d="M 52 178 C 94 218, 148 188, 230 116 C 312 44, 366 14, 408 54" fill="none" stroke="var(--brand)" stroke-width="3" />
-  <circle cx="230" cy="116" r="4" fill="var(--ink)" />
-  <rect x="14" y="12" width="186" height="62" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2" />
-  <text x="24" y="30" font-size="11" font-weight="700" fill="var(--brand)">— True curve: y = sin x</text>
-  <text x="24" y="47" font-size="11" font-weight="700" fill="var(--bad)">--- P₁(x) = x (tangent line)</text>
-  <text x="24" y="64" font-size="11" font-weight="700" fill="var(--accent)">- - P₃(x) = x − x³/6</text>
+4. Repeat to obtain {{y'''(0)}}, {{y^((4))(0)}}, etc., and assemble {{y(x) = y(0) + y'(0)x + y''(0)x^2/2! + y'''(0)x^3/3! + ...}}.`,
+      diagram: `<svg viewBox="0 0 460 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maclaurin polynomials P1 and P3 progressively hugging sin x around the origin">
+  <rect x="0" y="0" width="460" height="246" rx="12" fill="var(--surface-2)" />
+  <line x1="28" y1="104" x2="432" y2="104" stroke="var(--ink-2)" stroke-width="1.4" />
+  <line x1="230" y1="14" x2="230" y2="194" stroke="var(--ink-2)" stroke-width="1.4" />
+  <text x="438" y="108" font-size="11" font-weight="700" fill="var(--ink)">x</text>
+  <text x="236" y="22" font-size="11" font-weight="700" fill="var(--ink)">y</text>
+  <line x1="380.8" y1="100" x2="380.8" y2="108" stroke="var(--ink-2)" stroke-width="1.4" />
+  <line x1="79.2" y1="100" x2="79.2" y2="108" stroke="var(--ink-2)" stroke-width="1.4" />
+  <text x="388.8" y="96" font-size="11" font-weight="700" fill="var(--ink-2)">π</text>
+  <text x="71.2" y="121" font-size="11" text-anchor="end" font-weight="700" fill="var(--ink-2)">−π</text>
+  <line x1="146" y1="188" x2="314" y2="20" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="5 4" />
+  <path d="M 42.8 71 C 53.2 78.5 63.6 88.5 74 98.8 C 84.4 109.1 94.8 119.8 105.2 128.7 C 115.6 137.7 126 144.7 136.4 148.6 C 146.8 152.4 157.2 153 167.6 150.3 C 178 147.5 188.4 141.3 198.8 133 C 209.2 124.8 219.6 114.4 230 104 C 240.4 93.6 250.8 83.2 261.2 75 C 271.6 66.7 282 60.5 292.4 57.7 C 302.8 55 313.2 55.6 323.6 59.4 C 334 63.3 344.4 70.3 354.8 79.3 C 365.2 88.2 375.6 98.9 386 109.2 C 396.4 119.5 406.8 129.5 417.2 137" fill="none" stroke="var(--brand)" stroke-width="3" />
+  <path d="M 82.6 19.9 C 107.2 111.1 131.8 144.4 156.3 148.7 C 180.9 153.1 205.4 128.6 230 104 C 254.6 79.4 279.1 54.9 303.7 59.3 C 328.2 63.6 352.8 96.9 377.4 188.1" fill="none" stroke="var(--accent)" stroke-width="2.1" stroke-dasharray="8 4" />
+  <circle cx="230" cy="104" r="4" fill="var(--ink)" />
+  <rect x="14" y="208" width="432" height="28" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2" />
+  <text x="24" y="226" font-size="11" font-weight="700" fill="var(--brand)">— True curve: y = sin x</text>
+  <text x="168" y="226" font-size="11" font-weight="700" fill="var(--bad)">--- P₁(x) = x (tangent)</text>
+  <text x="312" y="226" font-size="11" font-weight="700" fill="var(--accent)">- - P₃(x) = x − x³/6</text>
 </svg>`,
       diagramCaption:
         "Higher-degree Maclaurin polynomials match more derivatives at {{x = 0}}, hugging {{y = sin x}} accurately across a wider interval.",
@@ -458,14 +467,14 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
         },
       ],
       keyPoints: [
-        "Every term in a Maclaurin series is divided by {{n!}}—do not confuse {{f^(n)(0)}} with the coefficient {{f^(n)(0)/n!}}.",
+        "Every term in a Maclaurin series is divided by {{n!}}—do not confuse {{f^((n))(0)}} with the coefficient {{f^((n))(0)/n!}}.",
         "Notice {{ln(1 + x)}} and {{arctan x}} have plain denominators {{n}}, NOT {{n!}}, because they come from integrating geometric series.",
         "Parity shortcut: even functions ({{cos x}}, {{e^(-x^2)}}) have ONLY even powers; odd functions ({{sin x}}, {{arctan x}}) have ONLY odd powers.",
         "To expand {{ln(2 + x)}}, ALWAYS factor out {{2}} first: {{ln(2 + x) = ln 2 + ln(1 + x/2)}}.",
         "For ODE Maclaurin solutions, apply the Product and Chain Rules carefully when differentiating {{y}} implicitly with respect to {{x}}.",
       ],
       whyItWorks:
-        "If a smooth function equals a power series {{c_0 + c_1 x + c_2 x^2 + c_3 x^3 + ...}}, differentiating {{n}} times kills all terms below {{x^n}}, multiplies {{c_n}} by {{n(n-1)...1 = n!}}, and leaves powers of {{x}} on every higher term. Evaluating at {{x = 0}} wipes out every higher term, forcing {{c_n = f^(n)(0)/n!}} uniquely.",
+        "If a smooth function equals a power series {{c_0 + c_1 x + c_2 x^2 + c_3 x^3 + ...}}, differentiating {{n}} times kills all terms below {{x^n}}, multiplies {{c_n}} by {{n(n-1)...1 = n!}}, and leaves powers of {{x}} on every higher term. Evaluating at {{x = 0}} wipes out every higher term, forcing {{c_n = f^((n))(0)/n!}} uniquely.",
       strategies: [
         "For composite functions like {{e^(sin x)}}, expand the outer series first in terms of {{u = sin x}}, substitute {{u = x - x^3/6 + ...}}, and truncate anything beyond the target degree immediately.",
         "Maclaurin series also crack tricky HL limits (like {{(sin x - x)/x^3}} as {{x -> 0}}) in one line without repeated L'Hôpital's Rule!",
@@ -503,9 +512,9 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
         level: "SL",
       },
       {
-        front: "If {{f(x)}} is an odd function, what is the definite integral of {{f(x)}} from {{-a}} to {{a}}?",
+        front: "If {{f(x)}} is a continuous odd function, what is the definite integral of {{f(x)}} from {{-a}} to {{a}}?",
         back: "{{0}} — the signed areas on {{[-a, 0]}} and {{[0, a]}} are equal in magnitude and opposite in sign.",
-        level: "SL",
+        level: "HL",
       },
       {
         front: "State the Integration by Parts formula and the LIATE priority order for choosing {{u}}.",
@@ -519,7 +528,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       },
       {
         front: "State the volume of revolution formulas about the {{x}}-axis and about the {{y}}-axis.",
-        back: "About {{x}}-axis: {{V = pi}}∫{{_a^b y^2 dx}}. About {{y}}-axis: {{V = pi}}∫{{_c^d x^2 dy}} (using {{y}}-limits {{c, d}}).",
+        back: "About {{x}}-axis: {{V = pi ∫_a^b y^2 dx}}. About {{y}}-axis: {{V = pi ∫_c^d x^2 dy}} (using {{y}}-limits {{c, d}}).",
         level: "HL",
       },
       {
@@ -549,12 +558,12 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       },
       {
         front: "In a Maclaurin series, how is the coefficient of {{x^n}} related to the {{n}}th derivative at {{x = 0}}?",
-        back: "The coefficient of {{x^n}} is {{f^(n)(0) / n!}} — never forget to divide by {{n!}}.",
+        back: "The coefficient of {{x^n}} is {{f^((n))(0) / n!}} — never forget to divide by {{n!}}.",
         level: "HL",
       },
       {
         front: "What is the hollow washer volume formula when rotating the region between {{y = f(x)}} (outer) and {{y = g(x)}} (inner) about the {{x}}-axis?",
-        back: "{{V = pi}}∫{{_a^b ([f(x)]^2 - [g(x)]^2) dx}} — subtract the squares, NEVER square the difference!",
+        back: "{{V = pi ∫_a^b ([f(x)]^2 - [g(x)]^2) dx}} — subtract the squares, NEVER square the difference!",
         level: "HL",
       },
     ],
@@ -566,7 +575,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       "[HL] Partial fractions require a proper rational function first; use polynomial division if degree(numerator) ≥ degree(denominator).",
       "[HL] Volumes of revolution square the radius BEFORE subtracting: {{pi}}∫{{(R^2 - r^2) dx}} about {{x}}-axis, or {{pi}}∫{{x^2 dy}} about {{y}}-axis.",
       "[HL] First-order ODE toolkit: (1) separation of variables, (2) homogeneous {{y = vx}} with {{dy/dx = v + x dv/dx}}, (3) linear integrating factor {{mu(x) = e^(int P(x) dx)}} in standard form.",
-      "[HL] Maclaurin series {{sum f^(n)(0) x^n / n!}} can be combined by substitution, multiplication, differentiation, and integration, and used to construct series solutions of ODEs.",
+      "[HL] Maclaurin series {{sum f^((n))(0) x^n / n!}} can be combined by substitution, multiplication, differentiation, and integration, and used to construct series solutions of ODEs.",
       "[HL] Standard Maclaurin series for {{ln(1 + x)}} and {{(1 + x)^p}} require a leading {{1}} inside the bracket—factor out constants before expanding.",
       "Always verify answers quickly: differentiate antiderivatives, check ODE solutions against the original equation, and check Maclaurin polynomials at {{x = 0}}.",
     ],
@@ -588,12 +597,12 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       },
       {
         wrong: "The integral of {{1/sqrt(a^2 - x^2)}} is {{(1/a) arcsin(x/a) + C}}.",
-        right: "There is NO {{1/a}} factor in front of {{arcsin(x/a)}}! Only {{(1/a) arctan(x/a)}} carries the leading {{1/a}}.",
+        right: "There is NO {{1/a}} factor in front of {{arcsin(x/a)}}. Only {{(1/a) arctan(x/a)}} carries the leading {{1/a}}.",
         level: "HL",
       },
       {
         wrong: "In an integrating-factor ODE {{mu(x) y = F(x) + C}}, you can divide by {{mu(x)}} first and add {{+ C}} at the very end.",
-        right: "Adding {{+ C}} at the end gives the wrong function {{F(x)/mu(x) + C}} instead of {{(F(x) + C)/mu(x)}}! Always include {{+ C}} the moment you integrate.",
+        right: "Adding {{+ C}} at the end gives the wrong function {{F(x)/mu(x) + C}} instead of {{(F(x) + C)/mu(x)}}. Always include {{+ C}} the moment you integrate.",
         level: "HL",
       },
       {
@@ -612,7 +621,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       "Dropping the factor of {{pi}} in a volume of revolution answer, or integrating {{y}} instead of {{y^2}}.",
       "Using {{x}}-limits when integrating {{x^2 dy}} for a volume of revolution about the {{y}}-axis.",
       "Forgetting to divide through by the leading coefficient {{a(x)}} of {{dy/dx}} before finding {{P(x)}} for the integrating factor.",
-      "Computing the {{n}}th derivative {{f^(n)(0)}} correctly in an ODE Maclaurin question but forgetting to divide by {{n!}} when writing the series.",
+      "Computing the {{n}}th derivative {{f^((n))(0)}} correctly in an ODE Maclaurin question but forgetting to divide by {{n!}} when writing the series.",
       "Expanding {{(4 + x)^(1/2)}} directly with the binomial series instead of factoring out {{4^(1/2) = 2}} first to obtain {{2(1 + x/4)^(1/2)}}.",
       "Forgetting to split a kinematics velocity integral at roots of {{v(t) = 0}} when asked for **total distance** rather than displacement.",
       "Substituting {{u = g(x)}} in a definite integral but keeping the original {{x}}-limits on the {{u}}-integral.",
@@ -622,7 +631,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
         topic: "Integration by Parts",
         device: "LIATE (Logs, Inverse trig, Algebraic, Trig, Exponential)",
         explanation:
-          "Pick {{u}} from whichever family comes FIRST in LIATE, and assign the remaining factor to {{dv/dx}}. This guarantees {{du/dx}} gets simpler while {{dv}} stays integrable.",
+          "Pick {{u}} from whichever family comes FIRST in LIATE, and assign the remaining factor to {{dv/dx}}. This usually makes {{du/dx}} simpler while {{dv}} stays integrable, but it is a rule of thumb, not a guarantee.",
         level: "HL",
       },
       {
@@ -636,7 +645,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
         topic: "Volumes of Revolution",
         device: "Square First, Subtract Second, Multiply by Pi",
         explanation:
-          "Washer volume is {{pi}}∫{{(R^2 - r^2) dx}}—never {{(R - r)^2}}, and never forget the {{pi}}!",
+          "Washer volume is {{pi}}∫{{(R^2 - r^2) dx}}—never {{(R - r)^2}}, and never forget the {{pi}}.",
         level: "HL",
       },
       {
@@ -652,7 +661,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
         title: "Aerospace Rocket Nozzle Design",
         emoji: "🚀",
         detail:
-          "Engineers compute internal propellant volumes and mass centres of axisymmetric rocket nozzles using volumes of revolution {{pi}}∫{{r(x)^2 dx}}.",
+          "Engineers find the internal volume and centre of mass of axisymmetric rocket nozzles and propellant tanks using volumes of revolution {{pi}}∫{{r(x)^2 dx}}.",
       },
       {
         title: "Pharmacokinetics & IV Drip Dosing",
@@ -664,7 +673,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
         title: "Singapore MRT Braking & Distance Telemetry",
         emoji: "🚇",
         detail:
-          "Onboard train computers integrate measured accelerometer and tachometer readings {{v(t)}} to track exact stopping distance and platform alignment.",
+          "Onboard train computers integrate the speed {{v(t)}} measured by tachometers (accelerometers give {{a(t)}} as a cross-check) to track stopping distance and platform alignment.",
       },
       {
         title: "Scientific Calculators & Graphics Chips",
@@ -711,7 +720,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       {
         name: "Logarithmic Integral",
         formula: "{{int (1/x) dx = ln|x| + C}}; {{int (f'(x)/f(x)) dx = ln|f(x)| + C}}",
-        note: "IB Booklet SL 5.5 / 5.10",
+        note: "IB Booklet SL 5.10 for {{1/x}}; the {{f'(x)/f(x)}} form is not printed",
         level: "SL",
       },
       {
@@ -723,7 +732,7 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       {
         name: "Kinematics Displacement & Distance",
         formula: "Displacement {{= int v(t) dt}}; Total distance {{= int |v(t)| dt}}",
-        note: "IB Booklet SL 5.9 / 5.11",
+        note: "IB Booklet SL 5.9",
         level: "SL",
       },
       {
@@ -771,19 +780,19 @@ Even when an ODE like {{dy/dx = y^2 + x}} has no elementary closed-form solution
       {
         name: "Standard Maclaurin: {{e^x}}, {{sin x}}, {{cos x}}",
         formula: "{{e^x = 1 + x + x^2/2! + ...}}; {{sin x = x - x^3/3! + ...}}; {{cos x = 1 - x^2/2! + ...}}",
-        note: "Valid for all {{x in R}}",
+        note: "IB Booklet AHL 5.19. Valid for all real {{x}}",
         level: "HL",
       },
       {
         name: "Standard Maclaurin: {{ln(1 + x)}} & {{arctan x}}",
         formula: "{{ln(1+x) = x - x^2/2 + x^3/3 - ...}} ({{-1 < x <= 1}}); {{arctan x = x - x^3/3 + x^5/5 - ...}} ({{|x| <= 1}})",
-        note: "Plain integer denominators (no factorials!)",
+        note: "IB Booklet AHL 5.19. Plain integer denominators (no factorials!)",
         level: "HL",
       },
       {
         name: "Generalized Binomial / Maclaurin",
         formula: "{{(1 + x)^p = 1 + px + p(p-1)x^2/2! + p(p-1)(p-2)x^3/3! + ...}} ({{|x| < 1}})",
-        note: "IB Booklet AHL 1.10 / 5.19",
+        note: "IB Booklet AHL 1.10, written for {{(a + b)^n}}; not in the AHL 5.19 list",
         level: "HL",
       },
     ],

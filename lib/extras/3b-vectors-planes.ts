@@ -6,8 +6,8 @@ export const extras: TopicExtras = {
   didYouKnow: [
     "A true binary vector cross product (taking two vectors and returning a perpendicular vector of length |u||v| sin θ) exists ONLY in 3 dimensions and 7 dimensions — a deep theorem linked to normed division algebras (quaternions and octonions)!",
     "Modern GPU ray-tracers execute billions of line–plane intersection tests per second using the exact scalar substitution you practise in IB HL Topic 3B: solving (a + λb) · n = d for λ.",
-    "In commercial aviation, TCAS (Traffic Collision Avoidance System) treats aircraft as constant-velocity 3D vector lines r(t) = r₀ + t v and computes both the time of closest approach and minimum skew separation in real time.",
-    "Crystallographers label atomic lattice planes using Miller indices (h, k, l), which are literally the integer components of the plane's normal vector n — and X-ray Bragg diffraction depends directly on the parallel-plane distance formula d = 1 / |n|!",
+    "In commercial aviation, TCAS (Traffic Collision Avoidance System) assumes nearby aircraft keep a constant velocity, as in r(t) = r₀ + t v. It estimates the time of closest approach from their distance and closing speed, and warns the pilots if they are predicted to pass too close.",
+    "Crystallographers label atomic lattice planes using Miller indices (h, k, l), which in a cubic crystal are literally the integer components of the plane's normal vector n — and X-ray Bragg diffraction depends directly on the parallel-plane distance formula d = a / |n|, where a is the side of the unit cell!",
     "The cross product is NOT associative: in general, (u × v) × w ≠ u × (v × w). For example, (i × i) × j = 0, whereas i × (i × j) = i × k = −j!",
   ],
   activities: [
@@ -89,8 +89,8 @@ export const extras: TopicExtras = {
   <!-- Cycle circle centered at (130, 112), r=52 -->
   <circle cx="130" cy="112" r="52" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5,4"/>
   <!-- Clockwise arrow hints -->
-  <polygon points="169,75 162,70 164,79" fill="#2563eb"/>
-  <polygon points="169,149 175,141 166,142" fill="#2563eb"/>
+  <polygon points="170,78.4 166.8,68.8 160.4,75.2" fill="#2563eb"/>
+  <polygon points="125.5,164 134.5,159.5 134.5,168.5" fill="#2563eb"/>
   <polygon points="79,105 74,114 83,114" fill="#2563eb"/>
   <!-- Nodes i, j, k -->
   <circle cx="130" cy="60" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
@@ -105,7 +105,7 @@ export const extras: TopicExtras = {
   <text x="242" y="84" font-size="11.5" fill="#334155">i × j = k,   j × k = i,   k × i = j</text>
   <text x="242" y="114" font-size="11.5" font-weight="700" fill="#b91c1c">Reversed (anti-commutative):</text>
   <text x="242" y="134" font-size="11.5" fill="#334155">j × i = −k,  k × j = −i,  i × k = −j</text>
-  <text x="242" y="164" font-size="11.5" font-weight="700" fill="#475569">Self cross product: i × i = j × j = k × k = 0</text>
+  <text x="242" y="164" font-size="11.5" font-weight="700" fill="#475569">Self: i × i = j × j = k × k = 0</text>
 </svg>`,
       caption:
         "Follow the cycle clockwise (i → j → k → i) for positive cross products; move counter-clockwise and pick up a minus sign.",

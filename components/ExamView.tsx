@@ -7,7 +7,7 @@ import type { ExamPaper } from "@/lib/types";
 import type { AttemptState } from "@/lib/profileTypes";
 import { useStore } from "@/lib/store";
 import { EXAM_TIPS, SUBJECT } from "@/lib/subject";
-import { PaperRunner } from "./PaperRunner";
+import { PaperRunner, weightOf } from "./PaperRunner";
 
 export interface ExamViewProps {
   papers: ExamPaper[];
@@ -33,13 +33,15 @@ const attemptKey = (p: ExamPaper) => `exam:${p.id}`;
 
 function paperStatus(paper: ExamPaper, a: AttemptState | undefined): PaperStatus {
   if (!a) return { kind: "new" };
-  const total = paper.questions.length;
   if (a.completed) {
+    let total = 0;
     let score = 0;
     let toMark = 0;
     for (const q of paper.questions) {
       const r = a.results[q.id];
-      if (r) score += r.r;
+      const w = weightOf(q, true);
+      total += w;
+      if (r) score += r.r * w;
       else if (q.kind === "written") toMark++;
     }
     return { kind: "done", pct: total ? Math.round((100 * score) / total) : 0, toMark };
@@ -251,9 +253,9 @@ export function ExamView({ papers, topicTitles, practiceTopics = [] }: ExamViewP
         <>
           <ol className="grid gap-3 sm:grid-cols-3" aria-label="How it works">
             {[
-              { n: 1, title: "Choose your mock paper", text: "Select an IB exam paper below — timed to real exam pace or untimed." },
+              { n: 1, title: "Choose your mock paper", text: "Pick an IB-style mock paper below, timed or untimed. Real IB maths papers have no multiple-choice questions; these mocks include a few." },
               { n: 2, title: "Answer everything", text: "Nothing is marked as you go — jump freely between questions and flag tricky ones." },
-              { n: 3, title: "Mark & review", text: "Get instant MCQ/short scores, have extended answers AI-marked against IB markbands in review, and spot weak themes." },
+              { n: 3, title: "Mark & review", text: "Get instant MCQ/short scores, have written answers AI-marked point by point against the mark scheme in review, and spot weak themes." },
             ].map((s) => (
               <li key={s.n} className="flex gap-3 rounded-xl border border-line bg-surface-2 p-3">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-black text-brand-ink" aria-hidden>
@@ -325,7 +327,7 @@ export function ExamView({ papers, topicTitles, practiceTopics = [] }: ExamViewP
                               </div>
                               <p id={`${headingId}-timer-desc`} className="mt-0.5 text-sm text-ink-2">
                                 {open.minutesLeft === null
-                                  ? `${paper.minutes} minutes on the clock, like the real thing. The clock keeps running if you leave, and the paper is marked automatically when time is up.`
+                                  ? `${paper.minutes} minutes on the clock. The clock keeps running if you leave, and the paper is marked automatically when time is up.`
                                   : open.minutesLeft >= 1
                                     ? `About ${open.minutesLeft} minute${open.minutesLeft === 1 ? "" : "s"} left on this attempt's clock. The paper is marked automatically when time is up.`
                                     : "This attempt’s clock has already run out, so carry on without it — or choose Start over for a fresh timed sitting."}
@@ -334,7 +336,7 @@ export function ExamView({ papers, topicTitles, practiceTopics = [] }: ExamViewP
                             <Switch checked={useTimer && timerAvailable} onChange={setUseTimer} disabled={!timerAvailable} labelledBy={`${headingId}-timer`} describedBy={`${headingId}-timer-desc`} />
                           </div>
                           <ul className="mt-3 list-disc space-y-0.5 pl-5 text-sm text-ink-2">
-                            <li>{paper.calculator ? "Calculator and official IB reference/data booklet allowed. Have scrap paper ready." : "Non-calculator paper — have scrap paper and a pencil ready."}</li>
+                            <li>{paper.calculator ? "You need your graphic display calculator, and the IB formula booklet is allowed. Have scrap paper ready." : "No calculator, but the IB formula booklet is allowed. Have scrap paper and a pencil ready."}</li>
                             <li>MCQ and short answers are marked when you press “Finish & mark”. Written answers are AI-marked against the mark scheme when you review them.</li>
                           </ul>
                           <div className="mt-4 flex flex-wrap gap-2">

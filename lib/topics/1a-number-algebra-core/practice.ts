@@ -470,7 +470,7 @@ export const practice: TopicPractice = {
               keywords: ["(2r + 1)(r - 1)", "(2r+1)(r-1)"],
             },
             {
-              point: "Reject {{r = 1}} to deduce {{r = -1/2}} and note {{|r| < 1}}.",
+              point: "Reject {{r = 1}} (given {{r != 1}}) to deduce {{r = -1/2}}.",
               keywords: ["r = -1/2", "-1/2"],
             },
             {
@@ -588,7 +588,7 @@ export const practice: TopicPractice = {
           guideRef: "partial-fractions-hl",
           marks: 6,
           question:
-            "[HL] Consider the improper rational function {{f(x) = (2x^3 - 3x^2 - 2x + 9) / (x^2 - x - 2)}}.\n(a) Express {{f(x)}} in the form {{px + q + A/(x - 2) + B/(x + 1)}}, finding exact values for {{p, q, A, B}}.\n(b) Verify your decomposition numerically at {{x = 0}}.",
+            "[Beyond HL syllabus] Consider the improper rational function {{f(x) = (2x^3 - 3x^2 - 2x + 9) / (x^2 - x - 2)}}.\n(a) Express {{f(x)}} in the form {{px + q + A/(x - 2) + B/(x + 1)}}, finding exact values for {{p, q, A, B}}.\n(b) Verify your decomposition numerically at {{x = 0}}.",
           hints: [
             "Perform polynomial long division of {{2x^3 - 3x^2 - 2x + 9}} by {{x^2 - x - 2}} first.",
             "Factorise {{x^2 - x - 2 = (x - 2)(x + 1)}} and decompose the proper remainder into partial fractions.",
@@ -654,7 +654,7 @@ export const practice: TopicPractice = {
           commandTerm: "Solve",
           guideRef: "exponents-logarithms-proof",
           question: "Solve {{3^x = 20}} for {{x}}, giving your answer correct to {{3}} significant figures.",
-          answer: { type: "number", value: 2.73, tolerance: 0.01 },
+          answer: { type: "number", value: 2.73, tolerance: 0.005 },
           hints: [
             "Take natural logarithms of both sides: {{x = ln(20) / ln(3)}}.",
             "Evaluate on your GDC and round to 3 significant figures.",
@@ -694,7 +694,7 @@ export const practice: TopicPractice = {
           answer: {
             type: "number",
             value: 3.98e-4,
-            tolerance: 2e-6,
+            tolerance: 5e-7,
             standardForm: true,
             display: "{{3.98 * 10^(-4)}}",
           },
@@ -715,13 +715,13 @@ export const practice: TopicPractice = {
           commandTerm: "Solve",
           guideRef: "exponents-logarithms-proof",
           question: "Using your GDC, solve {{e^x = 5 - 2x}} for {{x ∈ ℝ}}, giving your answer correct to {{3}} significant figures.",
-          answer: { type: "number", value: 1.06, tolerance: 0.01 },
+          answer: { type: "number", value: 1.06, tolerance: 0.005 },
           hints: [
             "Graph {{y_1 = e^x}} and {{y_2 = 5 - 2x}} on your TI-Nspire CX.",
             "Use `Analyze Graph → Intersection` to locate the unique crossing point.",
           ],
           solution: [
-            "Graphing {{y = e^x}} (strictly increasing) and {{y = 5 - 2x}} (strictly decreasing) reveals a unique intersection at {{x ≈ 1.0587…}}.",
+            "Graphing {{y = e^x}} (strictly increasing) and {{y = 5 - 2x}} (strictly decreasing) reveals a unique intersection at {{x ≈ 1.0587}}.",
             "Rounding to {{3}} significant figures gives {{x = 1.06}}.",
           ],
         },
@@ -809,7 +809,7 @@ export const practice: TopicPractice = {
           commandTerm: "Find",
           guideRef: "partial-fractions-hl",
           question:
-            "[HL] Find the constants {{A, B, C}} (enter in the order {{A, B, C}}) such that {{(4x^2 - 3x + 5)/((x + 2)(x - 1)^2) ≡ A/(x + 2) + B/(x - 1) + C/(x - 1)^2}}.",
+            "[Beyond HL syllabus] Find the constants {{A, B, C}} (enter in the order {{A, B, C}}) such that {{(4x^2 - 3x + 5)/((x + 2)(x - 1)^2) ≡ A/(x + 2) + B/(x - 1) + C/(x - 1)^2}}.",
           answer: { type: "list", values: [3, 1, 2], ordered: true },
           hints: [
             "Clear denominators: {{4x^2 - 3x + 5 ≡ A(x - 1)^2 + B(x + 2)(x - 1) + C(x + 2)}}.",
@@ -1029,7 +1029,7 @@ export const practice: TopicPractice = {
           guideRef: "partial-fractions-hl",
           marks: 6,
           question:
-            "[HL] (a) Express {{(5x^2 - 5x + 10) / ((x - 2)(x^2 + 1))}} in partial fractions of the form {{A/(x - 2) + (Bx + C)/(x^2 + 1)}}.\n(b) Verify your result at {{x = 1}}, and briefly explain why {{x^2 + 1}} cannot be factorised further over {{ℝ}}.",
+            "[Beyond HL syllabus] (a) Express {{(5x^2 - 5x + 10) / ((x - 2)(x^2 + 1))}} in partial fractions of the form {{A/(x - 2) + (Bx + C)/(x^2 + 1)}}.\n(b) Verify your result at {{x = 1}}, and briefly explain why {{x^2 + 1}} cannot be factorised further over {{ℝ}}.",
           hints: [
             "Clear denominators to write {{5x^2 - 5x + 10 ≡ A(x^2 + 1) + (Bx + C)(x - 2)}}.",
             "Substitute {{x = 2}} for {{A}}, equate {{x^2}} coefficients for {{B}}, and set {{x = 0}} for {{C}}.",
@@ -1196,15 +1196,15 @@ export const practice: TopicPractice = {
       commandTerm: "Calculate",
       guideRef: "binomial-counting-hl",
       question:
-        "[HL] Calculate how many {{5}}-digit even integers strictly greater than {{50000}} can be formed from the digits {{{1, 3, 4, 5, 7, 8}}} with no repeated digits.",
+        "[HL] Calculate how many {{5}}-digit even integers strictly greater than {{50000}} can be formed from the digits {1, 3, 4, 5, 7, 8} with no repeated digits.",
       answer: { type: "number", value: 120 },
       hints: [
         "Split into two disjoint cases based on the units (last) digit: either {{4}} or {{8}}.",
         "Notice why {{8}} must be split off: using {{8}} as the last digit reduces the choices for the first digit ({{5, 7, 8}}) from {{3}} to {{2}}!",
       ],
       solution: [
-        "Case 1 (last digit is {{4}}): first digit from {{{5, 7, 8}}} ({{3}} ways), middle {{3}} digits from remaining {{4}} ({{4P3 = 24}} ways) → {{3 * 24 = 72}}.",
-        "Case 2 (last digit is {{8}}): first digit from {{{5, 7}}} ({{2}} ways), middle {{3}} digits from remaining {{4}} ({{4P3 = 24}} ways) → {{2 * 24 = 48}}.",
+        "Case 1 (last digit is {{4}}): first digit from {5, 7, 8} ({{3}} ways), middle {{3}} digits from remaining {{4}} ({{4P3 = 24}} ways) → {{3 * 24 = 72}}.",
+        "Case 2 (last digit is {{8}}): first digit from {5, 7} ({{2}} ways), middle {{3}} digits from remaining {{4}} ({{4P3 = 24}} ways) → {{2 * 24 = 48}}.",
         "Total: {{72 + 48 = 120}}.",
       ],
     },
@@ -1227,12 +1227,12 @@ export const practice: TopicPractice = {
         "(a) Joining the midpoints of a square of side {{s}} creates corner right-angled triangles with legs {{s/2}} and {{s/2}}. By Pythagoras, the next side length is {{sqrt((s/2)^2 + (s/2)^2) = sqrt(s^2/2) = s / sqrt(2)}}. Hence the side lengths form a geometric sequence with common ratio {{r = 1 / sqrt(2)}} (satisfying {{|r| < 1}}).\n(b) The perimeters have {{P_1 = 4(12) = 48}} cm and {{r = 1/sqrt(2)}}. Thus {{P_∞ = 48 / (1 - 1/sqrt(2)) = 48 sqrt(2) / (sqrt(2) - 1) = 48 sqrt(2)(sqrt(2) + 1)}}, giving {{96 + 48 sqrt(2)}} as the exact total perimeter.\n(c) The areas have {{A_1 = 12^2 = 144}} cm² and common ratio {{(1/sqrt(2))^2 = 1/2}}. Thus {{A_∞ = 144 / (1 - 1/2) = 288}} cm².",
       markScheme: [
         {
-          point: "Apply Pythagoras to half-sides {{s/2}} and {{s/2}} to derive {{s / sqrt(2)}}.",
+          point: "Apply Pythagoras to the two half-sides: {{(s/2)^2 + (s/2)^2}}.",
           keywords: ["(s/2)^2", "pythagoras", "sqrt(s^2/2)"],
         },
         {
-          point: "Justify geometric convergence via {{|r| < 1}}.",
-          keywords: ["|r| < 1", "converges"],
+          point: "Show that the next side is {{s / sqrt(2)}}, so every side is {{1/sqrt(2)}} times the one before (geometric).",
+          keywords: ["s / sqrt(2)","s/sqrt(2)","s / √2","s/√2"],
         },
         {
           point: "Set up the infinite perimeter sum {{48 / (1 - 1/sqrt(2))}}.",
@@ -1465,7 +1465,7 @@ export const practice: TopicPractice = {
       guideRef: "partial-fractions-hl",
       marks: 8,
       question:
-        "[HL] Consider {{g(x) = (2 - 6x + 10x^2) / ((1 + x)(1 - 2x)^2)}}.\n(a) Express {{g(x)}} in partial fractions of the form {{A/(1 + x) + B/(1 - 2x) + C/(1 - 2x)^2}}.\n(b) Hence expand {{g(x)}} in ascending powers of {{x}} up to and including the {{x^2}} term, showing that the linear {{x}} term vanishes, and state the exact range of validity.",
+        "[Beyond HL syllabus] Consider {{g(x) = (2 - 6x + 10x^2) / ((1 + x)(1 - 2x)^2)}}.\n(a) Express {{g(x)}} in partial fractions of the form {{A/(1 + x) + B/(1 - 2x) + C/(1 - 2x)^2}}.\n(b) Hence expand {{g(x)}} in ascending powers of {{x}} up to and including the {{x^2}} term, showing that the linear {{x}} term vanishes, and state the exact range of validity.",
       hints: [
         "Clear denominators: {{2 - 6x + 10x^2 ≡ A(1 - 2x)^2 + B(1 + x)(1 - 2x) + C(1 + x)}}.",
         "Substitute {{x = -1}} for {{A}}, {{x = 1/2}} for {{C}}, and equate {{x^2}} coefficients for {{B}}.",

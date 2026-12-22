@@ -59,7 +59,7 @@ const SVG_LOGS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" 
   <text x="174" y="174" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e">(1, 0)</text>
   <text x="198" y="48" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2563eb">y = aˣ (a &gt; 1)</text>
   <text x="206" y="142" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e">y = logₐ(x)</text>
-  <text x="148" y="206" font-family="system-ui, sans-serif" font-size="10" fill="#dc2626">Asymptote x = 0</text>
+  <text x="158" y="206" font-family="system-ui, sans-serif" font-size="10" fill="#dc2626">Asymptote x = 0</text>
   <rect x="316" y="26" width="222" height="188" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="427" y="50" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">Core Inverse Equivalence</text>
   <rect x="334" y="64" width="186" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
@@ -67,8 +67,8 @@ const SVG_LOGS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" 
   <text x="334" y="122" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Domain guards (always check!):</text>
   <text x="334" y="142" font-family="system-ui, sans-serif" font-size="11.5" fill="#0f766e">• Base a &gt; 0 and a ≠ 1</text>
   <text x="334" y="162" font-family="system-ui, sans-serif" font-size="11.5" fill="#0f766e">• Argument b &gt; 0 strictly</text>
-  <text x="334" y="182" font-family="system-ui, sans-serif" font-size="11.5" fill="#7c3aed">• Change of base: logₐ(b) = ln b / ln a</text>
-  <text x="334" y="202" font-family="system-ui, sans-serif" font-size="11.5" fill="#dc2626">• Reject extraneous roots ≤ 0</text>
+  <text x="334" y="182" font-family="system-ui, sans-serif" font-size="10.5" fill="#7c3aed">• Change of base: logₐ(b) = ln b / ln a</text>
+  <text x="334" y="202" font-family="system-ui, sans-serif" font-size="11.5" fill="#dc2626">• Reject x if any argument ≤ 0</text>
 </svg>`;
 
 const SVG_BINOMIAL = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 225" role="img" aria-label="Pascal's triangle showing Pascal's identity and symmetry of binomial coefficients">
@@ -117,15 +117,15 @@ const SVG_BINOMIAL = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 2
   <text x="308" y="96" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Tᵣ₊₁ = C(n, r) · aⁿ⁻ʳ · bʳ</text>
   <line x1="308" y1="112" x2="524" y2="112" stroke="#e2e8f0" stroke-width="1"/>
   <text x="308" y="132" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed">[HL]: q ∈ ℚ ∖ ℕ (infinite series)</text>
-  <text x="308" y="152" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">(1 + x)ᑫ = 1 + qx + q(q−1)x²/2! + …</text>
-  <text x="308" y="172" font-family="system-ui, sans-serif" font-size="11.5" fill="#dc2626">Converges strictly for |x| &lt; 1</text>
-  <text x="308" y="192" font-family="system-ui, sans-serif" font-size="11" fill="#0f766e">Factor out aᑫ first for (a + bx)ᑫ!</text>
+  <text x="308" y="152" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">(1 + x)<tspan dy="-4" font-size="8.5">q</tspan><tspan dy="4"> = 1 + qx + q(q−1)x²/2! + …</tspan></text>
+  <text x="308" y="172" font-family="system-ui, sans-serif" font-size="11.5" fill="#dc2626">Valid for |x| &lt; 1</text>
+  <text x="308" y="192" font-family="system-ui, sans-serif" font-size="11" fill="#0f766e">Factor out a<tspan dy="-4" font-size="8.5">q</tspan><tspan dy="4"> first for (a + bx)</tspan><tspan dy="-4" font-size="8.5">q</tspan><tspan dy="4">.</tspan></text>
 </svg>`;
 
 const SVG_PARTIAL = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-label="Decision flowchart for HL partial fractions decomposition templates">
   <rect width="560" height="220" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
   <text x="280" y="24" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">[HL] Partial Fractions Template Decision Map</text>
-  <rect x="148" y="36" width="264" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="112" y="36" width="336" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
   <text x="280" y="57" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400e">Step 0: Check deg(num) &lt; deg(den) — divide first if not!</text>
   <line x1="280" y1="70" x2="280" y2="86" stroke="#64748b" stroke-width="1.5"/>
   <line x1="94" y1="86" x2="466" y2="86" stroke="#64748b" stroke-width="1.5"/>
@@ -158,7 +158,7 @@ export const guide: TopicGuide = {
   summary:
     "Master arithmetic and geometric sequences, sigma notation, infinite geometric convergence, rational exponents, logarithm laws, algebraic deductive proof, binomial expansions, [HL] counting principles, [HL] generalised rational binomials, and [HL] partial fractions.",
   intro:
-    "Topic 1A forms the algebraic backbone of IB Diploma Mathematics: Analysis & Approaches. Everything you do later in calculus, differential equations, and Maclaurin series relies on fluent manipulation of sums, powers, logarithms, binomial coefficients, and partial fractions.\n\n> **FA2029 Alignment Note:** Financial compound-interest, depreciation, and TVM solver applications were removed from the IB Maths AA FA2029 subject brief. Focus your revision cleanly on pure algebraic sequences, convergent series, scientific contexts, exact non-GDC Paper 1 skills, and TI-Nspire CX Paper 2 equation solving.",
+    "Topic 1A forms the algebraic backbone of IB Diploma Mathematics: Analysis & Approaches. Everything you do later in calculus, differential equations, and Maclaurin series relies on fluent manipulation of sums, powers, logarithms, binomial coefficients, and partial fractions.\n\n> **FA2029 Alignment Note:** Financial compound-interest, depreciation, and TVM solver applications were removed from the IB Maths AA FA2029 subject brief. If your exams are in 2029 or later, focus on pure algebraic sequences, convergent series, scientific contexts, exact non-GDC Paper 1 skills and TI-Nspire CX Paper 2 equation solving. **If you sit exams in 2027 or 2028, the current guide still applies: compound interest and depreciation (SL 1.4) can be examined, so revise them too.**",
   guide: [
     {
       id: "sequences-series-sigma",
@@ -172,7 +172,7 @@ export const guide: TopicGuide = {
       },
       body: `### 1. Standard Form (Scientific Notation)
 Every positive real number can be written uniquely in **standard form** as {{a * 10^k}}, where **{{1 <= a < 10}}** and **{{k ∈ ℤ}}**.
-- Multiplying or dividing in standard form uses index laws: {{(a * 10^m)(b * 10^n) = (ab) * 10^(m+n)}} — always re-normalise if {{ab >= 10}} or {{ab < 1}}.
+- Multiplying or dividing in standard form uses index laws: {{(a * 10^m)(b * 10^n) = (ab) * 10^(m+n)}} — always re-normalise if the number in front comes out {{>= 10}} (products) or {{< 1}} (quotients).
 - On the **TI-Nspire CX**, calculator display \`4.2E-5\` MUST be written in exam papers as **{{4.2 * 10^(-5)}}**, never as \`4.2E-5\`.
 
 ### 2. Arithmetic Sequences & Series (Constant Difference {{d}})
@@ -185,11 +185,11 @@ An **arithmetic sequence** changes by adding a constant common difference {{d = 
 A **geometric sequence** changes by multiplying by a constant non-zero common ratio {{r = u_(n+1) / u_n}}:
 - **General term:** {{u_n = u_1 r^(n-1)}}
 - **Finite sum ({{r != 1}}):** {{S_n = u_1(r^n - 1)/(r - 1) = u_1(1 - r^n)/(1 - r)}}
-- **Three consecutive non-zero terms {{a, b, c}}** are geometric if and only if **{{b^2 = ac}}** (beware: solving for {{r}} from {{r^2 = k}} gives TWO possible values, {{±sqrt(k)}}!).
+- **Three consecutive non-zero terms {{a, b, c}}** are geometric if and only if **{{b^2 = ac}}** (beware: solving for {{r}} from {{r^2 = k}} gives TWO possible values, {{±sqrt(k)}}).
 
 ### 4. Sigma Notation & Recovery of {{u_n}} from {{S_n}}
 The sum {{∑_(k=m)^n f(k)}} adds {{f(k)}} for every integer from {{k = m}} to {{k = n}}.
-- **Term count trap:** From {{k = m}} to {{k = n}}, there are **{{n - m + 1}}** terms, NOT {{n - m}}!
+- **Term count trap:** From {{k = m}} to {{k = n}}, there are **{{n - m + 1}}** terms, NOT {{n - m}}.
 - **Universal recovery identity** (true for *any* sequence, not only arithmetic or geometric):
     {{u_1 = S_1}}   and   {{u_n = S_n - S_(n-1)}}  for {{n >= 2}}
 
@@ -268,7 +268,7 @@ If {{|r| >= 1}} (with {{u_1 != 0}}), the partial sums do not settle to a finite 
         "In a bouncing-ball problem, remember the initial drop happens ONCE while every rebound travels BOTH up and down!",
       ],
       thinkDeeper:
-        "Can a sequence be simultaneously arithmetic AND geometric? Solve {{2b = a + c}} together with {{b^2 = ac}} to discover that {{(a - c)^2 = 0}}, forcing every constant sequence ({{d = 0, r = 1}}) — and nothing else!",
+        "Can a sequence be simultaneously arithmetic AND geometric? Solve {{2b = a + c}} together with {{b^2 = ac}} to discover that {{(a - c)^2 = 0}}, so the only sequences that are both are constant and non-zero ({{d = 0, r = 1}}).",
     },
     {
       id: "exponents-logarithms-proof",
@@ -282,7 +282,7 @@ If {{|r| >= 1}} (with {{u_1 != 0}}), the partial sums do not settle to a finite 
       },
       body: `### 1. Integer & Rational Exponents
 For {{a > 0}} and rational indices {{p/q}} ({{p ∈ ℤ, q ∈ ℤ^+}}):
-- {{a^0 = 1}},   {{a^(-n) = 1 / a^n}},   {{a^(p/q) = (a^(1/q))^p = (root_q(a))^p}}
+- {{a^0 = 1}},   {{a^(-n) = 1 / a^n}},   {{a^(p/q) = (a^(1/q))^p}} (the {{q}}th root of {{a}}, raised to the power {{p}})
 - Always take the **root first** when evaluating by hand: {{27^(2/3) = (cbrt(27))^2 = 3^2 = 9}}.
 - Never distribute powers across sums: {{(a + b)^(1/2) != a^(1/2) + b^(1/2)}}.
 
@@ -309,7 +309,7 @@ Special bases: **common logarithm** {{log(x) = log_10(x)}} and **natural logarit
 
 ### 4. Simple Deductive Algebraic Proofs
 In an IB **"Show that"** or **"Prove that"** question:
-- **Start strictly from ONE side** (usually the more complicated LHS) and transform it step-by-step until it equals the RHS — NEVER assume the statement is already true and manipulate both sides simultaneously!
+- **For an identity (LHS = RHS), start from ONE side** (usually the more complicated one) and transform it step by step until it equals the other. For any other result, work forwards from the given facts or from something known to be true. NEVER assume the statement is already true and manipulate both sides simultaneously!
 - For **number-theory parity / divisibility proofs**, define integer variables explicitly (e.g. "Let {{n ∈ ℤ}}; then an odd integer is {{2n + 1}}"), expand carefully, and **factor out the target divisor** to conclude cleanly.`,
       diagram: SVG_LOGS,
       diagramCaption:
@@ -368,7 +368,7 @@ In an IB **"Show that"** or **"Prove that"** question:
         "Every logarithmic law flows directly from index laws via the equivalence {{a^y = x ⇔ y = log_a(x)}}.",
         "Change of base {{log_a(b) = ln(b)/ln(a)}} also yields the useful reciprocal identity {{log_a(b) = 1 / log_b(a)}}.",
         "Always reject solutions that make ANY original logarithm argument {{<= 0}} or any exponential substitution {{a^x <= 0}}.",
-        "In deductive proofs, work strictly one-sided (LHS → RHS) or factor explicitly after defining integer variables like {{n ∈ ℤ}}; testing numerical examples NEVER constitutes a proof.",
+        "In deductive proofs, work forwards from known facts: LHS → RHS for an identity, or integer variables like {{n ∈ ℤ}} for divisibility. Testing numerical examples NEVER proves a general statement.",
       ],
       whyItWorks:
         "Let {{p = log_a(x)}} and {{q = log_a(y)}}, so {{x = a^p}} and {{y = a^q}}. Then {{xy = a^p * a^q = a^(p+q)}}, which by definition says {{log_a(xy) = p + q = log_a(x) + log_a(y)}}. Similarly, writing {{b = a^c}} gives {{log_d(b) = c log_d(a)}}, dividing immediately into the change-of-base formula {{c = log_d(b) / log_d(a)}}.",
@@ -378,7 +378,7 @@ In an IB **"Show that"** or **"Prove that"** question:
         "To eliminate a stubborn denominator in an exponential equation like {{e^x - 6e^(-x) = 1}}, multiply every term by {{e^x}} to reveal a quadratic in {{e^x}}.",
       ],
       thinkDeeper:
-        "Can we prove {{log_2(3)}} is irrational with a 3-line deductive argument? Suppose {{log_2(3) = p/q}} with positive integers {{p, q}}. Then {{2^p = 3^q}} — impossible because the left side is even while the right side is odd!",
+        "Can we prove {{log_2(3)}} is irrational in three lines, using proof by contradiction (an HL method)? Suppose {{log_2(3) = p/q}} with positive integers {{p, q}}. Then {{2^p = 3^q}} — impossible because the left side is even while the right side is odd!",
     },
     {
       id: "binomial-counting-hl",
@@ -388,7 +388,7 @@ In an IB **"Show that"** or **"Prove that"** question:
         problem:
           "Expand {{(a + b)^5}} by multiplying five brackets {{(a + b)(a + b)(a + b)(a + b)(a + b)}}. To form an {{a^3 b^2}} term, how many different ways can you pick {{b}} from 2 of the 5 brackets and {{a}} from the remaining 3?",
         idea:
-          "Choosing 2 brackets out of 5 to contribute {{b}} is literally the combination count {{5C2 = 10}}! That single combinatorial insight unifies Pascal's triangle, the Binomial Theorem for natural {{n}}, and HL counting principles.",
+          "Choosing 2 brackets out of 5 to contribute {{b}} is literally the combination count {{5C2 = 10}}. That single combinatorial insight unifies Pascal's triangle, the Binomial Theorem for natural {{n}}, and HL counting principles.",
       },
       body: `### 1. Binomial Coefficients & Pascal's Triangle (SL)
 For integers {{0 <= r <= n}}:
@@ -399,7 +399,7 @@ For integers {{0 <= r <= n}}:
     {{(a + b)^n = ∑_(r=0)^n nCr * a^(n-r) * b^r}}
 - There are **{{n + 1}}** terms in total.
 - **General term (the {{(r+1)}}th term):** {{T_(r+1) = nCr * a^(n-r) * b^r}}.
-- **Term independent of {{x}} (constant term):** Combine all powers of {{x}} in {{T_(r+1)}} and set the net exponent of {{x}} equal to {{0}} to find {{r}} (must be an integer with {{0 <= r <= n}}!).
+- **Term independent of {{x}} (constant term):** Combine all powers of {{x}} in {{T_(r+1)}} and set the net exponent of {{x}} equal to {{0}} to find {{r}} (must be an integer with {{0 <= r <= n}}).
 - Keep negative signs **inside** the brackets of {{b}}: in {{(2x - 3)^5}}, use {{b = -3}}, so every odd {{r}} carries a minus sign.
 
 ### 3. [HL] Counting Principles: Permutations & Combinations
@@ -412,12 +412,12 @@ For integers {{0 <= r <= n}}:
   1. **Together (Block method):** Glue the required items into one super-item, arrange all items/blocks, then multiply by internal permutations of the block.
   2. **Never together (Complement or Gap method):** For *two* objects, subtract "together" from total: {{Total - Together}}. For *three or more* objects that must all be separated, use the **Gap method** (place the other objects first, then slot the restricted ones into the gaps — complement fails for ≥3 objects because it only prevents ALL 3 being adjacent!).
   3. **"At least one" restrictions:** Almost always faster via **complementary counting**: {{Total - (None)}}.
-  4. **Indistinguishable objects:** Arranging {{n}} objects with identical repeats {{p, q, …}} gives {{n! / (p! q! …)}}.
+  4. **Indistinguishable objects (beyond the syllabus: the IB guide says these are not required):** Arranging {{n}} objects with identical repeats {{p, q, …}} gives {{n! / (p! q! …)}}.
 
 ### 4. [HL] Generalised Binomial Expansion for {{q ∈ ℚ}}
 When the exponent {{q}} is negative or fractional (not a positive integer), the expansion **never terminates**:
     {{(1 + x)^q = 1 + qx + (q(q - 1)/2!) x^2 + (q(q - 1)(q - 2)/3!) x^3 + …}}
-- **Strict validity condition:** Converges if and only if **{{|x| < 1}}**.
+- **Validity condition:** valid for **{{|x| < 1}}**. The formula booklet doesn't print this condition, so learn it.
 - **Crucial first step for {{(a + bx)^q}}:** Always factor out {{a^q}} FIRST so the leading term inside the bracket is **{{1}}**:
     {{(a + bx)^q = a^q (1 + (b/a)x)^q}},   valid for **{{|(b/a)x| < 1 ⇔ |x| < |a/b|}}**.`,
       diagram: SVG_BINOMIAL,
@@ -481,7 +481,7 @@ When the exponent {{q}} is negative or fractional (not a positive integer), the 
         "[HL] Before applying the generalised binomial formula to {{(a + bx)^q}}, ALWAYS factor out {{a^q}} to get {{a^q(1 + (b/a)x)^q}} and check {{|(b/a)x| < 1}}.",
       ],
       whyItWorks:
-        "Why does {{nCr = nPr / r!}}? Forming an ordered list of {{r}} distinct objects can be split into two steps: first choose the unordered set of {{r}} objects ({{nCr}} ways), then arrange those {{r}} chosen objects ({{r!}} ways). Dividing out the {{r!}} internal permutations removes overcounting. For rational {{q}}, the coefficients {{q(q-1)…(q-r+1)/r!}} are precisely the Maclaurin derivatives {{f^(r)(0)/r!}} of {{(1 + x)^q}}, which you will meet again in Topic 5B!",
+        "Why does {{nCr = nPr / r!}}? Forming an ordered list of {{r}} distinct objects can be split into two steps: first choose the unordered set of {{r}} objects ({{nCr}} ways), then arrange those {{r}} chosen objects ({{r!}} ways). Dividing out the {{r!}} internal permutations removes overcounting. For rational {{q}}, the coefficients {{(q(q-1)…(q-r+1))/r!}} are precisely the Maclaurin coefficients {{f^((r))(0)/r!}} of {{(1 + x)^q}}, which you will meet again in Topic 5B!",
       strategies: [
         "When multiplying a short polynomial by a binomial expansion, e.g. {{(1 - 2x)(2 + x)^5}}, expand ONLY the powers of {{x}} you actually need to hit the target power!",
         "If an HL counting problem uses the words 'at least' or 'at most', compare the number of direct cases against the complement and pick whichever has fewer cases.",
@@ -506,7 +506,9 @@ A rational function {{P(x) / Q(x)}} is **proper** if **{{deg(P) < deg(Q)}}**.
     {{P(x) / Q(x) = Quotient(x) + Remainder(x) / Q(x)}}
   before decomposing the proper remainder!
 
-### 2. The Three IB HL Partial Fraction Templates
+### 2. Three Partial Fraction Templates (the IB HL syllabus needs only the first)
+The current IB guide (AHL 1.11) asks for at most **two distinct linear factors**, with the numerator's degree lower than the denominator's. Dividing first, repeated factors and irreducible quadratics are **beyond the syllabus**: good stretch, but not needed for the exams.
+
 Once {{P(x)/Q(x)}} is proper and {{Q(x)}} is completely factorised over {{ℝ}}:
 
 | Denominator Factor Structure | Partial Fractions Template | Key Method |
@@ -527,7 +529,7 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
 - **Link to Topic 5B:** Split {{f(x)}} so each piece integrates cleanly to {{ln|ax + b|}}, {{(x - b)^(-1)}}, or {{arctan(x/c)}}.`,
       diagram: SVG_PARTIAL,
       diagramCaption:
-        "Decision workflow for HL partial fractions: check properness first, then match the factorised denominator to its exact numerator template.",
+        "Decision workflow for HL partial fractions: check properness first, then match the factorised denominator to its exact numerator template. Only the left-hand case (distinct linear factors) is in the IB guide; the other two are beyond the syllabus.",
       workedExamples: [
         {
           title: "[HL] Distinct Linear Factors",
@@ -549,7 +551,7 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
           },
         },
         {
-          title: "[HL] Repeated Linear Factor",
+          title: "[Beyond HL syllabus] Repeated Linear Factor",
           problem: "Decompose {{(3x^2 - x + 4) / ((x + 1)(x - 1)^2)}} into partial fractions.",
           steps: [
             "Check properness: degree {{2 < 3}} — proper.",
@@ -562,7 +564,7 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
           answer: "{{2/(x + 1) + 1/(x - 1) + 3/(x - 1)^2}}.",
         },
         {
-          title: "[HL] Irreducible Quadratic Factor",
+          title: "[Beyond HL syllabus] Irreducible Quadratic Factor",
           problem: "Express {{(4x^2 - 3x + 8) / ((x - 1)(x^2 + 2))}} in partial fractions.",
           steps: [
             "Check {{x^2 + 2}}: discriminant {{0^2 - 4(1)(2) = -8 < 0}}, so it is irreducible over {{ℝ}}.",
@@ -578,8 +580,8 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
       ],
       keyPoints: [
         "ALWAYS check {{deg(numerator) < deg(denominator)}} first; if equal or larger, divide out a polynomial quotient before decomposing.",
-        "A repeated linear factor {{(ax + b)^2}} needs TWO terms: {{B/(ax + b) + C/(ax + b)^2}} (omitting the single power is the #1 HL error!).",
-        "An irreducible quadratic factor {{ax^2 + bx + c}} (with {{b^2 - 4ac < 0}}) ALWAYS requires a linear numerator {{Bx + C}}.",
+        "Beyond the syllabus: a repeated linear factor {{(ax + b)^2}} needs TWO terms: {{B/(ax + b) + C/(ax + b)^2}} (don't leave out the single power!).",
+        "Beyond the syllabus: an irreducible quadratic factor {{ax^2 + bx + c}} (with {{b^2 - 4ac < 0}}) ALWAYS requires a linear numerator {{Bx + C}}.",
         "When combining partial fractions with HL binomial expansions, the overall interval of validity is the INTERSECTION (narrower range) of the individual expansions.",
       ],
       whyItWorks:
@@ -666,12 +668,12 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
         level: "HL",
       },
       {
-        front: "[HL] State the partial fractions template for a repeated linear denominator {{(x - a)(x - b)^2}}.",
+        front: "[Beyond HL syllabus] State the partial fractions template for a repeated linear denominator {{(x - a)(x - b)^2}}.",
         back: "{{A/(x - a) + B/(x - b) + C/(x - b)^2}} (assuming the rational expression is proper).",
         level: "HL",
       },
       {
-        front: "[HL] State the partial fractions template for an irreducible quadratic factor {{(x - a)(x^2 + c)}} ({{c > 0}}).",
+        front: "[Beyond HL syllabus] State the partial fractions template for an irreducible quadratic factor {{(x - a)(x^2 + c)}} ({{c > 0}}).",
         back: "{{A/(x - a) + (Bx + C)/(x^2 + c)}} — the irreducible quadratic ALWAYS needs a linear numerator {{Bx + C}}.",
         level: "HL",
       },
@@ -682,11 +684,11 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
       "Use {{u_n = S_n - S_(n-1)}} ({{n >= 2}}) and {{u_1 = S_1}} whenever a problem defines a series via a formula for {{S_n}}.",
       "Convert seamlessly between {{a^y = x}} and {{y = log_a(x)}}, and check domain restrictions ({{argument > 0}}) on every logarithmic equation.",
       "Change bases cleanly using {{log_a(x) = ln(x)/ln(a)}} — especially {{log_(a^k)(x) = (1/k) log_a(x)}}.",
-      "Never assume the result in a 'Show that' or deductive proof; define integer variables ({{n ∈ ℤ}}) and work strictly one-sided.",
+      "Never assume the result in a 'Show that' or deductive proof; define integer variables ({{n ∈ ℤ}}) and work forwards from known facts (LHS → RHS for an identity).",
       "Use the general binomial term {{T_(r+1) = nCr * a^(n-r) * b^r}} to target a specific power of {{x}} without expanding the entire bracket.",
       "[HL] Select the right counting method: block method for 'together', gap method for ≥3 separated objects, and complementary counting for 'at least one'.",
       "[HL] Factor out {{a^q}} before applying the generalised binomial expansion to {{(a + bx)^q}}, and intersect validity ranges when adding expansions.",
-      "[HL] Verify {{deg(numerator) < deg(denominator)}} before partial fractions, and match distinct, repeated linear, and irreducible quadratic templates accurately.",
+      "[HL] Verify {{deg(numerator) < deg(denominator)}} before partial fractions, and set up {{A/(ax + b) + B/(cx + d)}} for two distinct linear factors. (Repeated and irreducible quadratic factors are beyond the syllabus.)",
     ],
     misconceptions: [
       {
@@ -725,7 +727,7 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
         level: "HL",
       },
       {
-        wrong: "[HL] The partial fraction decomposition of {{(x + 3)/((x - 1)(x + 2)^2)}} is {{A/(x - 1) + B/(x + 2)^2}}.",
+        wrong: "[Beyond HL syllabus] The partial fraction decomposition of {{(x + 3)/((x - 1)(x + 2)^2)}} is {{A/(x - 1) + B/(x + 2)^2}}.",
         right: "You MUST include the single-power term {{(x + 2)}} too: {{A/(x - 1) + B/(x + 2) + C/(x + 2)^2}}.",
         level: "HL",
       },
@@ -738,7 +740,7 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
       "Manipulating both sides of an equation in a 'Show that' proof instead of working cleanly from LHS to RHS.",
       "Dropping the minus sign or forgetting to raise the constant inside {{(ax + b)^n}} to the power {{n - r}} or {{r}}.",
       "[HL] Applying {{(1 + x)^q}} directly to {{(2 + x)^(-1)}} without factoring out {{2^(-1)}} first, or stating validity as {{|x| < 1}} instead of {{|x| < 2}}.",
-      "[HL] Attempting partial fractions on an improper fraction like {{(x^2 + 1)/((x - 1)(x + 2))}} without dividing out the constant quotient {{1}} first.",
+      "[Beyond HL syllabus] Attempting partial fractions on an improper fraction like {{(x^2 + 1)/((x - 1)(x + 2))}} without dividing out the constant quotient {{1}} first.",
     ],
     mnemonics: [
       {
@@ -786,13 +788,13 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
       {
         title: "Fractals & Infinite Geometric Geometry",
         detail:
-          "The Koch snowflake and Sierpiński triangle add infinitely many scaled triangles whose areas form a convergent geometric series ({{|r| < 1}}) — finite enclosed area inside an infinite perimeter!",
+          "The Koch snowflake adds ever smaller triangles whose areas form a convergent geometric series ({{r = 4/9}}): a finite area inside an infinite perimeter! The Sierpiński triangle removes triangles instead ({{r = 3/4}}), and the removed areas add up to the whole triangle.",
         emoji: "❄️",
       },
       {
         title: "Cryptography, Passwords & Network Routing [HL]",
         detail:
-          "Permutations and combinations quantify brute-force keyspace sizes and the number of shortest lattice paths through data-centre switching networks.",
+          "The multiplication principle gives the number of possible passwords or keys (repeats are allowed, so {{nPr}} doesn't apply), and combinations count the shortest paths across a grid-shaped network.",
         emoji: "🔐",
       },
       {
@@ -905,19 +907,19 @@ In HL exams, partial fractions are frequently Part (a) of a two-part question:
       {
         name: "[HL] Generalised binomial expansion (q ∈ ℚ)",
         formula: "{{(1 + x)^q = 1 + qx + (q(q-1)/2!)x^2 + (q(q-1)(q-2)/3!)x^3 + …}}   ({{|x| < 1}})",
-        note: "In IB Formula Booklet (AHL 1.10) — factor out a^q first for (a + bx)^q!",
+        note: "The IB Formula Booklet (AHL 1.10) prints it as {{(a + b)^n = a^n(1 + n(b/a) + (n(n - 1)/2!)(b/a)^2 + …)}}, with {{a^n}} already taken out. The condition {{|x| < 1}} is not printed: memorise it.",
         level: "HL",
       },
       {
         name: "[HL] Repeated linear partial fractions",
         formula: "{{P(x) / ((x - a)(x - b)^2) ≡ A/(x - a) + B/(x - b) + C/(x - b)^2}}",
-        note: "Not in booklet — memorise (AHL 1.11)!",
+        note: "Beyond the syllabus (AHL 1.11 has two distinct linear factors only), and not in the booklet.",
         level: "HL",
       },
       {
         name: "[HL] Irreducible quadratic partial fractions",
         formula: "{{P(x) / ((x - a)(x^2 + bx + c)) ≡ A/(x - a) + (Bx + C)/(x^2 + bx + c)}}",
-        note: "Not in booklet — memorise (AHL 1.11)!",
+        note: "Beyond the syllabus (AHL 1.11 has two distinct linear factors only), and not in the booklet.",
         level: "HL",
       },
     ],

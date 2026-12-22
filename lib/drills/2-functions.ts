@@ -207,7 +207,7 @@ export const drills: Drill[] = [
           answer: { type: "number", value: h },
           hint: `Use {{x = -b/(2a)}} with {{a = ${a}}} and {{b = ${b}}}.`,
           traps,
-          solution: [`{{x = -(${b})/(2(${a})) = ${-b}/${2 * a} = ${h}}}.`],
+          solution: [`{{x = -(${b})/(2(${a})) = ${-b}/(${2 * a}) = ${h}}}.`],
         };
       }
 
@@ -360,7 +360,7 @@ export const drills: Drill[] = [
         solution: [
           `Vertical asymptote: {{p = ${fracRaw(-d, c)}}}.`,
           `Horizontal asymptote: {{q = ${fracRaw(a, c)}}}.`,
-          `Sum: {{p + q = ${fracRaw(-d, c)} + ${fracRaw(a, c)} = ${fracRaw(sn, sd)}}}.`,
+          `Sum: {{p + q = ${fracRaw(-d, c)} ${a * c < 0 ? "-" : "+"} ${fracRaw(Math.abs(a), Math.abs(c))} = ${fracRaw(sn, sd)}}}.`,
         ],
       };
     },
@@ -411,7 +411,7 @@ export const drills: Drill[] = [
           const d = -(a * r * r * r + b * r * r + kAns * r);
           const div = r > 0 ? `(x - ${r})` : `(x + ${-r})`;
           return {
-            prompt: `Given that {{${div}}} is a factor of {{P(x) = ${poly([[a, "x^3"], [b, "x^2"]])} + kx ${d >= 0 ? `+ ${d}` : `- ${-d}`}}}, find the exact value of {{k}}.`,
+            prompt: `Given that {{${div}}} is a factor of {{P(x) = ${poly([[a, "x^3"], [b, "x^2"]])} + kx${d === 0 ? "" : d > 0 ? ` + ${d}` : ` - ${-d}`}}}, find the exact value of {{k}}.`,
             answer: { type: "number", value: kAns },
             hint: `By the Factor Theorem, set {{P(${r}) = 0}} and solve for {{k}}.`,
             solution: [
@@ -525,7 +525,11 @@ export const drills: Drill[] = [
           }
           return {
             prompt: `Classify the function {{f(x) = ${expr}}} on {{ℝ}} as \`even\`, \`odd\`, or \`neither\`.`,
-            answer: { type: "text", accept: [parity], display: parity },
+            answer: {
+              type: "text",
+              accept: parity === "neither" ? [parity, "neither even nor odd", "neither odd nor even"] : [parity, `${parity} function`],
+              display: parity,
+            },
             hint: `Replace {{x}} with {{-x}} and compare {{f(-x)}} against {{f(x)}} and {{-f(x)}}.`,
             solution: [reason, `Therefore {{f}} is **${parity}**.`],
           };
@@ -537,7 +541,7 @@ export const drills: Drill[] = [
         let b = rng.nonZero(-9, 9);
         if (kAns * d === b * c) b += 1;
         return {
-          prompt: `Find the value of {{k}} for which {{f(x) = (kx ${b >= 0 ? `+ ${b}` : `- ${-b}`})/(${poly([[c, "x"], [d, ""]])})}} is a self-inverse function.`,
+          prompt: `Find the value of {{k}} for which {{f(x) = (kx${b === 0 ? "" : b > 0 ? ` + ${b}` : ` - ${-b}`})/(${poly([[c, "x"], [d, ""]])})}} is a self-inverse function.`,
           answer: { type: "number", value: kAns },
           hint: `For {{(ax + b)/(cx + d)}} to be self-inverse, its vertical and horizontal asymptotes must meet on {{y = x}}, requiring {{a + d = 0}}.`,
           solution: [`Set {{k + (${d}) = 0 => k = ${kAns}}}.`],
@@ -642,7 +646,7 @@ export const drills: Drill[] = [
         hint: `A quadratic is one-to-one on either side of its axis of symmetry {{x = -b/(2a)}}.`,
         solution: [
           `Find the vertex x-coordinate: {{x = -(${b})/(2(${a})) = ${h}}}.`,
-          `Thus the largest one-to-one domain of the form {{${side}}} begins at {{k = ${h}}}.`,
+          `Thus the largest one-to-one domain is {{${side.replace("k", String(h))}}}, so {{k = ${h}}}.`,
         ],
       };
     },

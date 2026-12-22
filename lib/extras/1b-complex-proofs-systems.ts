@@ -6,9 +6,9 @@ export const extras: TopicExtras = {
     "Leonhard Euler's identity {{e^(i pi) + 1 = 0}} (a special case of {{e^(i theta) = cos theta + i sin theta}} at {{theta = pi}}) links the five most famous constants in mathematics — {{e}}, {{i}}, {{pi}}, {{1}}, and {{0}} — in one equation.",
     "Abraham de Moivre never actually wrote the formula {{(cos theta + i sin theta)^n = cos(n theta) + i sin(n theta)}} in its modern form — Leonhard Euler derived the clean exponential version in 1748 and credited de Moivre's earlier trigonometric work.",
     "Carl Friedrich Gauss proved the **Fundamental Theorem of Algebra** in his 1799 doctoral thesis (at age 22!) — showing that every non-constant complex polynomial has at least one root in ℂ, so no further number system beyond ℂ is needed to solve polynomial equations.",
-    "Euclid's proof by contradiction that there are infinitely many primes (c. 300 BCE, *Elements* Book IX, Proposition 20) is over 2,300 years old and remains the gold standard for mathematical elegance.",
-    "Careful with Euclid's number {{N = p_1 p_2 … p_k + 1}}! While {{2 · 3 · 5 + 1 = 31}} and {{2 · 3 · 5 · 7 · 11 + 1 = 2311}} are prime, {{2 · 3 · 5 · 7 · 11 · 13 + 1 = 30031 = 59 × 509}} is composite — which is why a watertight IB proof must state that {{N}} *has a prime factor*, NOT that {{N}} itself is prime.",
-    "Gaussian elimination was already known in China nearly 1,600 years before Gauss! Chapter 8 (*Fangcheng*) of the Han-dynasty treatise *The Nine Chapters on the Mathematical Art* (c. 179 CE) solves 3×3 and 5×5 linear systems using counting-rod column reduction — including negative numbers.",
+    "Euclid's proof that there are infinitely many primes (c. 300 BCE, *Elements* Book IX, Proposition 20) is about 2,300 years old and remains the gold standard for mathematical elegance. Euclid argued directly: from any finite list of primes he produced one that is missing. Today it is usually written as a proof by contradiction.",
+    "Careful with Euclid's number {{N = p_1 p_2 … p_k + 1}}! While {{2 · 3 · 5 + 1 = 31}} and {{2 · 3 · 5 · 7 · 11 + 1 = 2311}} are prime, {{2 · 3 · 5 · 7 · 11 · 13 + 1 = 30031 = 59 × 509}} is composite — so never claim that {{N}} is *automatically* prime. The safe line in an IB proof is that {{N}} *has a prime factor*, and that factor cannot be on the list.",
+    "Gaussian elimination was already known in China more than 1,600 years before Gauss! Chapter 8 (*Fangcheng*) of the Han-dynasty treatise *The Nine Chapters on the Mathematical Art* (complete by 179 CE at the latest) solves 3×3 and 5×5 linear systems using counting-rod column reduction — including negative numbers.",
   ],
   activities: [
     {
@@ -19,7 +19,7 @@ export const extras: TopicExtras = {
         "Draw real and imaginary axes and plot {{z = 1 + i}}.",
         "Compute {{z^2}}, {{z^3}}, {{z^4}}, {{z^5}}, {{z^6}}, {{z^7}}, {{z^8}} and connect consecutive points to reveal a logarithmic spiral turning by {{45°}} each step.",
         "Now draw a circle of radius 2 and plot the 6th roots of {{w = 64i}} by starting at angle {{(pi/2)/6 = 15°}} and stepping by {{60°}} six times to build a tilted regular hexagon.",
-        "Add all six root vectors tip-to-tail visually to confirm they close right back at the origin ({{sum w_k = 0}}).",
+        "Add all six root vectors tip-to-tail visually to confirm they close right back at the origin ({{sum z_k = 0}}).",
       ],
       maths:
         "Seeing multiplication as **scale + rotate** makes De Moivre's theorem and the regular {{n}}-gon symmetry of {{n}}th roots intuitive instead of memorised.",
@@ -35,7 +35,7 @@ export const extras: TopicExtras = {
         "Check off how both the base domino AND the universal {{k -> k + 1}} link are indispensable in every IB HL induction proof.",
       ],
       maths:
-        "Debugging flawed proofs builds razor-sharp intuition for why IB marks Base Case, Hypothesis (for *some* {{k}}), Step, and Conclusion independently.",
+        "Debugging flawed proofs builds razor-sharp intuition for why IB gives separate marks for the Base Case, Hypothesis (for *some* {{k}}), Step and Conclusion.",
     },
     {
       title: "3-Card 3D Plane Configurations Lab",
@@ -60,7 +60,7 @@ export const extras: TopicExtras = {
   <rect x="12" y="12" width="190" height="196" rx="10" fill="var(--surface)" stroke="var(--line)"/>
   <text x="107" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="var(--ink)">Multiplying by i = 90° Rotation</text>
   <line x1="28" y1="120" x2="186" y2="120" stroke="var(--ink-2)" stroke-width="1.2"/>
-  <line x1="107" y1="42" x2="107" y2="196" stroke="var(--ink-2)" stroke-width="1.2"/>
+  <line x1="107" y1="42" x2="107" y2="178" stroke="var(--ink-2)" stroke-width="1.2"/>
   <circle cx="107" cy="120" r="54" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/>
   <!-- z = (45, -30) => SVG (152, 90); iz = (-30, -45) => SVG (77, 75) -->
   <line x1="107" y1="120" x2="152" y2="90" stroke="var(--brand)" stroke-width="2.4"/>
@@ -76,7 +76,7 @@ export const extras: TopicExtras = {
   <rect x="218" y="12" width="190" height="196" rx="10" fill="var(--surface)" stroke="var(--line)"/>
   <text x="313" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="var(--ink)">6th Roots of Unity (z⁶ = 1)</text>
   <line x1="234" y1="118" x2="392" y2="118" stroke="var(--ink-2)" stroke-width="1.2"/>
-  <line x1="313" y1="42" x2="313" y2="194" stroke="var(--ink-2)" stroke-width="1.2"/>
+  <line x1="313" y1="42" x2="313" y2="178" stroke="var(--ink-2)" stroke-width="1.2"/>
   <circle cx="313" cy="118" r="56" fill="none" stroke="var(--brand)" stroke-width="1.2" stroke-dasharray="4 3"/>
   <!-- Hexagon vertices at radius 56: (369,118), (341,69.5), (285,69.5), (257,118), (285,166.5), (341,166.5) -->
   <polygon points="369,118 341,69.5 285,69.5 257,118 285,166.5 341,166.5" fill="var(--brand-soft)" fill-opacity="0.45" stroke="var(--brand)" stroke-width="2"/>
@@ -86,10 +86,10 @@ export const extras: TopicExtras = {
   <circle cx="257" cy="118" r="4" fill="var(--brand)"/>
   <circle cx="285" cy="166.5" r="4" fill="var(--brand)"/>
   <circle cx="341" cy="166.5" r="4" fill="var(--brand)"/>
-  <text x="375" y="121" font-size="9.5" font-weight="700" fill="var(--brand)">1</text>
+  <text x="375" y="113" font-size="9.5" font-weight="700" fill="var(--brand)">1</text>
   <text x="345" y="65" font-size="9.5" font-weight="700" fill="var(--brand)">ω</text>
   <text x="270" y="65" font-size="9.5" font-weight="700" fill="var(--brand)">ω²</text>
-  <text x="242" y="121" font-size="9.5" font-weight="700" fill="var(--brand)">−1</text>
+  <text x="239" y="113" font-size="9.5" font-weight="700" fill="var(--brand)">−1</text>
   <text x="268" y="177" font-size="9.5" font-weight="700" fill="var(--brand)">ω⁴</text>
   <text x="345" y="177" font-size="9.5" font-weight="700" fill="var(--brand)">ω⁵</text>
   <text x="313" y="192" font-size="9.5" text-anchor="middle" fill="var(--ink-2)">Spacing π/3 • Sum Σ ωᵏ = 0</text>
@@ -135,8 +135,8 @@ export const extras: TopicExtras = {
     },
   ],
   history: {
-    title: "From Bombelli's 'Wild Thought' to Euler's Plane",
+    title: "From Bombelli's 'Wild Thought' to the Argand Plane",
     story:
-      "In 1545, Girolamo Cardano published a formula for solving depressed cubics {{x^3 = px + q}}, but stumbled when {{(q/2)^2 - (p/3)^3 < 0}} — the famous *casus irreducibilis* where a cubic has three genuine real roots yet Cardano's formula spits out square roots of negative numbers! Twenty-seven years later, Bologna engineer **Rafael Bombelli** had what he called a 'wild thought': what if {{2 + sqrt(-1)}} and {{2 - sqrt(-1)}} obeyed ordinary algebraic rules? Cubing them showed {{(2 + sqrt(-1))^3 = 2 + sqrt(-121)}} and {{(2 - sqrt(-1))^3 = 2 - sqrt(-121)}}, so their sum collapsed cleanly to the real root {{x = (2 + sqrt(-1)) + (2 - sqrt(-1)) = 4}}! Over the next two centuries, **Leonhard Euler** unified imaginary numbers with trigonometry via {{e^(i theta) = cos theta + i sin theta}}, and **Caspar Wessel**, **Jean-Robert Argand**, and **Carl Friedrich Gauss** revealed that complex numbers are not 'imaginary' at all — they are the natural arithmetic of 2D rotations and scalings!",
+      "In 1545, Girolamo Cardano published a formula for solving depressed cubics {{x^3 = px + q}}, but stumbled when {{(q/2)^2 - (p/3)^3 < 0}} — the famous *casus irreducibilis* where a cubic has three genuine real roots yet Cardano's formula spits out square roots of negative numbers! Twenty-seven years later, Bologna engineer **Rafael Bombelli** had what he called a 'wild thought': what if {{2 + sqrt(-1)}} and {{2 - sqrt(-1)}} obeyed ordinary algebraic rules? Cubing them showed {{(2 + sqrt(-1))^3 = 2 + sqrt(-121)}} and {{(2 - sqrt(-1))^3 = 2 - sqrt(-121)}}, so their sum collapsed cleanly to the real root {{x = (2 + sqrt(-1)) + (2 - sqrt(-1)) = 4}}! Over the next two and a half centuries, **Leonhard Euler** unified imaginary numbers with trigonometry via {{e^(i theta) = cos theta + i sin theta}}, and **Caspar Wessel**, **Jean-Robert Argand**, and **Carl Friedrich Gauss** revealed that complex numbers are not 'imaginary' at all — they are the natural arithmetic of 2D rotations and scalings!",
   },
 };

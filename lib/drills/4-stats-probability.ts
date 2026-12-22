@@ -433,7 +433,7 @@ export const drills: Drill[] = [
             hint: `Substitute into {{(${x} - ${mu}) / σ = ${num(z)}}} and solve for positive {{σ}}.`,
             solution: [
               `{{(${x} - ${mu}) / σ = ${num(z)}}} ⇒ {{${num(clean(x - mu))} = ${num(z)} σ}}.`,
-              `{{σ = ${num(clean(x - mu))} / ${num(z)} = ${sd}}}.`,
+              `{{σ = (${num(clean(x - mu))}) / (${num(z)}) = ${sd}}}.`,
             ],
           };
         }

@@ -245,7 +245,7 @@ export const mcqPapers: Paper[] = [
         answerIndex: 3,
         hints: [
           "By the chain rule, {{h'(1) = f'(g(1)) * g'(1)}}.",
-          "Evaluate {{f'}} at {{g(1) = 3}}, NOT at {{1}}!",
+          "Evaluate {{f'}} at {{g(1) = 3}}, NOT at {{1}}.",
         ],
         explanation:
           "{{h'(1) = f'(g(1)) * g'(1) = f'(3) * g'(1) = 5 * (-2) = -10}}.",
@@ -677,7 +677,7 @@ export const mcqPapers: Paper[] = [
         options: ["{{-25/6}}", "{{125/6}}", "{{-125/3}}", "{{-125/6}}"],
         answerIndex: 3,
         hints: [
-          "Check {{0/0}} and apply L'Hôpital once: {{(5 cos(5x) - 5)/(3x^2)}} — notice it is STILL {{0/0}}!",
+          "Check {{0/0}} and apply L'Hôpital once: {{(5 cos(5x) - 5)/(3x^2)}} — notice it is STILL {{0/0}}.",
           "Apply L'Hôpital a second and third time, tracking every chain-rule factor of {{5}} and minus sign carefully.",
         ],
         explanation:
@@ -737,7 +737,7 @@ export const mcqPapers: Paper[] = [
           "Compare the left derivative ({{-1}}) and right derivative ({{+1}}) at the sharp corner.",
         ],
         explanation:
-          "{{lim_(x -> 3) |x - 3| = 0 = f(3)}} so {{f}} is continuous, but {{f'_-(3) = -1 != 1 = f'_+(3)}}, so it is not differentiable at the corner {{x = 3}}.",
+          "{{lim_(x -> 3) |x - 3| = 0 = f(3)}} so {{f}} is continuous, but {{f'_\"−\"(3) = -1 != 1 = f'_\"+\"(3)}}, so it is not differentiable at the corner {{x = 3}}.",
       },
       {
         id: "5a-differentiation-m3-q07",

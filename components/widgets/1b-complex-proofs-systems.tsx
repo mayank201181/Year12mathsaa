@@ -117,7 +117,7 @@ function ArgandDeMoivreRoots() {
       title="Argand Plane & De Moivre nth-Root Visualizer"
       tryThis={[
         "Set {{r = 16}}, {{theta = pi}}, and {{n = 4}} to verify all four roots of {{z^4 = -16}} form a square of radius 2.",
-        "Keep {{r = 8}} and {{theta = 0}} while stepping {{n}} from 2 to 8 — watch the regular {{n}}-gon rotate and check that Σ {{w_k = 0}} every time!",
+        "Keep {{r = 8}} and {{theta = 0}} while stepping {{n}} from 2 to 8 — one root always stays on the positive real axis and Σ {{z_k = 0}} every time! Then slide {{theta}} to turn the whole shape by {{theta/n}}.",
         "Switch to **Zoom on Roots** when {{r}} is large to inspect the angular step {{2pi/n}} up close.",
       ]}
       caption={
@@ -127,7 +127,7 @@ function ArgandDeMoivreRoots() {
           <strong>{spacingLabel}</strong> ({spacingDeg}°).{" "}
           {n >= 3
             ? `Their vertices form a regular ${n}-gon centred at the origin, so their vector sum cancels identically to 0.`
-            : "The two square roots sit diametrically opposite across the origin (180° apart), so w₀ + w₁ = 0."}
+            : "The two square roots sit diametrically opposite across the origin (180° apart), so z₀ + z₁ = 0."}
         </>
       }
     >
@@ -136,7 +136,7 @@ function ArgandDeMoivreRoots() {
         <div className="space-y-4">
           <div className="space-y-3 rounded-xl border border-line bg-surface-2/60 p-3">
             <Slider
-              label="Modulus r = |z|"
+              label="Modulus r = |w|"
               value={r}
               min={1}
               max={16}
@@ -145,7 +145,7 @@ function ArgandDeMoivreRoots() {
               format={(v) => String(v)}
             />
             <Slider
-              label="Principal argument θ = arg(z)"
+              label="Principal argument θ = arg(w)"
               value={thetaTwelfths}
               min={-11}
               max={12}
@@ -170,8 +170,8 @@ function ArgandDeMoivreRoots() {
           <div className="grid grid-cols-2 gap-2">
             <Readout label="Root Radius r^(1/n)" value={fmtNum(rootMod, 3)} tone="brand" />
             <Readout label="Spacing 2π/n" value={`${spacingLabel} (${spacingDeg}°)`} tone="ink" />
-            <Readout label="z (Cartesian)" value={`${fmtNum(zX, 2)} ${zY >= 0 ? "+" : "−"} ${Math.abs(zY).toFixed(2)}i`} tone="ink" />
-            <Readout label="Sum Σ wₖ" value={`${fmtNum(sumX, 2)} + ${fmtNum(sumY, 2)}i`} tone="good" />
+            <Readout label="w (Cartesian)" value={`${fmtNum(zX, 2)} ${zY >= 0 ? "+" : "−"} ${Math.abs(zY).toFixed(2)}i`} tone="ink" />
+            <Readout label="Sum Σ zₖ" value={`${fmtNum(sumX, 2)} + ${fmtNum(sumY, 2)}i`} tone="good" />
           </div>
 
           <div className="max-h-44 overflow-y-auto rounded-xl border border-line bg-surface p-2.5 text-xs">
@@ -181,7 +181,7 @@ function ArgandDeMoivreRoots() {
             <div className="space-y-1 font-mono tabular-nums">
               {roots.map((pt) => (
                 <div key={pt.k} className="flex items-center justify-between gap-2 rounded bg-surface-2/60 px-2 py-1">
-                  <span className="font-bold text-brand">w{pt.k}</span>
+                  <span className="font-bold text-brand">z{pt.k}</span>
                   <span className="text-ink-2">arg = {pt.angleLabel}</span>
                   <span className="text-ink">
                     {fmtNum(pt.x, 2)} {pt.y >= 0 ? "+" : "−"} {Math.abs(pt.y).toFixed(2)}i
@@ -198,7 +198,7 @@ function ArgandDeMoivreRoots() {
             viewBox={`0 0 ${size} ${size}`}
             className="w-full max-w-[340px] rounded-xl border border-line bg-surface"
             role="img"
-            aria-label={`Argand diagram showing complex number z with modulus ${r} and argument ${thetaLabel}, together with its ${n} distinct ${n}th roots forming a regular ${n}-gon of radius ${fmtNum(rootMod, 2)}`}
+            aria-label={`Argand diagram showing complex number w with modulus ${r} and argument ${thetaLabel}, together with the ${n} distinct solutions of z to the power ${n} equals w, forming a regular ${n}-gon of radius ${fmtNum(rootMod, 2)}`}
           >
             {/* Concentric reference rings */}
             {gridRings.map((g) => (
@@ -246,7 +246,7 @@ function ArgandDeMoivreRoots() {
               fontWeight={700}
               fill="var(--accent)"
             >
-              {zFits ? "z" : "→ z"}
+              {zFits ? "w" : "→ w"}
             </text>
 
             {/* Root circle */}
@@ -285,8 +285,8 @@ function ArgandDeMoivreRoots() {
               const px = toX(pt.x);
               const py = toY(pt.y);
               const labelDist = rootCircleR + 14;
-              const lx = cx + labelDist * Math.cos(pt.angleRad);
-              const ly = cy - labelDist * Math.sin(pt.angleRad);
+              const lx = cx + labelDist * Math.cos(pt.angleRad) + (Math.abs(Math.cos(pt.angleRad)) < 0.12 ? 11 : 0);
+              const ly = cy - labelDist * Math.sin(pt.angleRad) - (Math.abs(Math.sin(pt.angleRad)) < 0.12 ? 10 : 0);
               return (
                 <g key={pt.k}>
                   <line
@@ -307,15 +307,15 @@ function ArgandDeMoivreRoots() {
                     textAnchor="middle"
                     fill={pt.k === 0 ? "var(--bad)" : "var(--brand)"}
                   >
-                    w{pt.k}
+                    z{pt.k}
                   </text>
                 </g>
               );
             })}
           </svg>
           <p className="mt-2 text-center text-xs text-ink-2">
-            Teal dot = target <strong className="text-ink">z</strong> • Orange dot = principal first root{" "}
-            <strong className="text-ink">w₀ (θ/n)</strong> • Indigo polygon = all {n} roots
+            Teal dot = given number <strong className="text-ink">w</strong> • Orange dot = first root{" "}
+            <strong className="text-ink">z₀ (θ/n)</strong> • Indigo polygon = all {n} roots
           </p>
         </div>
       </div>
@@ -462,9 +462,13 @@ function LinearSystem3x3Inspector() {
                 </g>
               ) : (
                 <g>
-                  <polygon points="106,50 186,32 214,82 134,100" fill="var(--brand-soft)" fillOpacity={0.55} stroke="var(--brand)" strokeWidth={1.6} />
-                  <polygon points="106,50 134,100 116,132 88,82" fill="var(--accent-soft)" fillOpacity={0.55} stroke="var(--accent)" strokeWidth={1.6} />
-                  <polygon points="134,100 214,82 196,114 116,132" fill="var(--bad-soft)" fillOpacity={0.65} stroke="var(--bad)" strokeWidth={1.6} />
+                  <polygon points="84,122 152,122 236,92 168,92" fill="var(--bad-soft)" fillOpacity={0.65} stroke="var(--bad)" strokeWidth={1.6} />
+                  <polygon points="84,122 118,58 202,28 168,92" fill="var(--brand-soft)" fillOpacity={0.55} stroke="var(--brand)" strokeWidth={1.6} />
+                  <polygon points="152,122 118,58 202,28 236,92" fill="var(--accent-soft)" fillOpacity={0.55} stroke="var(--accent)" strokeWidth={1.6} />
+                  {/* The planes meet in pairs along three parallel lines, so no point lies on all three */}
+                  <line x1={118} y1={58} x2={202} y2={28} stroke="var(--bad)" strokeWidth={3} />
+                  <line x1={84} y1={122} x2={168} y2={92} stroke="var(--bad)" strokeWidth={3} />
+                  <line x1={152} y1={122} x2={236} y2={92} stroke="var(--bad)" strokeWidth={3} />
                   <text x={150} y={154} fontSize={11} fontWeight={700} textAnchor="middle" fill="var(--bad)">
                     Triangular prism: 0z = {q} (no common point)
                   </text>

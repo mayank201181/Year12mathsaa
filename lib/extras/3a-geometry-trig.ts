@@ -32,13 +32,13 @@ const PYRAMID_ANGLES_SVG = `<svg viewBox="0 0 460 230" xmlns="http://www.w3.org/
   <text x="346" y="124" font-size="13" font-weight="700" fill="#334155">C</text>
   <text x="145" y="118" font-size="13" font-weight="700" fill="#64748b">D</text>
   <text x="169" y="193" font-size="12" font-weight="800" fill="#0d9488">M</text>
-  <text x="218" y="96" font-size="11.5" font-weight="700" fill="#dc2626">h = VO</text>
+  <text x="218" y="96" font-size="11.5" font-weight="700" fill="#dc2626">h</text>
   <!-- Legend card -->
-  <rect x="292" y="18" width="154" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="302" y="38" font-size="11.5" font-weight="800" fill="#4338ca">Edge-to-base: ∠VAO</text>
-  <text x="302" y="54" font-size="11" fill="#334155">tan(∠VAO) = h / (½s√2)</text>
-  <text x="302" y="74" font-size="11.5" font-weight="800" fill="#0d9488">Face-to-base: ∠VMO</text>
-  <text x="302" y="90" font-size="11" fill="#334155">tan(∠VMO) = h / (½s)</text>
+  <rect x="292" y="4" width="154" height="76" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="302" y="20" font-size="11.5" font-weight="800" fill="#4338ca">Edge-to-base: ∠VAO</text>
+  <text x="302" y="35" font-size="11" fill="#334155">tan(∠VAO) = h / (½s√2)</text>
+  <text x="302" y="54" font-size="11.5" font-weight="800" fill="#0d9488">Face-to-base: ∠VMO</text>
+  <text x="302" y="69" font-size="11" fill="#334155">tan(∠VMO) = h / (½s)</text>
 </svg>`;
 
 const SPECIAL_TRIANGLES_SVG = `<svg viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two exact special right triangles: 30-60-90 with sides 1, root 3, 2 and 45-45-90 with sides 1, 1, root 2">
@@ -49,8 +49,8 @@ const SPECIAL_TRIANGLES_SVG = `<svg viewBox="0 0 460 210" xmlns="http://www.w3.o
   <text x="32" y="128" font-size="13" font-weight="800" fill="#4338ca">1</text>
   <text x="122" y="190" font-size="13" font-weight="800" fill="#4338ca">√3</text>
   <text x="134" y="114" font-size="13" font-weight="800" fill="#4338ca">2</text>
-  <text x="56" y="108" font-size="11.5" font-weight="700" fill="#312e81">π/3 (60°)</text>
-  <text x="148" y="164" font-size="11.5" font-weight="700" fill="#312e81">π/6 (30°)</text>
+  <text x="54" y="124" font-size="11.5" font-weight="700" fill="#312e81">π/3 (60°)</text>
+  <text x="126" y="164" font-size="11.5" font-weight="700" fill="#312e81">π/6 (30°)</text>
   <text x="125" y="34" font-size="13" font-weight="800" text-anchor="middle" fill="#312e81">Half Equilateral (1 : √3 : 2)</text>
   <!-- Right triangle: 45-45-90 -->
   <polygon points="280,170 400,170 280,50" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
@@ -58,18 +58,18 @@ const SPECIAL_TRIANGLES_SVG = `<svg viewBox="0 0 460 210" xmlns="http://www.w3.o
   <text x="264" y="116" font-size="13" font-weight="800" fill="#0f766e">1</text>
   <text x="336" y="190" font-size="13" font-weight="800" fill="#0f766e">1</text>
   <text x="348" y="104" font-size="13" font-weight="800" fill="#0f766e">√2</text>
-  <text x="288" y="88" font-size="11.5" font-weight="700" fill="#0f766e">π/4 (45°)</text>
-  <text x="344" y="164" font-size="11.5" font-weight="700" fill="#0f766e">π/4 (45°)</text>
+  <text x="286" y="122" font-size="11.5" font-weight="700" fill="#0f766e">π/4 (45°)</text>
+  <text x="326" y="164" font-size="11.5" font-weight="700" fill="#0f766e">π/4 (45°)</text>
   <text x="345" y="34" font-size="13" font-weight="800" text-anchor="middle" fill="#0f766e">Isosceles Right (1 : 1 : √2)</text>
 </svg>`;
 
 export const extras: TopicExtras = {
   hook:
-    "Every time a container ship rounds Singapore's Southern Islands, a Ferris wheel capsule sweeps overhead at Marina Bay, or a satellite locks onto your phone's coordinates, the same core toolkit is at work: 3D triangles, radian arcs, and sinusoidal waves.",
+    "Every time a container ship rounds Singapore's Southern Islands, a Ferris wheel capsule sweeps overhead at Marina Bay, or your phone works out its position from satellites, the same core toolkit is at work: 3D triangles, radian arcs, and sinusoidal waves.",
   didYouKnow: [
-    "Around 240 BCE, Eratosthenes measured Earth's circumference to within 2% using nothing more than shadows in Alexandria and Syene and the arc-length relation l = rθ!",
+    "Around 240 BCE, Eratosthenes estimated Earth's circumference from the noon shadow at Alexandria (there was none at Syene), the distance between the two cities and the arc-length relation l = rθ! His error was somewhere between about 1% and 16%: we don't know exactly how long his unit, the stadion, was.",
     "The word 'sine' comes from a famous chain of translations: Sanskrit ardha-jya ('half-chord') was shortened to jya, transcribed into Arabic as jiba (written without vowels as jb), misread by medieval European translators as jaib ('bay' or 'fold'), and translated into Latin as sinus!",
-    "Before John Napier invented logarithms in 1614, European astronomers multiplied giant 8-digit numbers by hand using the HL compound-angle identity cos A cos B = ½[cos(A − B) + cos(A + B)] — a technique called prosthaphaeresis.",
+    "Before John Napier invented logarithms in 1614, European astronomers multiplied giant 8-digit numbers by hand using the product-to-sum identity cos A cos B = ½[cos(A − B) + cos(A + B)], which comes from adding two HL compound-angle formulas — a technique called prosthaphaeresis.",
     "One radian is approximately 57.2958° — the exact angle where an arc matches its radius — and it is the ONLY angle unit in which the derivative of sin x is cos x without a messy π/180 scaling factor.",
     "The ambiguous case of the sine rule (two valid triangles from SSA) is a real engineering hazard in radio range-finding and sonar triangulation: a single distance ring intersects a bearing line twice unless an extra sensor breaks the tie!",
   ],
@@ -83,8 +83,8 @@ export const extras: TopicExtras = {
         "TI-Nspire CX or scientific calculator in Degree mode",
       ],
       steps: [
-        "Stand on flat ground facing a tall flagpole or school block and sight its top through the straw; record your elevation angle α and your eye height h₀.",
-        "Walk directly backwards in a straight line by a measured distance d (say 10 m) and sight the top again; record the smaller elevation angle β.",
+        "Stand on flat ground facing a tall flagpole or school block and sight its top through the straw (never sight anywhere near the Sun); record your elevation angle α and your eye height h₀.",
+        "Turn round, walk straight away from it by a measured distance d (say 10 m), then turn back and sight the top again; record the smaller elevation angle β.",
         "Use right-triangle trigonometry to show the height above eye level is H = d / (cot β − cot α) = (d tan α tan β) / (tan α − tan β).",
         "Add your eye height h₀ and compare your estimate against a second baseline distance — an excellent warm-up idea for an IB Maths AA Internal Assessment!",
       ],
@@ -125,6 +125,6 @@ export const extras: TopicExtras = {
   history: {
     title: "From Alexandria's Chords to Āryabhaṭa's Half-Chords & Euler's Unit Circle",
     story:
-      "Trigonometry began as an astronomer's tool for tracking planets across the night sky. In the 2nd century BCE, Greek astronomer Hipparchus of Nicaea compiled the first trigonometric table — not of sines, but of full chord lengths subtended by central angles in a circle. Six centuries later, Indian mathematician-astronomer Āryabhaṭa (476–550 CE) made a transformative leap: he tabulated half-chords (ardha-jya), which are literally our modern sine function! Islamic Golden Age mathematicians including al-Khwarizmi, al-Battani, and Abu al-Wafa then introduced cosine, tangent, secant, cosecant, and cotangent, along with spherical sine laws and early compound-angle identities. Finally, in 1748, Leonhard Euler unified every ratio onto a circle of radius 1 and defined angles naturally in radians, turning geometry's tables of lengths into the smooth periodic functions that power modern calculus, physics, and engineering.",
+      "Trigonometry began as an astronomer's tool for tracking planets across the night sky. In the 2nd century BCE, Greek astronomer Hipparchus of Nicaea compiled the first trigonometric table — not of sines, but of full chord lengths subtended by central angles in a circle. Six centuries later, Indian mathematician-astronomer Āryabhaṭa (476–550 CE) made a transformative leap: he tabulated half-chords (ardha-jya), which are our modern sine multiplied by the radius of the circle! Islamic Golden Age mathematicians including al-Khwarizmi, al-Battani, and Abu al-Wafa then developed tangent, cotangent, secant, and cosecant (Indian astronomers already used the cosine, koti-jya), along with spherical sine laws and early compound-angle identities. Finally, in 1748, Leonhard Euler unified every ratio onto a circle of radius 1 and defined angles naturally in radians, turning geometry's tables of lengths into the smooth periodic functions that power modern calculus, physics, and engineering.",
   },
 };

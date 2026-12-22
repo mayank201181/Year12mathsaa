@@ -94,6 +94,7 @@ function UnitCircleWaveWidget() {
       : fmtSigned(sinT / cosT);
 
   const radLabel = formatPiFrac(deg, 180);
+  const eqs = exact ? "=" : "≈"; // 15°, 75°, 105° … are shown rounded to 2 d.p.
   const periodLabel = useMemo(() => {
     const den = Math.round(freq * 2); // freq is multiple of 0.5 -> T = 2pi / (den/2) = 4pi / den
     return formatPiFrac(4, den);
@@ -186,9 +187,9 @@ function UnitCircleWaveWidget() {
           <div className="text-ink-2">
             At θ = <strong>{radLabel}</strong> ({deg}°, {quadrantLabel(deg)}), the unit circle gives{" "}
             <span className="font-semibold text-ink">
-              cos θ = {cosDisp}, sin θ = {sinDisp}, tan θ = {tanDisp}
+              cos θ {eqs} {cosDisp}, sin θ {eqs} {sinDisp}, tan θ {tanDisp === "undef." ? "is undefined" : `${eqs} ${tanDisp}`}
             </span>
-            , and the transformed wave value is <strong>f({radLabel}) = {fmtSigned(curY)}</strong>.
+            , and the transformed wave value is <strong>f({radLabel}) {Math.abs(curY - Number(curY.toFixed(2))) < 1e-9 ? "=" : "≈"} {fmtSigned(curY)}</strong>.
           </div>
         </div>
       }
@@ -196,7 +197,7 @@ function UnitCircleWaveWidget() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Left: Unit Circle SVG */}
         <div className="rounded-xl border border-line bg-surface-2/50 p-2">
-          <div className="mb-1 text-center text-xs font-bold uppercase tracking-wide text-ink-2">
+          <div className="mb-1 text-center text-xs font-bold tracking-wide text-ink-2">
             Unit Circle: P(cos θ, sin θ)
           </div>
           <svg
@@ -211,10 +212,10 @@ function UnitCircleWaveWidget() {
             {/* Circle */}
             <circle cx={cx} cy={cy} r={r} fill="none" className="stroke-ink-2/60" strokeWidth={2} />
             {/* Quadrant letters */}
-            <text x={160} y={66} fontSize={11} fontWeight={800} className="fill-ink-2/70">A</text>
-            <text x={52} y={66} fontSize={11} fontWeight={800} className="fill-ink-2/70">S</text>
-            <text x={52} y={162} fontSize={11} fontWeight={800} className="fill-ink-2/70">T</text>
-            <text x={160} y={162} fontSize={11} fontWeight={800} className="fill-ink-2/70">C</text>
+            <text x={176} y={50} fontSize={12} fontWeight={800} className="fill-ink-2">A</text>
+            <text x={36} y={50} fontSize={12} fontWeight={800} className="fill-ink-2">S</text>
+            <text x={36} y={180} fontSize={12} fontWeight={800} className="fill-ink-2">T</text>
+            <text x={176} y={180} fontSize={12} fontWeight={800} className="fill-ink-2">C</text>
             {/* Reference right triangle legs */}
             <line x1={cx} y1={cy} x2={px} y2={cy} className="stroke-accent" strokeWidth={3} />
             <line x1={px} y1={cy} x2={px} y2={py} className="stroke-brand" strokeWidth={3} />
@@ -241,7 +242,7 @@ function UnitCircleWaveWidget() {
 
         {/* Right: Sinusoidal Wave SVG */}
         <div className="rounded-xl border border-line bg-surface-2/50 p-2">
-          <div className="mb-1 text-center text-xs font-bold uppercase tracking-wide text-ink-2">
+          <div className="mb-1 text-center text-xs font-bold tracking-wide text-ink-2">
             Wave: {eqDisplay}
           </div>
           <svg
@@ -287,7 +288,7 @@ function UnitCircleWaveWidget() {
 
       {/* Angle quick-jump buttons */}
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="text-xs font-bold uppercase tracking-wide text-ink-2">Jump to θ:</span>
+        <span className="text-xs font-bold tracking-wide text-ink-2">Jump to θ:</span>
         {quickAngles.map((q) => (
           <button
             key={q.deg}
@@ -367,8 +368,8 @@ function UnitCircleWaveWidget() {
 
       {/* Live readouts */}
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <Readout label="Exact (cos θ, sin θ)" value={`(${cosDisp}, ${sinDisp})`} tone="brand" />
-        <Readout label="Exact tan θ" value={tanDisp} tone="ink" />
+        <Readout label={exact ? "Exact (cos θ, sin θ)" : "(cos θ, sin θ) to 2 d.p."} value={`(${cosDisp}, ${sinDisp})`} tone="brand" />
+        <Readout label={exact ? "Exact tan θ" : "tan θ to 2 d.p."} value={tanDisp} tone="ink" />
         <Readout label="Period T = 2π/b" value={periodLabel} tone="good" />
         <Readout label="Range [min, max]" value={`[${fmtSigned(minVal)}, ${fmtSigned(maxVal)}]`} tone="ink" />
       </div>
@@ -471,10 +472,10 @@ function AmbiguousSineRuleWidget() {
       : solutions.length === 0
         ? `Since a = ${sideA} < h = b sin A ≈ ${h.toFixed(2)}, the swinging side cannot reach the base ray — 0 triangles exist.`
         : Math.abs(sideA - h) <= EPS
-          ? `Exact tangency! Since a = h = b sin A = ${h.toFixed(2)}, the arc kisses the base ray at 90° — 1 right-angled triangle.`
+          ? `Exact tangency! Since a = h = b sin A = ${h.toFixed(2)}, the arc just touches the base ray, where side a meets it at 90° — 1 right-angled triangle.`
           : solutions.length === 2
             ? `Ambiguous case! Because h ≈ ${h.toFixed(2)} < a = ${sideA} < b = ${sideB}, the arc cuts the base ray twice: acute ∠B₁ = ${solutions[0].bDeg.toFixed(1)}° and obtuse ∠B₂ = ${solutions[1].bDeg.toFixed(1)}° (= 180° − ∠B₁).`
-            : `Since a = ${sideA} ≥ b = ${sideB}, the second arc intersection falls behind vertex A (invalid), leaving 1 unique triangle with ∠B = ${solutions[0].bDeg.toFixed(1)}°.`;
+            : `Since a = ${sideA} ≥ b = ${sideB}, the second arc intersection falls at or behind vertex A (invalid), leaving 1 unique triangle with ∠B = ${solutions[0].bDeg.toFixed(1)}°.`;
 
   return (
     <WidgetFrame
@@ -578,7 +579,7 @@ function AmbiguousSineRuleWidget() {
             <g>
               <line x1={cx} y1={cy} x2={cx} y2={baseY} className="stroke-accent" strokeWidth={1.6} strokeDasharray="4,3" />
               <rect x={cx} y={baseY - 9} width={9} height={9} fill="none" className="stroke-accent" strokeWidth={1.2} />
-              <text x={cx + 5} y={(cy + baseY) / 2} fontSize={10.5} fontWeight={700} className="fill-accent">
+              <text x={cx + 13} y={baseY - 5} fontSize={10.5} fontWeight={700} className="fill-accent">
                 h = {h.toFixed(1)}
               </text>
             </g>
@@ -586,7 +587,7 @@ function AmbiguousSineRuleWidget() {
 
           {/* Fixed side b = AC */}
           <line x1={ax} y1={baseY} x2={cx} y2={cy} className="stroke-brand" strokeWidth={3} />
-          <text x={(ax + cx) / 2 - 14} y={(baseY + cy) / 2 - 6} fontSize={12} fontWeight={800} className="fill-brand">
+          <text x={(ax + cx) / 2 - 12} y={(baseY + cy) / 2 - 6} fontSize={12} fontWeight={800} textAnchor="end" className="fill-brand">
             b = {sideB}
           </text>
 
@@ -636,7 +637,7 @@ function AmbiguousSineRuleWidget() {
           {/* Vertices A and C */}
           <circle cx={ax} cy={baseY} r={4.5} className="fill-ink" />
           <circle cx={cx} cy={cy} r={4.5} className="fill-brand" />
-          <text x={ax - 12} y={baseY + 16} fontSize={12.5} fontWeight={800} className="fill-ink">
+          <text x={ax - 9} y={baseY + 4} fontSize={12.5} fontWeight={800} textAnchor="end" className="fill-ink">
             A ({angleA}°)
           </text>
           <text x={cx} y={cy - 10} fontSize={12.5} fontWeight={800} textAnchor="middle" className="fill-brand">

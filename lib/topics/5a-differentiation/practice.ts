@@ -160,7 +160,7 @@ export const practice: TopicPractice = {
       traps: [
         {
           spec: { type: "number", value: 16 },
-          feedback: "Remember the denominator {{x^2}} differentiates twice to {{2}}, so divide {{16}} by {{2}}!",
+          feedback: "Remember the denominator {{x^2}} differentiates twice to {{2}}, so divide {{16}} by {{2}}.",
         },
       ],
       solution: [
@@ -262,7 +262,7 @@ export const practice: TopicPractice = {
           traps: [
             {
               spec: { type: "number", value: 32 },
-              feedback: "You forgot to multiply by the chain-rule factor {{d/dx(x^2 + 1) = 2x}}!",
+              feedback: "You forgot to multiply by the chain-rule factor {{d/dx(x^2 + 1) = 2x}}.",
             },
           ],
           solution: [
@@ -286,7 +286,7 @@ export const practice: TopicPractice = {
           traps: [
             {
               spec: { type: "fraction", n: 1, d: 3, simplest: true },
-              feedback: "Watch the brackets when subtracting: {{4(x + 1) - (4x - 1) = 4x + 4 - 4x + 1 = 5}}, not {{3}}!",
+              feedback: "Watch the brackets when subtracting: {{4(x + 1) - (4x - 1) = 4x + 4 - 4x + 1 = 5}}, not {{3}}.",
             },
           ],
           solution: [
@@ -336,13 +336,7 @@ export const practice: TopicPractice = {
             "The tangent gradient is {{m_T = (3 - 4) e^0 = -1}}.\n" +
             "Hence the normal gradient is {{m_N = -1/(-1) = 1}}.\n" +
             "Normal equation: {{y - 3 = 1(x - 2)}}, which simplifies to {{y = x + 1}}.",
-          markScheme: [
-            { point: "Applies product rule and chain rule correctly to obtain {{2 e^(2 - x) - (2x - 1) e^(2 - x)}}", keywords: ["product rule", "-e^(2 - x)", "2 e^(2 - x)"] },
-            { point: "Factorises accurately to {{(3 - 2x) e^(2 - x)}}", keywords: ["3 - 2x", "(3 - 2x)"] },
-            { point: "Evaluates {{f(2) = 3}} and tangent gradient {{m_T = -1}}", keywords: ["(2, 3)", "f(2) = 3", "m_t = -1"] },
-            { point: "Uses negative reciprocal to obtain normal gradient {{m_N = 1}}", keywords: ["m_n = 1", "normal gradient"] },
-            { point: "States final normal equation {{y = x + 1}}", keywords: ["y = x + 1"] },
-          ],
+          markScheme: [{"point":"Applies product rule and chain rule correctly to obtain {{2 e^(2 - x) - (2x - 1) e^(2 - x)}}","keywords":["product rule","-e^(2 - x)","2 e^(2 - x)"]},{"point":"Factorises accurately to {{(3 - 2x) e^(2 - x)}}","keywords":["3 - 2x","(3 - 2x)"]},{"point":"Finds the tangent gradient {{f'(2) = -1}}","keywords":["(3 - 4) e^0"]},{"point":"Takes the negative reciprocal to get the normal gradient {{1}}","keywords":["m_n = -1/(-1)","normal gradient"]},{"point":"Uses the point {{(2, 3)}} to reach {{y = x + 1}}","keywords":["y = x + 1"]}],
           commonError: "Forgetting the minus sign in {{d/dx(e^(2 - x)) = -e^(2 - x)}} or writing the tangent equation instead of the normal.",
         },
         {
@@ -429,7 +423,7 @@ export const practice: TopicPractice = {
         {
           id: "5a-differentiation-p1-q09",
           kind: "written",
-          marks: 6,
+          marks: 7,
           difficulty: "core",
           level: "SL",
           commandTerm: "Show that",
@@ -448,20 +442,8 @@ export const practice: TopicPractice = {
             "Setting {{S'(x) = 0}}: {{2x = 128/x^2}} ⇒ {{x^3 = 64}} ⇒ {{x = 4}} m.\n" +
             "Second derivative test: {{S''(x) = 2 + 256/x^3}}, so {{S''(4) = 2 + 4 = 6 > 0}} (in fact {{S''(x) > 0}} for all {{x > 0}}), confirming a global minimum.\n" +
             "Corresponding height: {{h = 32/4^2 = 2}} m. Minimum surface area: {{S(4) = 16 + 32 = 48}} m².",
-          markScheme: [
-            { point: "Expresses {{h = 32/x^2}} from the volume constraint", keywords: ["32/x^2", "x^2 h = 32"] },
-            { point: "Substitutes into {{x^2 + 4xh}} forward cleanly to reach {{x^2 + 128/x}}", keywords: ["4xh", "4x(32/x^2)"] },
-            { point: "Differentiates accurately to {{S'(x) = 2x - 128/x^2}}", keywords: ["2x - 128/x^2", "128 x^(-1)"] },
-            { point: "Solves {{S'(x) = 0}} to obtain {{x^3 = 64}} ⇒ {{x = 4}} m", keywords: ["x^3 = 64", "x = 4"] },
-            { point: "Justifies minimum using {{S''(4) = 6 > 0}} (or sign change of {{S'}})", keywords: ["2 + 256/x^3", "s''(4) = 6"] },
-            { point: "Computes optimal height {{h = 2}} m and minimum area {{48}} m²", keywords: ["h = 2", "48"] },
-          ],
-          markbands: [
-            { band: "5–6", marks: [5, 6], descriptor: "Forward proof of {{S(x)}}, exact dimensions {{x = 4, h = 2}}, rigorous minimum justification via {{S''}}, and exact minimum area {{48}} m²." },
-            { band: "3–4", marks: [3, 4], descriptor: "Correct area derivation and {{x = 4}} found, but lacks minimum verification or omits {{h}} / minimum area." },
-            { band: "1–2", marks: [1, 2], descriptor: "Sets up constraint {{h = 32/x^2}} or attempts differentiation of {{S(x)}}." },
-            { band: "0", marks: [0, 0], descriptor: "No relevant progress." },
-          ],
+          markScheme: [{"point":"Expresses {{h = 32/x^2}} from the volume constraint","keywords":["32/x^2","x^2 h = 32"]},{"point":"Substitutes into {{x^2 + 4xh}} forward cleanly to reach {{x^2 + 128/x}}","keywords":["4xh","4x(32/x^2)"]},{"point":"Differentiates accurately to {{S'(x) = 2x - 128/x^2}}","keywords":["2x - 128/x^2","128 x^(-1)"]},{"point":"Solves {{S'(x) = 0}} to obtain {{x^3 = 64}} ⇒ {{x = 4}} m","keywords":["x^3 = 64","x = 4"]},{"point":"Justifies minimum using {{S''(4) = 6 > 0}} (or sign change of {{S'}})","keywords":["2 + 256/x^3","s''(4) = 6"]},{"point":"Finds the height {{h = 2}} m","keywords":["h = 32/4^2 = 2","h = 2"]},{"point":"Finds the minimum surface area {{48}} m²","keywords":["48"]}],
+          markbands: [{"band":"6–7","marks":[6,7],"descriptor":"Forward proof of {{S(x)}}, exact dimensions {{x = 4, h = 2}}, rigorous minimum justification via {{S''}}, and exact minimum area {{48}} m²."},{"band":"4–5","marks":[4,5],"descriptor":"Correct area derivation and {{x = 4}} found, but lacks minimum verification or omits {{h}} / minimum area."},{"band":"2–3","marks":[2,3],"descriptor":"Sets up constraint {{h = 32/x^2}} or attempts differentiation of {{S(x)}}."},{"band":"0–1","marks":[0,1],"descriptor":"No relevant progress."}],
         },
         {
           id: "5a-differentiation-p1-q10",
@@ -528,7 +510,7 @@ export const practice: TopicPractice = {
           traps: [
             {
               spec: { type: "number", value: 0 },
-              feedback: "Watch the sign: {{d/dx(ln(cos x)) = (-sin x)/(cos x) = -tan x}}, so {{-2(-tan x) = +2 tan x}}!",
+              feedback: "Watch the sign: {{d/dx(ln(cos x)) = (-sin x)/(cos x) = -tan x}}, so {{-2(-tan x) = +2 tan x}}.",
             },
           ],
           solution: [
@@ -577,15 +559,7 @@ export const practice: TopicPractice = {
             "Third application: {{lim_(x -> 0) (e^x + e^(-x))/(cos x) = (1 + 1)/1 = 2}}.\n" +
             "(b) As {{x -> 0^+}}, {{x^2 ln x}} has form {{0 * (-∞)}}. Rewrite as {{lim_(x -> 0^+) (ln x)/(x^(-2))}}, which has form {{-∞/∞}}.\n" +
             "Applying L'Hôpital: {{lim_(x -> 0^+) (1/x)/(-2 x^(-3)) = lim_(x -> 0^+) (-x^2)/2 = 0}}.",
-          markScheme: [
-            { point: "Verifies initial {{0/0}} form and applies L'Hôpital once to get {{(e^x + e^(-x) - 2)/(1 - cos x)}}", keywords: ["e^x + e^(-x) - 2", "1 - cos x"] },
-            { point: "Checks {{0/0}} again and differentiates a second time to {{(e^x - e^(-x))/(sin x)}}", keywords: ["(e^x - e^(-x))/(sin x)", "sin x"] },
-            { point: "Checks {{0/0}} a third time and differentiates to {{(e^x + e^(-x))/(cos x)}}", keywords: ["(e^x + e^(-x))/(cos x)", "cos x"] },
-            { point: "Evaluates the third limit cleanly to {{2}}", keywords: ["= 2", "(1 + 1)/1"] },
-            { point: "Rewrites {{0 * (-∞)}} as {{(ln x)/(x^(-2))}} and states {{-∞/∞}} form", keywords: ["(ln x)/(x^(-2))", "x^(-2)"] },
-            { point: "Applies L'Hôpital accurately to obtain {{(1/x)/(-2 x^(-3))}}", keywords: ["-2 x^(-3)", "1/x"] },
-            { point: "Simplifies to {{(-x^2)/2}} and concludes limit equals {{0}}", keywords: ["(-x^2)/2", "= 0"] },
-          ],
+          markScheme: [{"point":"(a) States the form {{0/0}} before each of the three applications of L'Hôpital's rule","keywords":["0/0"]},{"point":"(a) First application gives {{(e^x + e^(-x) - 2)/(1 - cos x)}}","keywords":["e^x + e^(-x) - 2","1 - cos x"]},{"point":"(a) Second application gives {{(e^x - e^(-x))/(sin x)}}","keywords":["/(sin x)"]},{"point":"(a) Third application gives {{(e^x + e^(-x))/(cos x)}}, so the limit is {{2}}","keywords":["(e^x + e^(-x))/(cos x)","(1 + 1)/1"]},{"point":"(b) Rewrites {{x^2 ln x}} as a quotient, {{(ln x)/(x^(-2))}}","keywords":["(ln x)/(x^(-2))","x^(-2)"]},{"point":"(b) Applies L'Hôpital accurately to obtain {{(1/x)/(-2 x^(-3))}}","keywords":["-2 x^(-3)","1/x"]},{"point":"(b) Simplifies to {{(-x^2)/2}} and concludes the limit equals {{0}}","keywords":["(-x^2)/2","= 0"]}],
           markbands: [
             { band: "6–7", marks: [6, 7], descriptor: "Rigorous verification of indeterminate forms before every L'Hôpital step, exact limit {{2}} in (a), clean quotient rewrite and limit {{0}} in (b)." },
             { band: "4–5", marks: [4, 5], descriptor: "Mostly accurate L'Hôpital steps across both parts with one minor sign slip or omitted indeterminate-form statement." },
@@ -606,7 +580,7 @@ export const practice: TopicPractice = {
           hints: [
             "Use the product rule on {{-xy}}: {{d/dx(-xy) = -y - x(dy/dx)}}.",
             "Set the numerator {{y - 2x = 0}} ⇒ {{y = 2x}} and substitute into the ORIGINAL curve {{x^2 - xy + y^2 = 12}}.",
-            "For (c), differentiate {{2x - y - x(dy/dx) + 2y(dy/dx) = 0}} implicitly again and plug in {{(2, 4)}} with {{dy/dx = 0}}!",
+            "For (c), differentiate {{2x - y - x(dy/dx) + 2y(dy/dx) = 0}} implicitly again and plug in {{(2, 4)}} with {{dy/dx = 0}}.",
           ],
           modelAnswer:
             "(a) Differentiating implicitly with respect to {{x}} gives {{2x - (y + x y') + 2y y' = 0}}.\n" +
@@ -654,7 +628,7 @@ export const practice: TopicPractice = {
           guideRef: "limits-rules-tangents",
           question:
             "Let {{f(x) = e^(0.5x) sin(x)}} with {{x}} in radians. Calculate {{f'(1.2)}}, giving your answer to 3 significant figures.",
-          answer: { type: "number", value: 1.51, tolerance: 0.015 },
+          answer: { type: "number", value: 1.51, tolerance: 0.005 },
           hints: [
             "Ensure your TI-Nspire CX is in RAD mode, then use `Menu → 4 Calculus → 1 Numerical Derivative at a Point` (or differentiate via product rule).",
             "Analytically, {{f'(x) = e^(0.5x)(0.5 sin x + cos x)}}.",
@@ -699,7 +673,7 @@ export const practice: TopicPractice = {
           guideRef: "curve-sketching-optimization-kinematics",
           question:
             "Find the x-coordinate of the local minimum of {{f(x) = x^3 - 4x^2 + 2x + 5}}, giving your answer to 3 significant figures.",
-          answer: { type: "number", value: 2.39, tolerance: 0.015 },
+          answer: { type: "number", value: 2.39, tolerance: 0.005 },
           hints: [
             "Solve {{f'(x) = 3x^2 - 8x + 2 = 0}} using the quadratic formula or TI-Nspire CX `Analyze Graph → Minimum`.",
             "Distinguish the local minimum from the local maximum using {{f''(x) = 6x - 8 > 0}}.",
@@ -743,7 +717,7 @@ export const practice: TopicPractice = {
           guideRef: "curve-sketching-optimization-kinematics",
           question:
             "Find the POSITIVE x-coordinate of the point of inflection of the bell curve {{f(x) = e^(-x^2)}}. Give your answer to 3 significant figures.",
-          answer: { type: "number", value: 0.707, tolerance: 0.01 },
+          answer: { type: "number", value: 0.707, tolerance: 0.0005 },
           hints: [
             "Compute {{f'(x) = -2x e^(-x^2)}} and apply the product rule again to find {{f''(x)}}.",
             "Solve {{(4x^2 - 2) e^(-x^2) = 0}} for {{x > 0}}.",
@@ -756,7 +730,7 @@ export const practice: TopicPractice = {
         {
           id: "5a-differentiation-p2-q06",
           kind: "written",
-          marks: 6,
+          marks: 8,
           difficulty: "core",
           level: "SL",
           commandTerm: "Show that",
@@ -776,25 +750,13 @@ export const practice: TopicPractice = {
             "Optimal height: {{h = 500/(pi * 4.3013^2) ≈ 8.6025 ≈ 8.60}} cm (3 s.f.).\n" +
             "(c) For general volume {{V = pi r^2 h}}, {{A(r) = 2 pi r^2 + 2V/r}}, so {{A'(r) = 4 pi r - 2V/r^2 = 0}} ⇒ {{2 pi r^3 = V}}.\n" +
             "Substituting {{V = pi r^2 h}} gives {{2 pi r^3 = pi r^2 h}}, and dividing by {{pi r^2 > 0}} proves {{h = 2r}}.",
-          markScheme: [
-            { point: "Writes {{h = 500/(pi r^2)}} and substitutes into {{2 pi r^2 + 2 pi r h}} cleanly", keywords: ["500/(pi r^2)", "2 pi r h"] },
-            { point: "Differentiates to {{A'(r) = 4 pi r - 1000/r^2}} and sets equal to {{0}}", keywords: ["4 pi r - 1000/r^2", "250/pi"] },
-            { point: "Calculates {{r = 4.30}} cm (3 s.f.) using full internal precision", keywords: ["4.30"] },
-            { point: "Justifies global minimum via {{A''(r) = 4 pi + 2000/r^3 > 0}}", keywords: ["2000/r^3", "global minimum"] },
-            { point: "Calculates optimal height {{h = 8.60}} cm (3 s.f.)", keywords: ["8.60"] },
-            { point: "Proves generally {{2 pi r^3 = V = pi r^2 h}} ⇒ {{h = 2r}}", keywords: ["2 pi r^3", "2v/r"] },
-          ],
-          markbands: [
-            { band: "5–6", marks: [5, 6], descriptor: "Clean forward area proof, accurate 3 s.f. radius and height with {{A'' > 0}} justification, and complete general proof of {{h = 2r}}." },
-            { band: "3–4", marks: [3, 4], descriptor: "Solves numerical part accurately to 3 s.f. with minor rounding/justification omission, or omits general proof in (c)." },
-            { band: "1–2", marks: [1, 2], descriptor: "Sets up constraint {{h = 500/(pi r^2)}} or differentiates {{A(r)}} correctly." },
-            { band: "0", marks: [0, 0], descriptor: "No relevant optimization work." },
-          ],
+          markScheme: [{"point":"(a) Writes the height as {{h = 500/(pi r^2)}}","keywords":["500/(pi r^2)"]},{"point":"(a) Substitutes into {{2 pi r^2 + 2 pi r h}} to reach {{A(r) = 2 pi r^2 + 1000/r}}","keywords":["2 pi r(500/(pi r^2))"]},{"point":"(b) Differentiates to {{A'(r) = 4 pi r - 1000/r^2}} and sets it equal to {{0}}","keywords":["4 pi r - 1000/r^2","250/pi"]},{"point":"(b) Calculates {{r = 4.30}} cm (3 s.f.)","keywords":["4.30"]},{"point":"(b) Justifies the minimum, e.g. {{A''(r) = 4 pi + 2000/r^3 > 0}}, or {{A'}} changes from negative to positive","keywords":["2000/r^3","global minimum"]},{"point":"(b) Calculates the height {{h = 8.60}} cm (3 s.f.)","keywords":["8.60"]},{"point":"(c) For a general volume, sets {{4 pi r - 2V/r^2 = 0}} to get {{2 pi r^3 = V}}","keywords":["4 pi r - 2v/r^2"]},{"point":"(c) Combines this with {{V = pi r^2 h}} to show {{h = 2r}}","keywords":["2 pi r^3 = pi r^2 h","proves {{h = 2r}}"]}],
+          markbands: [{"band":"7–8","marks":[7,8],"descriptor":"Clean forward area proof, accurate 3 s.f. radius and height with {{A'' > 0}} justification, and complete general proof of {{h = 2r}}."},{"band":"5–6","marks":[5,6],"descriptor":"Solves numerical part accurately to 3 s.f. with minor rounding/justification omission, or omits general proof in (c)."},{"band":"3–4","marks":[3,4],"descriptor":"Sets up constraint {{h = 500/(pi r^2)}} or differentiates {{A(r)}} correctly."},{"band":"0–2","marks":[0,2],"descriptor":"No relevant optimization work."}],
         },
         {
           id: "5a-differentiation-p2-q07",
           kind: "written",
-          marks: 6,
+          marks: 7,
           difficulty: "core",
           level: "SL",
           commandTerm: "Determine",
@@ -804,7 +766,7 @@ export const practice: TopicPractice = {
           hints: [
             "Factorise {{v(t) = 3(t - 1)(t - 5)}} and {{a(t) = 6(t - 3)}}.",
             "Slowing down occurs wherever {{v(t)}} and {{a(t)}} have OPPOSITE signs ({{v * a < 0}}).",
-            "For maximum speed {{|v(t)|}} on closed interval {{[0, 6]}}, compare the turning point of {{v}} at {{t = 3}} against BOTH endpoints {{t = 0}} and {{t = 6}}!",
+            "For maximum speed {{|v(t)|}} on closed interval {{[0, 6]}}, compare the turning point of {{v}} at {{t = 3}} against BOTH endpoints {{t = 0}} and {{t = 6}}.",
           ],
           modelAnswer:
             "(a) {{v(t) = s'(t) = 3t^2 - 18t + 15 = 3(t - 1)(t - 5)}} m s⁻¹; {{a(t) = v'(t) = 6t - 18 = 6(t - 3)}} m s⁻².\n" +
@@ -814,20 +776,8 @@ export const practice: TopicPractice = {
             "(d) Speed is {{|v(t)|}}. At the critical point {{a(t) = 0}} ({{t = 3}}), {{|v(3)| = |27 - 54 + 15| = |-12| = 12}} m s⁻¹.\n" +
             "Checking endpoints: {{|v(0)| = 15}} m s⁻¹ and {{|v(6)| = |108 - 108 + 15| = 15}} m s⁻¹.\n" +
             "Hence the maximum speed on {{[0, 6]}} is {{15}} m s⁻¹ (attained at {{t = 0}} and {{t = 6}}).",
-          markScheme: [
-            { point: "Finds {{v(t) = 3t^2 - 18t + 15}} and {{a(t) = 6t - 18}}", keywords: ["3t^2 - 18t + 15", "6t - 18"] },
-            { point: "Solves {{v(t) = 0}} to get {{t = 1}} s and {{t = 5}} s", keywords: ["t = 1", "t = 5"] },
-            { point: "Identifies opposite-sign condition {{v * a < 0}} for slowing down", keywords: ["opposite signs", "v * a < 0"] },
-            { point: "States both slowing-down intervals {{0 < t < 1}} and {{3 < t < 5}}", keywords: ["0 < t < 1", "3 < t < 5"] },
-            { point: "Evaluates speed at interior extremum {{|v(3)| = 12}} AND endpoints {{|v(0)| = |v(6)| = 15}}", keywords: ["|-12| = 12", "|v(0)| = 15"] },
-            { point: "Concludes maximum speed is {{15}} m s⁻¹", keywords: ["15"] },
-          ],
-          markbands: [
-            { band: "5–6", marks: [5, 6], descriptor: "Exact velocity/acceleration, both rest times, both slowing-down intervals, and endpoint comparison proving max speed {{15}} m s⁻¹." },
-            { band: "3–4", marks: [3, 4], descriptor: "Correct parts (a)–(b) and partial slowing-down or max-speed analysis (e.g. forgetting endpoints and stating {{12}})." },
-            { band: "1–2", marks: [1, 2], descriptor: "Finds {{v(t)}} and {{a(t)}} with limited follow-through." },
-            { band: "0", marks: [0, 0], descriptor: "No valid kinematics differentiation." },
-          ],
+          markScheme: [{"point":"(a) Finds {{v(t) = 3t^2 - 18t + 15}}","keywords":["3t^2 - 18t + 15"]},{"point":"(a) Finds {{a(t) = 6t - 18}}","keywords":["6t - 18"]},{"point":"(b) Solves {{v(t) = 0}} to get {{t = 1}} s and {{t = 5}} s","keywords":["t = 1","t = 5"]},{"point":"(c) Identifies opposite-sign condition {{v * a < 0}} for slowing down","keywords":["opposite signs","v * a < 0"]},{"point":"(c) States both slowing-down intervals {{0 < t < 1}} and {{3 < t < 5}}","keywords":["0 < t < 1","3 < t < 5"]},{"point":"(d) Evaluates speed at interior extremum {{|v(3)| = 12}} AND endpoints {{|v(0)| = |v(6)| = 15}}","keywords":["|-12| = 12","|v(0)| = 15"]},{"point":"(d) Concludes maximum speed is {{15}} m s⁻¹","keywords":["15"]}],
+          markbands: [{"band":"6–7","marks":[6,7],"descriptor":"Exact velocity/acceleration, both rest times, both slowing-down intervals, and endpoint comparison proving max speed {{15}} m s⁻¹."},{"band":"4–5","marks":[4,5],"descriptor":"Correct parts (a)–(b) and partial slowing-down or max-speed analysis (e.g. forgetting endpoints and stating {{12}})."},{"band":"2–3","marks":[2,3],"descriptor":"Finds {{v(t)}} and {{a(t)}} with limited follow-through."},{"band":"0–1","marks":[0,1],"descriptor":"No valid kinematics differentiation."}],
         },
         {
           id: "5a-differentiation-p2-q08",
@@ -838,7 +788,7 @@ export const practice: TopicPractice = {
           guideRef: "limits-rules-tangents",
           question:
             "The tangent to {{y = ln(x)}} at the point {{(a, ln a)}} passes through the origin {{(0, 0)}}. Calculate the value of {{a}}, giving your answer to 3 significant figures.",
-          answer: { type: "number", value: 2.72, tolerance: 0.015 },
+          answer: { type: "number", value: 2.72, tolerance: 0.005 },
           hints: [
             "Write the tangent equation at {{x = a}}: {{y - ln a = (1/a)(x - a)}}.",
             "Substitute {{x = 0, y = 0}} to solve for {{ln a}}, then exponentiate.",
@@ -860,7 +810,7 @@ export const practice: TopicPractice = {
           answer: { type: "number", value: 3 },
           hints: [
             "Differentiability at {{x = pi/2}} requires BOTH continuity and equal left/right derivatives.",
-            "Notice {{x^2 - pi x + (pi^2)/4 + 3 = (x - pi/2)^2 + 3}} — evaluate both its value and its derivative at {{x = pi/2}}!",
+            "Notice {{x^2 - pi x + (pi^2)/4 + 3 = (x - pi/2)^2 + 3}} — evaluate both its value and its derivative at {{x = pi/2}}.",
           ],
           solution: [
             "Rewrite the right branch as {{(x - pi/2)^2 + 3}}. At {{x = pi/2}}, its value is {{3}} and its derivative is {{2(x - pi/2) = 0}}.",
@@ -879,7 +829,7 @@ export const practice: TopicPractice = {
           answer: { type: "fraction", n: 1, d: 3, simplest: true },
           hints: [
             "Confirm {{0/0}} and apply L'Hôpital once using {{d/dx(arctan x) = 1/(1 + x^2)}}.",
-            "Simplify {{1 - 1/(1 + x^2)}} to {{x^2/(1 + x^2)}} before dividing by {{3x^2}}!",
+            "Simplify {{1 - 1/(1 + x^2)}} to {{x^2/(1 + x^2)}} before dividing by {{3x^2}}.",
           ],
           solution: [
             "Form {{0/0}} at {{x = 0}}. Applying L'Hôpital's rule: {{lim_(x -> 0) (1 - 1/(1 + x^2))/(3x^2)}}.",
@@ -896,7 +846,7 @@ export const practice: TopicPractice = {
           guideRef: "implicit-related-rates-trig-hl",
           question:
             "Water drains out of an inverted conical funnel of top radius {{4}} cm and height {{12}} cm at a constant rate of {{3}} cm³ s⁻¹ (so {{dV/dt = -3}}). Calculate {{dh/dt}} (in cm s⁻¹, to 3 significant figures, including sign) when the water depth is {{h = 6}} cm.",
-          answer: { type: "number", value: -0.239, tolerance: 0.005 },
+          answer: { type: "number", value: -0.239, tolerance: 0.0005 },
           hints: [
             "By similar triangles, {{r/h = 4/12 = 1/3}} ⇒ {{r = h/3}}.",
             "Substitute {{r = h/3}} into {{V = (1/3) pi r^2 h}}, differentiate with respect to {{t}}, then substitute {{dV/dt = -3}} and {{h = 6}}.",
@@ -962,7 +912,7 @@ export const practice: TopicPractice = {
             "A curve is defined implicitly by {{e^y + xy = e^2 + 2}}. (a) Verify that the point {{P(1, 2)}} lies on the curve. (b) Find {{dy/dx}} in terms of {{x}} and {{y}}. (c) Hence find the exact equation of the tangent line at {{P(1, 2)}}, and calculate its x-intercept to 3 significant figures.",
           hints: [
             "Substitute {{x = 1, y = 2}} into the left-hand side to verify {{P}} lies on the curve.",
-            "Remember the chain rule on {{e^y}}, the product rule on {{xy}}, and that {{e^2 + 2}} is a CONSTANT whose derivative is {{0}}!",
+            "Remember the chain rule on {{e^y}}, the product rule on {{xy}}, and that {{e^2 + 2}} is a CONSTANT whose derivative is {{0}}.",
             "Set {{y = 0}} in the exact tangent equation to solve cleanly for the x-intercept.",
           ],
           modelAnswer:
@@ -978,7 +928,7 @@ export const practice: TopicPractice = {
             { point: "Isolates {{dy/dx = (-y)/(e^y + x)}}", keywords: ["(-y)/(e^y + x)", "e^y + x"] },
             { point: "Evaluates exact gradient {{m_T = -2/(e^2 + 1)}} at {{(1, 2)}}", keywords: ["-2/(e^2 + 1)"] },
             { point: "Writes exact tangent equation {{y - 2 = (-2/(e^2 + 1))(x - 1)}}", keywords: ["y - 2 ="] },
-            { point: "Sets {{y = 0}} to obtain exact {{e^2 + 2}} and 3 s.f. value {{9.39}}", keywords: ["9.39", "x = e^2 + 2"] },
+            { point: "Sets {{y = 0}} to find the x-intercept {{9.39}} (3 s.f.); the exact value {{e^2 + 2}} is not required", keywords: ["9.39", "x = e^2 + 2"] },
           ],
           markbands: [
             { band: "5–6", marks: [5, 6], descriptor: "Complete verification, accurate implicit derivative, exact tangent equation, and exact/3 s.f. x-intercept {{9.39}}." },
@@ -999,7 +949,7 @@ export const practice: TopicPractice = {
             "Let {{f(x) = x/(x^2 + 4)}}. (a) Show that {{f'(x) = (4 - x^2)/(x^2 + 4)^2}} and find the exact coordinates of the local maximum and local minimum. (b) Show that {{f''(x) = (2x(x^2 - 12))/(x^2 + 4)^3}}. (c) Hence find the exact x-coordinates of all three points of inflection, justifying each one.",
           hints: [
             "Apply the quotient rule to {{x/(x^2 + 4)}} for (a), and test the sign of {{4 - x^2}} around {{x = ±2}}.",
-            "In (b), factor out {{2x(x^2 + 4)}} from the quotient-rule numerator BEFORE expanding so {{(x^2 + 4)}} cancels cleanly down to power {{3}}!",
+            "In (b), factor out {{2x(x^2 + 4)}} from the quotient-rule numerator BEFORE expanding so {{(x^2 + 4)}} cancels cleanly down to power {{3}}.",
             "In (c), solve {{2x(x^2 - 12) = 0}} and inspect the sign of {{f''(x)}} on all four intervals.",
           ],
           modelAnswer:
@@ -1017,8 +967,8 @@ export const practice: TopicPractice = {
             { point: "Applies quotient and chain rule to {{f'(x)}} with {{2(x^2 + 4)(2x)}}", keywords: ["2(x^2 + 4)(2x)", "(x^2 + 4)^4"] },
             { point: "Factors {{2x(x^2 + 4)}} and simplifies numerator cleanly to {{-x^2 - 4 - 8 + 2x^2 = x^2 - 12}}", keywords: ["-x^2 - 4 - 8 + 2x^2", "cancelling one factor"] },
             { point: "Solves {{f''(x) = 0}} for exact roots {{0}} and {{±2 sqrt(3)}}", keywords: ["2 sqrt(3)", "-2 sqrt(3)"] },
-            { point: "Notes denominator {{(x^2 + 4)^3 > 0}} always", keywords: ["(x^2 + 4)^3 > 0", "distinct simple roots"] },
-            { point: "Verifies concavity sign changes across all three roots", keywords: ["alternates sign", "-, +, -, +"] },
+            { point: "Tests the sign of {{f''(x)}} either side of each root, e.g. with test values, or by noting {{(x^2 + 4)^3 > 0}} so the sign is that of {{2x(x^2 - 12)}}", keywords: ["(x^2 + 4)^3 > 0", "distinct simple roots"] },
+            { point: "Concludes that {{f''(x)}} changes sign at all three roots ({{-, +, -, +}}), so all three are points of inflection", keywords: ["alternates sign", "-, +, -, +"] },
           ],
           markbands: [
             { band: "6–7", marks: [6, 7], descriptor: "Rigorous forward derivations of {{f'}} and {{f''}}, classified exact extrema, all three exact inflection x-values with complete sign-change proof." },
@@ -1041,7 +991,7 @@ export const practice: TopicPractice = {
           hints: [
             "In (a), apply L'Hôpital twice (checking {{0/0}} each time) to find {{L(k) = (k^2)/2}}.",
             "In (b), combine {{(e^(kh) - 1 - kh)/h^2 - (k^2)/2}} over common denominator {{h^2}}, then divide by {{h}} to obtain denominator {{h^3}}.",
-            "Apply L'Hôpital three times with respect to {{h}}!",
+            "Apply L'Hôpital three times with respect to {{h}}.",
           ],
           modelAnswer:
             "(a) At {{x = 0}}, {{(e^0 - 1 - 0)/0 = 0/0}} indeterminate form.\n" +
@@ -1053,16 +1003,7 @@ export const practice: TopicPractice = {
             "1st ({{0/0}}): {{lim_(h -> 0) (k e^(kh) - k - k^2 h)/(3h^2)}}.\n" +
             "2nd ({{0/0}}): {{lim_(h -> 0) (k^2 e^(kh) - k^2)/(6h)}}.\n" +
             "3rd ({{0/0}}): {{lim_(h -> 0) (k^3 e^(kh))/6 = (k^3)/6}}.",
-          markScheme: [
-            { point: "Checks {{0/0}} and applies L'Hôpital once to get {{(k e^(kx) - k)/(2x)}}", keywords: ["k e^(kx) - k", "2x"] },
-            { point: "Checks {{0/0}} again and applies L'Hôpital a second time to get {{(k^2 e^(kx))/2}}", keywords: ["k^2 e^(kx)"] },
-            { point: "Concludes {{L(k) = (k^2)/2}}", keywords: ["(k^2)/2"] },
-            { point: "Forms single quotient {{(e^(kh) - 1 - kh - (1/2) k^2 h^2)/h^3}}", keywords: ["(1/2) k^2 h^2", "h^3"] },
-            { point: "Applies 1st L'Hôpital step w.r.t. {{h}} to get {{(k e^(kh) - k - k^2 h)/(3h^2)}}", keywords: ["3h^2", "k^2 h"] },
-            { point: "Applies 2nd L'Hôpital step to get {{(k^2 e^(kh) - k^2)/(6h)}}", keywords: ["6h", "k^2 e^(kh) - k^2"] },
-            { point: "Applies 3rd L'Hôpital step to get {{(k^3 e^(kh))/6}}", keywords: ["k^3 e^(kh)"] },
-            { point: "Evaluates final limit to obtain {{f_k'(0) = (k^3)/6}}", keywords: ["(k^3)/6"] },
-          ],
+          markScheme: [{"point":"(a) States the form {{0/0}} before each of the two applications of L'Hôpital's rule","keywords":["0/0"]},{"point":"(a) First application gives {{(k e^(kx) - k)/(2x)}}","keywords":["k e^(kx) - k","2x"]},{"point":"(a) Second application gives {{(k^2 e^(kx))/2}}","keywords":["k^2 e^(kx)"]},{"point":"(a) Concludes {{L(k) = (k^2)/2}}","keywords":["l(k) = (k^2)/2"]},{"point":"(b) Uses {{f_k(0) = (k^2)/2}} in the definition and forms the single quotient {{(e^(kh) - 1 - kh - (1/2) k^2 h^2)/h^3}}","keywords":["(1/2) k^2 h^2","h^3"]},{"point":"(b) First application with respect to {{h}} gives {{(k e^(kh) - k - k^2 h)/(3h^2)}}","keywords":["3h^2","k^2 h)/"]},{"point":"(b) Second application gives {{(k^2 e^(kh) - k^2)/(6h)}}","keywords":["6h","k^2 e^(kh) - k^2"]},{"point":"(b) Third application gives {{(k^3 e^(kh))/6}}, so {{f_k'(0) = (k^3)/6}}","keywords":["k^3 e^(kh)","(k^3)/6"]}],
           markbands: [
             { band: "7–8", marks: [7, 8], descriptor: "Complete, rigorous L'Hôpital proofs for both {{L(k) = (k^2)/2}} and {{f_k'(0) = (k^3)/6}} with clean algebra and form checks throughout." },
             { band: "5–6", marks: [5, 6], descriptor: "Part (a) fully correct and part (b) set up cleanly as an {{h^3}} quotient, with one minor algebraic or differentiation slip." },
@@ -1096,7 +1037,7 @@ export const practice: TopicPractice = {
       traps: [
         {
           spec: { type: "number", value: -2 },
-          feedback: "Re-read the domain condition carefully: the question specifies {{a > 0}}!",
+          feedback: "Re-read the domain condition carefully: the question specifies {{a > 0}}.",
         },
       ],
       solution: [
@@ -1118,13 +1059,13 @@ export const practice: TopicPractice = {
       answer: { type: "number", value: 108 },
       hints: [
         "By symmetry, let the upper-right vertex be {{(x, 27 - x^2)}} with {{0 < x < 3 sqrt(3)}}.",
-        "Then the full width of the rectangle is {{2x}} (not {{x}}!), so {{A(x) = 2x(27 - x^2)}}.",
+        "Then the full width of the rectangle is {{2x}} (not {{x}}), so {{A(x) = 2x(27 - x^2)}}.",
         "Solve {{A'(x) = 0}}, verify {{A''(x) < 0}}, and compute the maximum area.",
       ],
       traps: [
         {
           spec: { type: "number", value: 54 },
-          feedback: "Careful! The rectangle spans from {{-x}} to {{+x}}, so its width is {{2x}}, doubling the area to {{108}}!",
+          feedback: "Careful! The rectangle spans from {{-x}} to {{+x}}, so its width is {{2x}}, doubling the area to {{108}}.",
         },
       ],
       solution: [
@@ -1157,7 +1098,7 @@ export const practice: TopicPractice = {
     {
       id: "5a-differentiation-ch-q04",
       kind: "written",
-      marks: 6,
+      marks: 8,
       difficulty: "challenge",
       level: "SL",
       commandTerm: "Analyse",
@@ -1166,7 +1107,7 @@ export const practice: TopicPractice = {
         "Consider the quartic {{f(x) = x^4 - 4a x^3}} where {{a > 0}} is a positive constant. (a) Find all stationary points in terms of {{a}}. (b) Evaluate {{f''(0)}} and explain why the second derivative test fails at {{x = 0}}. (c) Classify BOTH stationary points rigorously and find the coordinates of ALL points of inflection in terms of {{a}}.",
       hints: [
         "Factorise {{f'(x) = 4x^2 (x - 3a)}} and {{f''(x) = 12x(x - 2a)}}.",
-        "Around {{x = 0}}, inspect the sign of {{4x^2 (x - 3a)}} just left and just right of {{0}} (remember {{a > 0}}!).",
+        "Around {{x = 0}}, inspect the sign of {{4x^2 (x - 3a)}} just left and just right of {{0}} (remember {{a > 0}}).",
         "Check BOTH roots of {{f''(x) = 0}} for sign changes and substitute each back into {{f(x)}}.",
       ],
       modelAnswer:
@@ -1176,20 +1117,8 @@ export const practice: TopicPractice = {
         "(c) Sign chart of {{f'(x) = 4x^2(x - 3a)}} near {{x = 0}}: since {{4x^2 > 0}} and {{x - 3a < 0}} on both sides of {{0}}, {{f'(x)}} remains negative ({{- -> -}}), proving {{(0, 0)}} is a stationary point of inflection.\n" +
         "At {{x = 3a}}, {{f''(3a) = 12(3a)(a) = 36 a^2 > 0}}, confirming {{(3a, -27 a^4)}} is a local minimum.\n" +
         "Inflection candidates from {{f''(x) = 12x(x - 2a) = 0}}: {{x = 0}} (where {{f''}} switches {{+ -> -}}) and {{x = 2a}} (where {{f''}} switches {{- -> +}}). Since {{f(2a) = 16 a^4 - 32 a^4 = -16 a^4}}, the points of inflection are {{(0, 0)}} and {{(2a, -16 a^4)}}.",
-      markScheme: [
-        { point: "Differentiates and factorises {{f'(x) = 4x^2(x - 3a)}} to find stationary coordinates {{(0, 0)}} and {{(3a, -27 a^4)}}", keywords: ["4x^2(x - 3a)", "-27 a^4"] },
-        { point: "Computes {{f''(x) = 12x(x - 2a)}} and notes {{f''(0) = 0}} makes second derivative test inconclusive", keywords: ["12x(x - 2a)", "inconclusive"] },
-        { point: "Uses first-derivative sign chart ({{- -> -}}) around {{x = 0}} to prove stationary inflection at {{(0, 0)}}", keywords: ["stationary point of inflection", "remains negative"] },
-        { point: "Proves local minimum at {{(3a, -27 a^4)}} via {{f''(3a) = 36 a^2 > 0}}", keywords: ["36 a^2", "local minimum"] },
-        { point: "Identifies second inflection candidate {{x = 2a}} with coordinate {{(2a, -16 a^4)}}", keywords: ["-16 a^4", "(2a, -16 a^4)"] },
-        { point: "Verifies concavity sign changes across BOTH {{x = 0}} and {{x = 2a}}", keywords: ["+ -> -", "- -> +"] },
-      ],
-      markbands: [
-        { band: "5–6", marks: [5, 6], descriptor: "Exact parametric coordinates for both stationary points and both inflection points, clear explanation of why {{f''(0) = 0}} is inconclusive, and complete sign analyses." },
-        { band: "3–4", marks: [3, 4], descriptor: "Correct derivatives and stationary points, but misses one inflection coordinate or omits sign-change proof." },
-        { band: "1–2", marks: [1, 2], descriptor: "Computes {{f'}} and {{f''}} accurately in terms of {{a}}." },
-        { band: "0", marks: [0, 0], descriptor: "No relevant calculus progress." },
-      ],
+      markScheme: [{"point":"(a) Solves {{f'(x) = 4x^3 - 12a x^2 = 0}} to get {{x = 0}} and {{x = 3a}}","keywords":["4x^2(x - 3a)","4x^2 (x - 3a)"]},{"point":"(a) Gives both stationary points, {{(0, 0)}} and {{(3a, -27 a^4)}}","keywords":["-27 a^4"]},{"point":"(b) Finds {{f''(x) = 12x^2 - 24ax}} and so {{f''(0) = 0}}","keywords":["12x(x - 2a)","12x^2 - 24ax"]},{"point":"(b) Explains that {{f'' = 0}} leaves the test inconclusive: the point could be a maximum, a minimum or a stationary inflection","keywords":["inconclusive","cannot distinguish"]},{"point":"(c) Shows {{(0, 0)}} is a stationary point of inflection, e.g. {{f'(x)}} is negative on both sides of {{x = 0}}","keywords":["stationary point of inflection","remains negative"]},{"point":"(c) Shows {{(3a, -27 a^4)}} is a local minimum, e.g. {{f''(3a) = 36 a^2 > 0}}","keywords":["36 a^2"]},{"point":"(c) Finds the other point of inflection, {{(2a, -16 a^4)}}","keywords":["-16 a^4"]},{"point":"(c) Shows {{f''(x)}} changes sign at {{x = 0}} and at {{x = 2a}}","keywords":["+ -> -","- -> +"]}],
+      markbands: [{"band":"7–8","marks":[7,8],"descriptor":"Exact parametric coordinates for both stationary points and both inflection points, clear explanation of why {{f''(0) = 0}} is inconclusive, and complete sign analyses."},{"band":"5–6","marks":[5,6],"descriptor":"Correct derivatives and stationary points, but misses one inflection coordinate or omits sign-change proof."},{"band":"3–4","marks":[3,4],"descriptor":"Computes {{f'}} and {{f''}} accurately in terms of {{a}}."},{"band":"0–2","marks":[0,2],"descriptor":"No relevant calculus progress."}],
     },
     {
       id: "5a-differentiation-ch-q05",
@@ -1205,7 +1134,7 @@ export const practice: TopicPractice = {
       hints: [
         "Expand {{cos(x + h) = cos x cos h - sin x sin h}} inside the difference quotient.",
         "Group the {{cos x}} terms together so you isolate {{(cos h - 1)/h}} and {{(sin h)/h}}.",
-        "In (b), notice that {{sqrt(3)/2 = cos(pi/6)}} — recognise the exact definition of a derivative at {{x = pi/6}}!",
+        "In (b), notice that {{sqrt(3)/2 = cos(pi/6)}} — recognise the exact definition of a derivative at {{x = pi/6}}.",
       ],
       modelAnswer:
         "(a) By definition, form the difference quotient {{(cos(x + h) - cos x)/h}} and take the limit as {{h -> 0}}.\n" +
@@ -1258,15 +1187,7 @@ export const practice: TopicPractice = {
         "Setting {{g'(x) = 0}} yields {{x = 1}}. Evaluating {{g(1) = arctan(1) - (1/2) ln 2 = pi/4 - (1/2) ln 2}}.\n" +
         "Since {{1 + x^2 > 0}} for all real {{x}}, {{g'(x) > 0}} for {{x < 1}} and {{g'(x) < 0}} for {{x > 1}}.\n" +
         "Therefore {{(1, pi/4 - (1/2) ln 2)}} is a local (and global) maximum.",
-      markScheme: [
-        { point: "Sets {{y = arctan x}} ⇒ {{tan y = x}} and differentiates implicitly to {{sec^2 y (dy/dx) = 1}}", keywords: ["tan y = x", "sec^2 y (dy/dx) = 1"] },
-        { point: "Applies identity {{sec^2 y = 1 + tan^2 y}} to express {{dy/dx}} cleanly in {{x}}", keywords: ["1 + tan^2 y"] },
-        { point: "Concludes {{d/dx(arctan x) = 1/(1 + x^2)}}", keywords: ["1/(sec^2 y)"] },
-        { point: "Differentiates {{g(x)}} accurately and combines into {{(1 - x)/(1 + x^2)}}", keywords: ["(1 - x)/(1 + x^2)", "(2x)/(1 + x^2)"] },
-        { point: "Solves {{g'(x) = 0}} to obtain {{x = 1}}", keywords: ["x = 1"] },
-        { point: "Computes exact y-coordinate {{pi/4 - (1/2) ln 2}}", keywords: ["pi/4 - (1/2) ln 2", "arctan(1)"] },
-        { point: "Justifies local/global maximum via sign change of {{g'(x)}} from positive to negative", keywords: ["g'(x) > 0", "global) maximum"] },
-      ],
+      markScheme: [{"point":"(a) Sets {{y = arctan x}}, so {{tan y = x}}","keywords":["tan y = x"]},{"point":"(a) Differentiates implicitly to {{sec^2 y (dy/dx) = 1}}","keywords":["sec^2 y (dy/dx) = 1"]},{"point":"(a) Uses {{sec^2 y = 1 + tan^2 y = 1 + x^2}} to conclude {{dy/dx = 1/(1 + x^2)}}","keywords":["1 + tan^2 y"]},{"point":"(b) Differentiates {{g(x)}} accurately and combines into {{(1 - x)/(1 + x^2)}}","keywords":["(1 - x)/(1 + x^2)","(2x)/(1 + x^2)"]},{"point":"(b) Solves {{g'(x) = 0}} to obtain {{x = 1}}","keywords":["x = 1"]},{"point":"(b) Computes exact y-coordinate {{pi/4 - (1/2) ln 2}}","keywords":["pi/4 - (1/2) ln 2","arctan(1)"]},{"point":"(b) Justifies local/global maximum via sign change of {{g'(x)}} from positive to negative","keywords":["g'(x) > 0","global) maximum"]}],
       markbands: [
         { band: "6–7", marks: [6, 7], descriptor: "Complete implicit proof of {{d/dx(arctan x)}}, clean simplification of {{g'(x)}}, exact coordinates {{(1, pi/4 - (1/2) ln 2)}}, and rigorous maximum justification." },
         { band: "4–5", marks: [4, 5], descriptor: "Correct proof in (a) and {{x = 1}} found in (b), with minor slip in exact y-value or sign justification." },
@@ -1327,7 +1248,7 @@ export const practice: TopicPractice = {
         "(c) Verify directly that for {{n = 1}}, {{f_1(x) = x e^(-x)}} has only ONE point of inflection on {{x > 0}} (at {{x = 2}}), explaining why the general formula {{n - sqrt(n)}} does not yield a second interior inflection point. (2 marks)",
       hints: [
         "Factor {{x^(n - 1) e^(-x)}} out of {{f_n'(x)}} so the sign depends solely on {{(n - x)}} for {{x > 0}}.",
-        "When differentiating {{f_n'(x) = (n x^(n - 1) - x^n) e^(-x)}}, factor out {{x^(n - 2) e^(-x)}} to expose a clean quadratic in {{x}}!",
+        "When differentiating {{f_n'(x) = (n x^(n - 1) - x^n) e^(-x)}}, factor out {{x^(n - 2) e^(-x)}} to expose a clean quadratic in {{x}}.",
         "Complete the square on {{x^2 - 2nx + n(n - 1) = (x - n)^2 - n}} to solve instantly for {{x = n ± sqrt(n)}}.",
       ],
       modelAnswer:

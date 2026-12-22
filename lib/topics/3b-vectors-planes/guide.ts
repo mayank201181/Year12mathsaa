@@ -30,13 +30,13 @@ export const guide: TopicGuide = {
 - The **position vector** of point A(a₁, a₂, a₃) relative to the origin O(0, 0, 0) is **a** = OA = (a₁, a₂, a₃).
 - The **displacement vector** from A to B is **AB** = **b** − **a** = (b₁ − a₁, b₂ − a₂, b₃ − a₃) ("head minus tail").
 - The **magnitude** (length) is {{|v| = sqrt(v_1^2 + v_2^2 + v_3^2)}}.
-- The **unit vector** in the same direction as a non-zero vector **v** is {{v_hat = v / |v|}}, which has magnitude 1. Scaling a unit vector by k produces a vector of length |k| parallel to **v**.
+- The **unit vector** in the same direction as a non-zero vector **v** is **v̂** = {{v / |v|}}, which has magnitude 1. Scaling a unit vector by k produces a vector of length |k| parallel to **v**.
 
 ### Collinearity & Vector Geometry Proofs
 Two non-zero vectors **u** and **v** are **parallel** if and only if **u** = k**v** for some scalar k ≠ 0 (same direction if k > 0, opposite if k < 0). Three points A, B, C are **collinear** if **AB** = k**AC** (parallel vectors sharing a common point A).
 
-In HL geometric proofs (midpoints, centroids, diagonals of parallelograms, ratio division), express every segment in terms of two or three non-coplanar base vectors:
-- If M divides segment AB in the ratio m : n (so AM : MB = m : n), its position vector is {{m_vec = (n a + m b)/(m + n)}}.
+In HL geometric proofs (midpoints, centroids, diagonals of parallelograms, ratio division), express every segment in terms of two non-parallel (or three non-coplanar) base vectors:
+- If M divides segment AB in the ratio m : n (so AM : MB = m : n), its position vector is **OM** = {{(n a + m b)/(m + n)}}.
 - Setting m = n = 1 gives the midpoint {{(a + b)/2}}; in triangle ABC, the centroid G has position vector {{(a + b + c)/3}}.
 
 ### The Scalar (Dot) Product
@@ -48,7 +48,7 @@ Key algebraic properties of the dot product:
 - **Commutative & Distributive**: **v** · **w** = **w** · **v**, and **u** · (**v** + **w**) = **u** · **v** + **u** · **w**.
 - **Self-dot = squared length**: {{v · v = |v|^2}}. This is the secret weapon in HL algebraic vector proofs (e.g. expanding {{|v + w|^2 = |v|^2 + 2 v · w + |w|^2}}).
 - **Perpendicularity**: Non-zero vectors **v** and **w** are perpendicular (**v** ⊥ **w**) if and only if **v** · **w** = 0.
-- **Acute vs obtuse angle**: **v** · **w** > 0 means θ is acute; **v** · **w** < 0 means θ is obtuse. To find the **acute angle** between two lines (which have no single arrowhead orientation), take the absolute value: {{cos θ = |v · w| / (|v| |w|)}}.`,
+- **Acute vs obtuse angle**: **v** · **w** > 0 means θ is acute (or 0°, if they point the same way); **v** · **w** < 0 means θ is obtuse (or 180°, if they point opposite ways). To find the **acute angle** between two lines (which have no single arrowhead orientation), take the absolute value: {{cos θ = |v · w| / (|v| |w|)}}.`,
       diagram: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" role="img" aria-label="3D coordinate axes showing position vectors a and b, displacement vector AB = b - a, and the geometric projection |v| cos theta of the dot product">
   <rect x="0" y="0" width="460" height="250" rx="12" fill="#f8fafc"/>
   <!-- Left panel: 3D Position & Displacement -->
@@ -64,7 +64,7 @@ Key algebraic properties of the dot product:
   <polygon points="41,221 50,219 46,213" fill="#94a3b8"/>
   <text x="36" y="216" font-size="11" font-weight="700" fill="#475569">x</text>
   <circle cx="110" cy="170" r="3" fill="#0f172a"/>
-  <text x="97" y="166" font-size="11" font-weight="700" fill="#0f172a">O</text>
+  <text x="114" y="185" font-size="11" font-weight="700" fill="#0f172a">O</text>
   <!-- Vector OA (a) to (68, 128) -->
   <line x1="110" y1="170" x2="72" y2="132" stroke="#2563eb" stroke-width="2.4"/>
   <polygon points="68,128 77,131 71,137" fill="#2563eb"/>
@@ -202,7 +202,7 @@ Given L₁: **r** = **a**₁ + λ**b**₁ and L₂: **r** = **a**₂ + μ**b**�
    - **Yes (parallel directions)**: Check if **a**₂ lies on L₁ (i.e. **a**₂ − **a**₁ is parallel to **b**₁).
      - If yes → **Coincident** (identical lines, infinitely many points in common).
      - If no → **Parallel and distinct** (zero points in common, coplanar).
-   - **No (non-parallel directions)**: Equate x- and y-components to solve the 2×2 system for (λ, μ), then **substitute both into the third (z-) equation**:
+   - **No (non-parallel directions)**: Equate x- and y-components to solve the 2×2 system for (λ, μ), then **substitute both into the third (z-) equation**. (If the x- and y-equations contradict each other, the lines are already skew. If they do not fix a unique (λ, μ), solve one of them with the z-equation instead.)
      - If the z-equation is satisfied → **Intersecting** (unique common point, coplanar).
      - If the z-equation gives a contradiction (e.g. 3 = 5) → **Skew** (non-parallel, non-intersecting, non-coplanar).`,
       diagram: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" role="img" aria-label="Cuboid showing two skew lines L1 on the top face and L2 on the bottom face connected by a unique vertical common perpendicular">
@@ -220,7 +220,7 @@ Given L₁: **r** = **a**₁ + λ**b**₁ and L₂: **r** = **a**₂ + μ**b**�
   <!-- Line L2 on bottom plane -->
   <line x1="65" y1="184" x2="395" y2="156" stroke="#2563eb" stroke-width="2.8"/>
   <polygon points="399,156 390,152 391,160" fill="#2563eb"/>
-  <text x="392" y="176" font-size="11" font-weight="700" fill="#1d4ed8">L₂: r = a₂ + μb₂</text>
+  <text x="366" y="176" font-size="11" font-weight="700" fill="#1d4ed8">L₂: r = a₂ + μb₂</text>
   <!-- Line L1 on top plane (different direction) -->
   <line x1="130" y1="56" x2="335" y2="92" stroke="#059669" stroke-width="2.8"/>
   <polygon points="339,93 331,87 329,95" fill="#059669"/>
@@ -239,7 +239,7 @@ Given L₁: **r** = **a**₁ + λ**b**₁ and L₂: **r** = **a**₂ + μ**b**�
       diagramCaption:
         "Two skew lines L₁ and L₂ always lie in a unique pair of parallel planes separated by the length of their common perpendicular segment.",
       whyItWorks:
-        "Why does setting **a**₁ + λ**b**₁ = **a**₂ + μ**b**₂ create an overdetermined system? In 3D, a vector equality gives 3 scalar equations (for x, y, z) but only 2 unknowns (λ, μ). Geometrically, any two non-parallel directions **b**₁ and **b**₂ span a 2D plane family; solving the first two equations finds the unique (λ, μ) where the lines' shadows cross in the xy-plane, and the third equation checks whether the two lines are at the same height z at that crossing!",
+        "Why does setting **a**₁ + λ**b**₁ = **a**₂ + μ**b**₂ create an overdetermined system? In 3D, a vector equality gives 3 scalar equations (for x, y, z) but only 2 unknowns (λ, μ). Geometrically, any two non-parallel directions **b**₁ and **b**₂ span a 2D plane family; solving the first two equations finds the unique (λ, μ) where the lines' shadows cross in the xy-plane (as long as the shadows are not parallel to each other), and the third equation checks whether the two lines are at the same height z at that crossing!",
       workedExamples: [
         {
           title: "Cartesian to Vector Form & Point Membership",
@@ -480,7 +480,7 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
    - *Method 1 (Foot of perpendicular F)*: Let F have position **a** + λ**b**. Solve **PF** · **b** = 0 for λ, then D = |**PF**|. (Best when the question also asks for F or reflection P'!)
    - *Method 2 (Cross product area)*: {{D = |AP × b| / |b|}} (parallelogram area divided by base |**b**|!).
 3. **Shortest distance between two skew lines** L₁ (**a**₁, **b**₁) and L₂ (**a**₂, **b**₂):
-   Project any connecting vector **a**₂ − **a**₁ onto the unit common normal **n** = **b**₁ × **b**₂:
+   Project any connecting vector **a**₂ − **a**₁ onto the common normal direction **n** = **b**₁ × **b**₂:
    {{D = |(a_2 - a_1) · (b_1 × b_2)| / |b_1 × b_2|}}.
    (Alternatively, find endpoints P(λ) ∈ L₁ and Q(μ) ∈ L₂ by solving **PQ** · **b**₁ = 0 and **PQ** · **b**₂ = 0 simultaneously.)`,
       diagram: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" role="img" aria-label="3D projection showing a line L piercing plane Pi at I, plane normal n, angle theta between direction b and n, complementary line-plane angle alpha = 90 degrees minus theta, and perpendicular foot F from P to Pi">
@@ -501,7 +501,7 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
   <line x1="100" y1="204" x2="145" y2="178" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
   <line x1="145" y1="178" x2="318" y2="79" stroke="#2563eb" stroke-width="2.8"/>
   <polygon points="323,76 313,77 318,84" fill="#2563eb"/>
-  <text x="234" y="108" font-size="11.5" font-weight="700" fill="#1d4ed8">Line L (dir b)</text>
+  <text x="186" y="100" font-size="11.5" font-weight="700" fill="#1d4ed8">Line L (dir b)</text>
   <!-- Point P(305, 86) and perpendicular drop PF to F(305, 178) -->
   <line x1="305" y1="86" x2="305" y2="178" stroke="#059669" stroke-width="2.4"/>
   <rect x="293" y="166" width="12" height="12" fill="none" stroke="#059669" stroke-width="1.4"/>
@@ -511,7 +511,7 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
   <text x="314" y="191" font-size="11.5" font-weight="700" fill="#047857">F (foot)</text>
   <text x="316" y="136" font-size="11" font-weight="700" fill="#047857">D = |PF|</text>
   <circle cx="145" cy="178" r="3.8" fill="#1d4ed8"/>
-  <text x="132" y="194" font-size="11.5" font-weight="700" fill="#1d4ed8">I</text>
+  <text x="150" y="194" font-size="11.5" font-weight="700" fill="#1d4ed8">I</text>
   <!-- Angle theta between n and L at I -->
   <path d="M 145,134 A 44,44 0 0,1 183,156" fill="none" stroke="#dc2626" stroke-width="2"/>
   <text x="163" y="131" font-size="11.5" font-weight="700" fill="#b91c1c">θ</text>
@@ -574,7 +574,7 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
         "Line–line and plane–plane acute angles use **arccos**; line–plane acute angle uses **arcsin** (because you compare a line direction against a plane NORMAL).",
         "When computing the distance between parallel planes ax + by + cz = d₁ and kax + kby + kcz = d₂, divide the second equation by k FIRST so both share the exact same normal (a, b, c).",
         "To reflect a point P across a plane Π (or line L), find the foot of the perpendicular F first, then use **OF** = ½(**OP** + **OP'**) ⇒ **OP'** = 2**OF** − **OP**.",
-        "For 3-plane geometry questions with a parameter k, row-reduce the augmented matrix [A | d] (or compute det A = 0 first), then distinguish 'sheaf' (consistent, 0 = 0) from 'prism / parallel planes' (inconsistent, 0 = c ≠ 0) by checking if any two normals are parallel.",
+        "For 3-plane geometry questions with a parameter k, row-reduce the augmented matrix [A | d] (or solve det A = 0 first). The final row separates 'sheaf' (consistent, 0 = 0) from 'prism / parallel planes' (inconsistent, 0 = c ≠ 0); then check whether any two normals are parallel to tell a prism from parallel planes.",
       ],
       strategies: [
         "Always check whether a question asks for the angle in **degrees** or **radians**, and whether it specifies the **acute** angle!",
@@ -595,7 +595,7 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
       },
       {
         front: "Unit vector in the direction of a non-zero vector **v**",
-        back: "{{v_hat = v / |v|}}, where {{|v| = sqrt(v_1^2 + v_2^2 + v_3^2)}}.",
+        back: "**v̂** = {{v / |v|}}, where {{|v| = sqrt(v_1^2 + v_2^2 + v_3^2)}}.",
         level: "HL",
       },
       {
@@ -670,7 +670,7 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
       },
     ],
     mustKnow: [
-      "A 3D line is NEVER written as a single equation ax + by + cz = d — that is a plane! A line needs either **r** = **a** + λ**b** or TWO equal Cartesian ratios.",
+      "A 3D line is NEVER written as a single equation ax + by + cz = d — that is a plane! A line needs either **r** = **a** + λ**b** or TWO Cartesian equations, as in {{(x - a_1)/b_1 = (y - a_2)/b_2 = (z - a_3)/b_3}} (three equal ratios).",
       "Always place vectors tail-to-tail when computing an interior angle of a polygon (e.g. angle at B uses **BA** and **BC**, not **AB** and **BC**).",
       "Always use TWO distinct parameters (λ and μ) when testing whether two 3D lines intersect, and ALWAYS check all three coordinates (x, y, and z).",
       "Cross product is ONLY defined in 3D here, outputs a VECTOR perpendicular to both inputs, and reverses sign when inputs are swapped (**v** × **w** = −**w** × **v**).",
@@ -721,7 +721,7 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
     examMistakes: [
       "Forgetting the negative sign on the j-component when expanding the 3×3 determinant for **u** × **v** — always dot your answer with both **u** and **v** to catch this instantly!",
       "Leaving the answer to 'Find the acute angle' as an obtuse angle (e.g. 124° instead of 56°) because the absolute value bars were omitted around **v** · **w**.",
-      "Writing a point's coordinates (3, 1, −2) when asked for a position vector (or omitting '**r** =' in a vector equation of a line/plane — IB markschemes penalise missing '**r** =').",
+      "Writing a point's coordinates (3, 1, −2) when asked for a position vector, which on paper should be a column vector or 3**i** + **j** − 2**k** (or omitting '**r** =' in a vector equation of a line/plane — IB markschemes penalise missing '**r** =').",
       "Forgetting to divide by |**n**| in the point-to-plane distance formula (giving |ax₀ + by₀ + cz₀ − d| instead of |ax₀ + by₀ + cz₀ − d| / |**n**|).",
       "In a 3-plane parameter question, finding k from det(A) = 0 and stopping without checking whether the resulting system has infinitely many solutions (sheaf) or no solutions (prism).",
       "Confusing speed |**v**| with velocity vector **v**, or computing shortest distance between two moving ships at a fixed line-intersection point instead of minimising |**r**₂(t) − **r**₁(t)| over time t.",
@@ -756,13 +756,13 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
         title: "3D Graphics, Ray Tracing & Lighting Shaders",
         emoji: "🎮",
         detail:
-          "Every pixel in a 3D video game computes the cross product of triangle edges to find each polygon's surface normal **n**, then dots **n** with the light-ray direction to shade brightness — and solves billions of line–plane intersections per second!",
+          "A 3D game engine uses the cross product of two triangle edges to find each polygon's surface normal **n**, then dots **n** with the light-ray direction to set how bright its pixels are — and ray tracing solves billions of line–plane intersections per second!",
       },
       {
         title: "Aviation & Drone Airspace Separation (TCAS)",
         emoji: "✈️",
         detail:
-          "Air traffic control models flight corridors as 3D vector lines **r**(t) = **r**₀ + t**v**. Safe flight paths are skew lines whose shortest distance and closest-approach time keep aircraft separated by required vertical and horizontal minima.",
+          "An aircraft in steady flight follows a 3D vector line **r**(t) = **r**₀ + t**v**. Two level routes that cross at different altitudes are skew lines. The gap between the routes is not the gap between the aircraft, so controllers check that the aircraft themselves keep the required vertical or horizontal separation, even at the time of closest approach.",
       },
       {
         title: "Architectural Space Frames & Singapore Skylines",
@@ -774,7 +774,7 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
         title: "Crystallography & X-Ray Diffraction",
         emoji: "💎",
         detail:
-          "Mineralogists describe crystal lattice planes using Miller indices (h, k, l) — literally the normal vector **n** of parallel atomic planes — and compute interplanar spacing via the exact parallel-plane distance formula!",
+          "Mineralogists describe crystal lattice planes using Miller indices (h, k, l) — in a cubic crystal, literally the normal vector **n** of the parallel atomic planes — and compute interplanar spacing via the exact parallel-plane distance formula!",
       },
       {
         title: "Robotic Arm Torque & Kinematics",
@@ -808,74 +808,74 @@ Solving a 3×3 linear system corresponds to intersecting three planes Π₁, Π�
     formulas: [
       {
         name: "3D Magnitude & Unit Vector",
-        formula: "{{|v| = sqrt(v_1^2 + v_2^2 + v_3^2)}},  {{v_hat = v / |v|}}",
-        note: "HL Formula Booklet (AHL 3.12)",
+        formula: "{{|v| = sqrt(v_1^2 + v_2^2 + v_3^2)}},  unit vector **v̂** = {{v / |v|}}",
+        note: "Magnitude: Formula Booklet (AHL 3.12). Unit vector: not in booklet — memorise!",
         level: "HL",
       },
       {
         name: "Scalar (Dot) Product",
         formula: "{{v · w = v_1 w_1 + v_2 w_2 + v_3 w_3 = |v| |w| cos θ}}",
-        note: "Perpendicular iff v · w = 0 (non-zero vectors)",
+        note: "Formula Booklet (AHL 3.13). Perpendicular iff v · w = 0 (non-zero vectors)",
         level: "HL",
       },
       {
         name: "Angle Between Two Vectors / Lines",
         formula: "{{cos θ = (v · w) / (|v| |w|)}}  (acute for lines: use {{|v · w|}})",
-        note: "AHL 3.13",
+        note: "Formula Booklet (AHL 3.13)",
         level: "HL",
       },
       {
         name: "Vector, Parametric & Cartesian Line",
         formula: "{{r = a + λ b}},  {{(x - a_1)/b_1 = (y - a_2)/b_2 = (z - a_3)/b_3}}",
-        note: "AHL 3.14; for kinematics r(t) = r₀ + t v",
+        note: "Formula Booklet (AHL 3.14); for kinematics r(t) = r₀ + t v",
         level: "HL",
       },
       {
         name: "Vector (Cross) Product",
         formula: "{{v × w = (v_2 w_3 - v_3 w_2, v_3 w_1 - v_1 w_3, v_1 w_2 - v_2 w_1)}}",
-        note: "AHL 3.16; anti-commutative: w × v = −(v × w)",
+        note: "Formula Booklet (AHL 3.16); anti-commutative: w × v = −(v × w)",
         level: "HL",
       },
       {
         name: "Cross Product Magnitude & Areas",
         formula: "{{|v × w| = |v| |w| sin θ}},  {{A_(parallelogram) = |v × w|}},  {{A_(triangle) = (1/2) |AB × AC|}}",
-        note: "Do NOT rescale v × w before taking its norm for area!",
+        note: "Formula Booklet (AHL 3.16) for |v × w| and the parallelogram; the ½ version for a triangle is not printed — memorise! Do NOT rescale v × w before taking its norm for area!",
         level: "HL",
       },
       {
         name: "Plane Equations (Vector, Normal, Cartesian)",
         formula: "{{r = a + λ b + μ c}},  {{r · n = a · n}},  {{a x + b y + c z = d}}",
-        note: "AHL 3.17; normal vector n = b × c = (a, b, c)",
+        note: "Formula Booklet (AHL 3.17); normal vector n = b × c = (a, b, c)",
         level: "HL",
       },
       {
         name: "Acute Angle Between Line and Plane",
         formula: "{{sin α = |b · n| / (|b| |n|)}}",
-        note: "Complementary to angle θ with normal (α = 90° − θ)",
+        note: "Not in booklet — memorise! Complementary to angle θ with normal (α = 90° − θ)",
         level: "HL",
       },
       {
         name: "Acute Dihedral Angle Between Two Planes",
         formula: "{{cos φ = |n_1 · n_2| / (|n_1| |n_2|)}}",
-        note: "Angle between the two normal vectors",
+        note: "Not in booklet as a plane formula — use the angle between two vectors (AHL 3.13) on the two normals",
         level: "HL",
       },
       {
         name: "Shortest Distance: Point to Plane",
         formula: "{{D = |a x_0 + b y_0 + c z_0 - d| / sqrt(a^2 + b^2 + c^2)}}",
-        note: "Parallel planes (same normal): D = |d₁ − d₂| / |n|",
+        note: "Not in booklet — memorise! Parallel planes (same normal): D = |d₁ − d₂| / |n|",
         level: "HL",
       },
       {
         name: "Shortest Distance: Point to Line",
         formula: "{{D = |AP × b| / |b|}}  (or find foot F via {{PF · b = 0}})",
-        note: "A is any point on line r = a + λb",
+        note: "Not in booklet — memorise! A is any point on line r = a + λb",
         level: "HL",
       },
       {
         name: "Shortest Distance Between Two Skew Lines",
         formula: "{{D = |(a_2 - a_1) · (b_1 × b_2)| / |b_1 × b_2|}}",
-        note: "Scalar projection of a₂ − a₁ onto unit common normal",
+        note: "Not in booklet — memorise! Scalar projection of a₂ − a₁ onto unit common normal",
         level: "HL",
       },
     ],

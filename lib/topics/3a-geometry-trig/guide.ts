@@ -29,10 +29,10 @@ const AMBIGUOUS_SINE_SVG = `<svg viewBox="0 0 460 250" xmlns="http://www.w3.org/
   <text x="44" y="220" font-size="14" font-weight="700" fill="#1e293b">A</text>
   <text x="98" y="191" font-size="13" font-weight="700" fill="#4338ca">A</text>
   <text x="260" y="56" font-size="14" font-weight="700" fill="#4338ca">C</text>
-  <text x="152" y="222" font-size="13" font-weight="700" fill="#b45309">B₂ (obtuse)</text>
-  <text x="348" y="222" font-size="13" font-weight="700" fill="#ea580c">B₁ (acute)</text>
+  <text x="100" y="222" font-size="13" font-weight="700" fill="#b45309">B₂ (obtuse)</text>
+  <text x="362" y="222" font-size="13" font-weight="700" fill="#ea580c">B₁ (acute)</text>
   <text x="142" y="122" font-size="13" font-weight="700" fill="#4338ca">b</text>
-  <text x="272" y="146" font-size="12" font-weight="700" fill="#0d9488">h = b sin A</text>
+  <text x="272" y="176" font-size="12" font-weight="700" fill="#0d9488">h = b sin A</text>
   <text x="196" y="136" font-size="13" font-weight="700" fill="#ea580c">a</text>
   <text x="326" y="136" font-size="13" font-weight="700" fill="#ea580c">a</text>
   <!-- Condition badge -->
@@ -51,10 +51,10 @@ const UNIT_CIRCLE_SVG = `<svg viewBox="0 0 460 360" xmlns="http://www.w3.org/200
   <!-- Unit circle r = 115, center (230,180) -->
   <circle cx="230" cy="180" r="115" fill="#f8fafc" stroke="#4338ca" stroke-width="2.5"/>
   <!-- ASTC quadrant badges -->
-  <text x="295" y="155" font-size="12" font-weight="800" fill="#15803d">Q1: A (All +)</text>
-  <text x="118" y="155" font-size="12" font-weight="800" fill="#0369a1">Q2: S (sin +)</text>
-  <text x="118" y="216" font-size="12" font-weight="800" fill="#b45309">Q3: T (tan +)</text>
-  <text x="295" y="216" font-size="12" font-weight="800" fill="#7c3aed">Q4: C (cos +)</text>
+  <text x="262" y="174" font-size="12" font-weight="800" fill="#15803d">Q1: A (All +)</text>
+  <text x="124" y="174" font-size="12" font-weight="800" fill="#0369a1">Q2: S (sin +)</text>
+  <text x="124" y="194" font-size="12" font-weight="800" fill="#b45309">Q3: T (tan +)</text>
+  <text x="262" y="194" font-size="12" font-weight="800" fill="#7c3aed">Q4: C (cos +)</text>
   <!-- Special rays in Q1 -->
   <line x1="230" y1="180" x2="329.6" y2="122.5" stroke="#c7d2fe" stroke-width="1.4"/>
   <line x1="230" y1="180" x2="311.3" y2="98.7" stroke="#c7d2fe" stroke-width="1.4"/>
@@ -79,11 +79,11 @@ const UNIT_CIRCLE_SVG = `<svg viewBox="0 0 460 360" xmlns="http://www.w3.org/200
   <text x="336" y="124" font-size="11" font-weight="700" fill="#0f766e">π/6: (√3/2, 1/2)</text>
   <text x="318" y="96" font-size="11" font-weight="700" fill="#0f766e">π/4: (√2/2, √2/2)</text>
   <text x="292" y="72" font-size="11" font-weight="700" fill="#0f766e">π/3: (1/2, √3/2)</text>
-  <text x="196" y="54" font-size="11" font-weight="700" fill="#1e293b">π/2: (0, 1)</text>
+  <text x="236" y="54" font-size="11" font-weight="700" fill="#1e293b">π/2: (0, 1)</text>
   <text x="24" y="96" font-size="11" font-weight="700" fill="#0369a1">3π/4: (−√2/2, √2/2)</text>
   <text x="28" y="173" font-size="11" font-weight="700" fill="#1e293b">π: (−1, 0)</text>
   <text x="18" y="274" font-size="11" font-weight="700" fill="#b45309">5π/4: (−√2/2, −√2/2)</text>
-  <text x="186" y="316" font-size="11" font-weight="700" fill="#1e293b">3π/2: (0, −1)</text>
+  <text x="236" y="314" font-size="11" font-weight="700" fill="#1e293b">3π/2: (0, −1)</text>
   <text x="318" y="274" font-size="11" font-weight="700" fill="#7c3aed">7π/4: (√2/2, −√2/2)</text>
 </svg>`;
 
@@ -108,11 +108,11 @@ const SINUSOIDAL_SVG = `<svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000
   <!-- Amplitude arrow at crest x=156 -->
   <line x1="156" y1="115" x2="156" y2="57" stroke="#ea580c" stroke-width="2.2"/>
   <polygon points="156,55 151,64 161,64" fill="#ea580c"/>
-  <text x="162" y="90" font-size="12" font-weight="800" fill="#ea580c">a = |amp|</text>
+  <text x="162" y="90" font-size="12" font-weight="800" fill="#ea580c">|a|</text>
   <!-- Phase shift c marker from x=56 to x=96 -->
   <line x1="56" y1="133" x2="96" y2="133" stroke="#7c3aed" stroke-width="2"/>
   <line x1="96" y1="115" x2="96" y2="140" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <text x="68" y="148" font-size="11.5" font-weight="700" fill="#7c3aed">c</text>
+  <text x="64" y="129" font-size="11.5" font-weight="700" fill="#7c3aed">c</text>
   <!-- Period T bracket between two crests x=156 and x=396 -->
   <line x1="156" y1="36" x2="396" y2="36" stroke="#1e293b" stroke-width="1.8"/>
   <line x1="156" y1="30" x2="156" y2="48" stroke="#1e293b" stroke-width="1.5"/>
@@ -137,8 +137,8 @@ const INVERSE_RANGES_SVG = `<svg viewBox="0 0 460 220" xmlns="http://www.w3.org/
   <circle cx="115" cy="173" r="4.5" fill="#4338ca"/>
   <text x="124" y="54" font-size="11.5" font-weight="700" fill="#4338ca">+π/2</text>
   <text x="124" y="184" font-size="11.5" font-weight="700" fill="#4338ca">−π/2</text>
-  <text x="142" y="92" font-size="11" font-weight="700" fill="#15803d">Q1 (+)</text>
-  <text x="142" y="144" font-size="11" font-weight="700" fill="#c2410c">Q4 (−)</text>
+  <text x="124" y="92" font-size="11" font-weight="700" fill="#15803d">Q1 (+)</text>
+  <text x="124" y="144" font-size="11" font-weight="700" fill="#c2410c">Q4 (−)</text>
   <text x="115" y="206" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">arcsin: [−π/2, π/2] · arctan: (−π/2, π/2)</text>
   <!-- Divider -->
   <line x1="230" y1="22" x2="230" y2="206" stroke="#e2e8f0" stroke-width="1.5"/>
@@ -152,8 +152,8 @@ const INVERSE_RANGES_SVG = `<svg viewBox="0 0 460 220" xmlns="http://www.w3.org/
   <circle cx="287" cy="115" r="4.5" fill="#0d9488"/>
   <text x="409" y="119" font-size="11.5" font-weight="700" fill="#0f766e">0</text>
   <text x="272" y="119" font-size="11.5" font-weight="700" fill="#0f766e">π</text>
-  <text x="364" y="88" font-size="11" font-weight="700" fill="#15803d">Q1 (+)</text>
-  <text x="296" y="88" font-size="11" font-weight="700" fill="#c2410c">Q2 (−)</text>
+  <text x="353" y="88" font-size="11" font-weight="700" fill="#15803d">Q1 (+)</text>
+  <text x="304" y="88" font-size="11" font-weight="700" fill="#c2410c">Q2 (−)</text>
   <text x="345" y="206" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">arccos: [0, π] (domain [−1, 1])</text>
 </svg>`;
 
@@ -239,7 +239,7 @@ export const guide: TopicGuide = {
           yourTurn: {
             question:
               "In triangle PQR, ∠P = 30°, q = 12 cm, and p = 8 cm. Find the obtuse possible value of ∠Q in degrees, correct to 1 decimal place.",
-            answer: { type: "number", value: 131.4, tolerance: 0.1, display: "131.4°" },
+            answer: { type: "number", value: 131.4, tolerance: 0.05, display: "131.4°" },
             solution:
               "{{sin Q = (12 sin 30°)/8 = 6/8 = 0.75}}. Acute {{Q_1 = arcsin(0.75) ≈ 48.59°}}, so obtuse {{Q_2 = 180° - 48.59° = 131.41° ≈ 131.4°}}.",
           },
@@ -272,7 +272,7 @@ export const guide: TopicGuide = {
         "Bearings are 3-digit angles measured clockwise from North; use co-interior/alternate angles on parallel North lines at every vertex.",
       ],
       whyItWorks:
-        "The cosine rule {{c^2 = a^2 + b^2 - 2ab cos C}} is Pythagoras' theorem with a correction term: when C = 90°, cos C = 0 and it collapses to {{c^2 = a^2 + b^2}}. When C is obtuse, cos C < 0 so {{c^2 > a^2 + b^2}}. Similarly, dropping altitude {{h = b sin C}} proves both the area formula {{(1/2) a h = (1/2) ab sin C}} and the sine rule (since the same height equals {{a sin B}} and {{b sin A}}).",
+        "The cosine rule {{c^2 = a^2 + b^2 - 2ab cos C}} is Pythagoras' theorem with a correction term: when C = 90°, cos C = 0 and it collapses to {{c^2 = a^2 + b^2}}. When C is obtuse, cos C < 0 so {{c^2 > a^2 + b^2}}. Similarly, dropping the altitude {{h = b sin C}} from A to side BC proves both the area formula {{(1/2) a h = (1/2) ab sin C}} and the sine rule: the same height is also {{c sin B}}, so {{b sin C = c sin B}} and {{b / sin B = c / sin C}}.",
       strategies: [
         "Sketch a clean 2D cross-section next to your 3D diagram and mark the right angle explicitly.",
         "Store unrounded intermediate values in your TI-Nspire CX variable memory (`STO→`) and only round the final answer to 3 s.f.",
@@ -289,11 +289,11 @@ export const guide: TopicGuide = {
         problem:
           "Why does calculus break down with messy factors of π/180 if we differentiate sin(x°), whereas d/dx(sin x) = cos x cleanly in radians?",
         idea:
-          "A radian measures angle purely by length: wrap one radius r along the circumference, and the subtended central angle is 1 radian. Because a full circumference is 2πr, a full turn is 2π radians — making arc length l = rθ linear with slope 1!",
+          "A radian measures angle purely by length: wrap one radius r along the circumference, and the subtended central angle is 1 radian. Because a full circumference is 2πr, a full turn is 2π radians — making arc length simply l = rθ, with no conversion factor (on a unit circle, l = θ)!",
       },
       body:
         "### 1. Radians, Arcs, Sectors & Segments\n" +
-        "One radian is the central angle subtending an arc equal in length to the radius {{r}}. Since {{2 pi rad = 360°}} and {{pi rad = 180°}}:\n" +
+        "One radian is the angle subtended at the centre of a circle by an arc equal in length to the radius {{r}}. Since {{2pi}} radians = 360° and {{pi}} radians = 180°:\n" +
         "- **Degrees → Radians:** multiply by {{pi / 180}}.\n" +
         "- **Radians → Degrees:** multiply by {{180 / pi}}.\n" +
         "- **Arc length:** {{l = r theta}} (where {{theta}} MUST be in radians!).\n" +
@@ -310,7 +310,7 @@ export const guide: TopicGuide = {
         "| {{pi/2}} | 90° | {{1}} | {{0}} | not defined (asymptote) |\n\n" +
         "### 3. All Four Quadrants (ASTC & Reference Angles)\n" +
         "To evaluate any special angle without a calculator:\n" +
-        "1. **Find the quadrant** (Q1: {{(0, pi/2)}}, Q2: {{(pi/2, pi)}}, Q3: {{(pi, 3pi/2)}}, Q4: {{(3pi/2, 2pi)}}; add/subtract {{2 pi}} for negative or reflex angles).\n" +
+        "1. **Find the quadrant** (Q1: {{(0, pi/2)}}, Q2: {{(pi/2, pi)}}, Q3: {{(pi, 3pi/2)}}, Q4: {{(3pi/2, 2pi)}}; add/subtract {{2 pi}} for negative angles or angles above {{2 pi}}).\n" +
         "2. **Find the acute reference angle** {{alpha}} to the horizontal x-axis ({{pi - theta}} in Q2, {{theta - pi}} in Q3, {{2 pi - theta}} in Q4).\n" +
         "3. **Attach the quadrant sign (ASTC):** **A**ll positive in Q1, **S**ine positive in Q2, **T**angent positive in Q3, **C**osine positive in Q4.",
       diagram: UNIT_CIRCLE_SVG,
@@ -318,9 +318,9 @@ export const guide: TopicGuide = {
         "The unit circle links every radian angle θ directly to (cos θ, sin θ). Reflect any Q1 special angle across the axes to read off exact values in Q2, Q3, and Q4 instantly.",
       workedExamples: [
         {
-          title: "Exact Segment Area & Perimeter",
+          title: "Exact Arc Length & Segment Area",
           problem:
-            "A chord AB subtends a central angle of θ = 2π/3 radians at the centre O of a circle of radius r = 6 cm. Find (a) the exact arc length AB, and (b) the exact area of the minor segment shaded between chord AB and arc AB.",
+            "A chord AB subtends a central angle of θ = 2π/3 radians at the centre O of a circle of radius r = 6 cm. Find (a) the exact arc length AB, and (b) the exact area of the minor segment between chord AB and arc AB.",
           steps: [
             "Arc length: {{l = r theta = 6 * (2pi/3) = 4pi}} cm.",
             "Sector area: {{A_sector = (1/2) r^2 theta = (1/2)(36)(2pi/3) = 12pi}} cm².",
@@ -465,11 +465,11 @@ export const guide: TopicGuide = {
         "Because every point on the unit circle satisfies {{x^2 + y^2 = 1}} with {{x = cos theta}} and {{y = sin theta}}, Pythagoras immediately forces {{cos^2 theta + sin^2 theta = 1}}. Notice also that multiplying {{2 sin x cos x}} compresses two waves into a single wave of double frequency: its maximum occurs at {{x = pi/4}} where {{2(sqrt(2)/2)(sqrt(2)/2) = 1}}.",
       strategies: [
         "To fit a sinusoidal curve from a graph quickly: read `max` and `min` first (`d = average`, `|a| = half-difference`), then measure crest-to-crest (or 2 × crest-to-trough) for the period `T = 2π/b`.",
-        "On Paper 2, verify your algebraic roots by graphing LHS − RHS on your TI-Nspire CX over the exact stated window and counting zero crossings.",
+        "On Paper 2, verify your algebraic roots by graphing LHS − RHS on your TI-Nspire CX over the exact stated window and counting every point where the graph meets the x-axis (a root where it only touches still counts).",
         "When choosing between a sine or cosine model, pick cosine if the graph starts at a maximum (`+a`) or minimum (`−a`) at `x = 0` — then the phase shift `c = 0`!",
       ],
       thinkDeeper:
-        "Every linear combination {{A cos x + B sin x}} can be rewritten as a single shifted cosine {{R cos(x - alpha)}} with amplitude {{R = sqrt(A^2 + B^2)}} — which explains why adding two pure musical tones of the SAME frequency produces another pure sinusoid of the same frequency, only louder and phase-shifted!",
+        "Every linear combination {{A cos x + B sin x}} can be rewritten as a single shifted cosine {{R cos(x - alpha)}} with amplitude {{R = sqrt(A^2 + B^2)}} — which explains why adding two pure musical tones of the SAME frequency produces another pure sinusoid of the same frequency, just with a different loudness and phase (exactly out of step, they can even cancel)!",
     },
     {
       id: "reciprocal-inverse-compound-hl",
@@ -484,7 +484,7 @@ export const guide: TopicGuide = {
       body:
         "### 1. Reciprocal Trigonometric Functions [HL]\n" +
         "- **Secant:** {{sec theta = 1 / cos theta}} (range {{(-∞, -1] ∪ [1, ∞)}}, asymptotes where {{cos theta = 0}}).\n" +
-        "- **Cosecant:** {{\"csc\" theta = 1 / sin theta}} (range {{(-∞, -1] ∪ [1, ∞)}}, asymptotes where {{sin theta = 0}}).\n" +
+        "- **Cosecant** (IB papers and the booklet write **cosec**): {{\"csc\" theta = 1 / sin theta}} (range {{(-∞, -1] ∪ [1, ∞)}}, asymptotes where {{sin theta = 0}}).\n" +
         "- **Cotangent:** {{\"cot\" theta = 1 / tan theta = cos theta / sin theta}} (period {{pi}}, range {{ℝ}}, asymptotes where {{sin theta = 0}}).\n" +
         "- **Pythagorean Variants** (divide {{sin^2 theta + cos^2 theta = 1}} by {{cos^2 theta}} or {{sin^2 theta}}):\n" +
         "  - {{1 + tan^2 theta = sec^2 theta}}\n" +
@@ -497,8 +497,8 @@ export const guide: TopicGuide = {
         "> **Caution:** {{arcsin(sin x) = x}} ONLY when {{x ∈ [-pi/2, pi/2]}}! For example, {{arcsin(sin(5pi/6)) = arcsin(1/2) = pi/6}}, NOT {{5pi/6}}.\n\n" +
         "### 3. Compound-Angle & Double-Angle Tangent Identities [HL]\n" +
         "- {{sin(A +- B) = sin A cos B +- cos A sin B}}\n" +
-        "- {{cos(A +- B) = cos A cos B -+ sin A sin B}} *(notice the sign flips!)*\n" +
-        "- {{tan(A +- B) = (tan A +- tan B) / (1 -+ tan A tan B)}}\n" +
+        "- {{cos(A +- B) = cos A cos B ∓ sin A sin B}} *(notice the sign flips!)*\n" +
+        "- {{tan(A +- B) = (tan A +- tan B) / (1 ∓ tan A tan B)}}\n" +
         "- Setting {{A = B = theta}} gives **{{tan 2theta = (2 tan theta) / (1 - tan^2 theta)}}**.\n\n" +
         "These allow exact Paper 1 values for multiples of {{pi/12}} (15°), such as {{pi/12 = pi/4 - pi/6}} and {{5pi/12 = pi/4 + pi/6}}, as well as rigorous **LHS → RHS** identity proofs.",
       diagram: INVERSE_RANGES_SVG,
@@ -519,7 +519,7 @@ export const guide: TopicGuide = {
           answer: "{{cos(5pi/12) = (sqrt(6) - sqrt(2))/4}}; {{tan(pi/12) = 2 - sqrt(3)}}",
           yourTurn: {
             question:
-              "Without a calculator, find the exact value of sin(5π/12). (Type e.g. (sqrt(6)+sqrt(2))/4.)",
+              "Without a calculator, find the exact value of sin(5π/12). (Type surds like this: (sqrt(7)-sqrt(5))/3.)",
             answer: {
               type: "expression",
               expr: "(sqrt(6) + sqrt(2))/4",
@@ -634,12 +634,12 @@ export const guide: TopicGuide = {
       },
       {
         front: "[HL] State the compound-angle identities for sin(A ± B) and cos(A ± B).",
-        back: "{{sin(A +- B) = sin A cos B +- cos A sin B}}; {{cos(A +- B) = cos A cos B -+ sin A sin B}} (sign flips for cos!).",
+        back: "{{sin(A +- B) = sin A cos B +- cos A sin B}}; {{cos(A +- B) = cos A cos B ∓ sin A sin B}} (sign flips for cos!).",
         level: "HL",
       },
       {
         front: "[HL] State the compound-angle formula for tan(A ± B) and the double-angle formula for tan 2θ.",
-        back: "{{tan(A +- B) = (tan A +- tan B) / (1 -+ tan A tan B)}} and {{tan 2theta = (2 tan theta) / (1 - tan^2 theta)}}.",
+        back: "{{tan(A +- B) = (tan A +- tan B) / (1 ∓ tan A tan B)}} and {{tan 2theta = (2 tan theta) / (1 - tan^2 theta)}}.",
         level: "HL",
       },
       {
@@ -659,7 +659,7 @@ export const guide: TopicGuide = {
       "Radian formulas `l = rθ` and `A = ½r²θ` ONLY work when `θ` is in radians; perimeter of a sector is `2r + rθ`.",
       "Master the exact unit-circle values for multiples of `π/6, π/4, π/3, π/2` in all 4 quadrants — they are tested heavily on Paper 1 (non-GDC).",
       "For `f(x) = a sin(b(x − c)) + d`, always factor `b` out of `(bx − k)` before reading the horizontal phase shift `c = k/b`.",
-      "Never divide a trig equation by `sin x` or `cos x` — move all terms to one side and factorise so no roots are lost.",
+      "Never divide a trig equation by `sin x` or `cos x` if that factor could be 0 at a root — move all terms to one side and factorise so no roots are lost. (`sin x = √3 cos x` is safe: `cos x = 0` is not a root, so divide to get `tan x = √3`.)",
       "When solving `sin(2x − α) = k` on `[0, 2π]`, transform the interval for `2x − α` FIRST so you capture every cycle's roots.",
       "[HL] Memorise the exact principal ranges: `arcsin ∈ [−π/2, π/2]`, `arccos ∈ [0, π]`, `arctan ∈ (−π/2, π/2)`.",
       "[HL] Identity proofs must proceed strictly one-sided (LHS → RHS or RHS → LHS) using explicit identities, never by cross-multiplying the equality to be proved.",
@@ -763,7 +763,7 @@ export const guide: TopicGuide = {
         title: "Signal Modulation & Optics (HL Compound Angles)",
         emoji: "📡",
         detail:
-          "Radio receivers multiply carrier and message waves using compound-angle identities to split frequencies cleanly into sidebands without distortion.",
+          "Radio transmitters multiply a carrier wave by the message wave. Compound-angle identities show that the product is two new frequencies (sidebands), one just above the carrier and one just below.",
       },
     ],
     videos: [
@@ -832,23 +832,23 @@ export const guide: TopicGuide = {
       {
         name: "Sinusoidal Model",
         formula: "{{y = a sin(b(x - c)) + d}} with period {{T = 2pi / b}}",
-        note: "Amplitude |a| = (max − min)/2, principal axis d = (max + min)/2.",
+        note: "Not in the Formula Booklet — memorise. Amplitude |a| = (max − min)/2, principal axis d = (max + min)/2.",
       },
       {
         name: "[HL] Reciprocal Pythagorean Identities",
         formula: "{{1 + tan^2 theta = sec^2 theta}}, {{1 + \"cot\"^2 theta = \"csc\"^2 theta}}",
-        note: "Formula Booklet AHL 3.9.",
+        note: "Formula Booklet AHL 3.9 (printed there with cosec for csc).",
         level: "HL",
       },
       {
         name: "[HL] Compound-Angle Sine & Cosine",
-        formula: "{{sin(A +- B) = sin A cos B +- cos A sin B}}, {{cos(A +- B) = cos A cos B -+ sin A sin B}}",
+        formula: "{{sin(A +- B) = sin A cos B +- cos A sin B}}, {{cos(A +- B) = cos A cos B ∓ sin A sin B}}",
         note: "Formula Booklet AHL 3.10.",
         level: "HL",
       },
       {
         name: "[HL] Compound & Double-Angle Tangent",
-        formula: "{{tan(A +- B) = (tan A +- tan B) / (1 -+ tan A tan B)}}, {{tan 2theta = (2 tan theta) / (1 - tan^2 theta)}}",
+        formula: "{{tan(A +- B) = (tan A +- tan B) / (1 ∓ tan A tan B)}}, {{tan 2theta = (2 tan theta) / (1 - tan^2 theta)}}",
         note: "Formula Booklet AHL 3.10.",
         level: "HL",
       },

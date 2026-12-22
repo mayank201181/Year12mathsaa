@@ -122,7 +122,6 @@ export function FormulasVault({ topics }: { topics: VaultTopicData[] }) {
               <div key={c.term} className="rounded-xl border border-line bg-surface-2 p-3 text-sm">
                 <div className="flex items-center justify-between gap-2">
                   <strong className="font-black text-brand">{c.term}</strong>
-                  <span className="chip text-[0.7rem]">{c.ao}</span>
                 </div>
                 <p className="mt-1 text-xs text-ink">{c.meaning}</p>
                 <p className="mt-1 text-xs text-ink-2">

@@ -533,7 +533,7 @@ export const mcqPapers: Paper[] = [
         level: "HL",
         commandTerm: "Explain",
         guideRef: "induction-contradiction",
-        question: "In Euclid's proof by contradiction that there are infinitely many primes, assuming finitely many primes {{p_1, p_2, …, p_k}} and setting {{N = p_1 p_2 … p_k + 1}} yields a contradiction specifically:",
+        question: "In the standard proof by contradiction (built on Euclid's idea) that there are infinitely many primes, assuming finitely many primes {{p_1, p_2, …, p_k}} and setting {{N = p_1 p_2 … p_k + 1}} yields a contradiction specifically:",
         options: [
           "Because N must always be a prime number strictly larger than every pᵢ",
           "Because N is divisible by every prime pᵢ, making N larger than their product",

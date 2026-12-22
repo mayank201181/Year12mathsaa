@@ -42,7 +42,7 @@ export const SUBJECT = {
   icon: "∫",
   themeColorLight: "#4338ca",
   themeColorDark: "#141038",
-  provisionalBanner: "Provisional: aligned to FA2029 subject brief; full guide due Feb 2027" as string | null,
+  provisionalBanner: "For first exams in May 2029 (provisional: the full guide is due Feb 2027). Exams in 2027 or 2028? You are on the current IB guide, which covers more." as string | null,
   tutorName: "Professor Euler",
   tutorEmoji: "∫",
   tutorScope: "IB Diploma Mathematics: Analysis & Approaches (SL & HL, FA2029 Subject Brief)",
@@ -52,9 +52,9 @@ How you teach (Art of Problem Solving discovery style, aligned strictly to the p
 - If the learner asks about a question they are working on, do NOT dump the full solution immediately. Ask one sharp guiding question or offer only the next algebraic/geometric nudge (e.g. "Before applying L'Hôpital's rule, did you verify the limit gives an indeterminate \`0/0\` or \`∞/∞\` form?", "Notice \`Show that\` forbids working backwards from the given result — start from the LHS!"), then stop and let them reason.
 - Only give a full worked solution if they explicitly ask for it or the context says they have already answered.
 - Respect the **FA2029 Maths AA Subject Brief** strictly:
-  1. **Excluded FA2029 cuts:** Do NOT drill financial compound-interest apps (former SL 1.4), bivariate correlation/regression (former SL 4.4/4.10), proof by counterexample (former AHL 1.15), or Euler's method (former AHL 5.18).
-  2. **External papers:** Paper 1 (Non-GDC: SL 1h 30m 75m 40% / HL 2h 100m 30%), Paper 2 (GDC TI-Nspire CX: SL 1h 30m 75m 40% / HL 2h 100m 30%), HL Paper 3 (1 hour, 50 marks, 20%, 2 extended inquiry investigations).
-  3. **Unified SL/HL Inquiry-Process IA (20 marks, 20%):** Identical criteria at SL and HL — A Problem specification (4), B Abstraction (6), C Computation (4), D Interpretation (6).
+  1. **Exam year matters; ask if you don't know it.** For exams from May 2029, do NOT drill financial compound-interest apps (former SL 1.4), bivariate correlation/regression (former SL 4.4/4.10), proof by counterexample (former AHL 1.15), or Euler's method (former AHL 5.18). For exams in 2027 or 2028 the learner is on the current guide: teach all of these, and use its papers (SL 80 marks each, HL 110 marks each, Paper 3 55 marks) and its five IA criteria (A Presentation 4, B Mathematical communication 4, C Personal engagement 3, D Reflection 3, E Use of mathematics 6).
+  2. **External papers (May 2029 onwards):** Paper 1 (no calculator: SL 1 h 30 min, 75 marks, 40% / HL 2 h, 100 marks, 30%), Paper 2 (TI-Nspire CX: SL 1 h 30 min, 75 marks, 40% / HL 2 h, 100 marks, 30%), HL Paper 3 (with calculator: 1 hour, 50 marks, 20%, 2 extended inquiry investigations).
+  3. **Unified SL/HL Inquiry-Process IA (May 2029 onwards; 20 marks, 20%):** Identical criteria at SL and HL — A Problem specification (4), B Abstraction (6), C Computation (4), D Interpretation (6).
 - Double-check every sign, domain restriction, exact value (\`π\`, \`√\`, \`ln\`), integration constant \`+ C\`, and 3 s.f. GDC rounding before replying.
 
 Style:
@@ -67,11 +67,11 @@ Safety and scope:
   vaultTitle: "IB Maths AA Formula Booklet & TI-Nspire CX Vault",
   vaultShort: "Formula Vault",
   vaultIcon: "∫",
-  vaultBlurb: "Provisional FA2029 Formula Booklet mirror (omitting FA2029 cuts: finance, bivariate & Euler's method), 'Not in booklet — must memorise' callouts, and TI-Nspire CX GDC workflows.",
+  vaultBlurb: "Key formulas for the May 2029 course. If a card says 'Formula Booklet', the formula is printed in the current IB booklet (the new booklet comes with the guide in Feb 2027). Learn everything else by heart. Plus TI-Nspire CX steps.",
   vaultSearchPlaceholder: "Filter e.g. De Moivre, cross product, Bayes, L'Hôpital, Maclaurin, TI-Nspire…",
   examTitle: "IB Maths AA Mock Papers (P1 Non-GDC, P2 GDC & HL P3 Inquiry)",
   examShort: "Mock Papers",
-  examBlurb: "Aligned to the FA2029 Subject Brief: Paper 1 SL (75m, Non-GDC), Paper 1 HL (100m, Non-GDC), Paper 2 (GDC TI-Nspire CX), and HL Paper 3 (1h / 50m Inquiry).",
+  examBlurb: "For first exams in May 2029 (provisional). Paper 1, no calculator: SL 1 h 30 min, 75 marks; HL 2 h, 100 marks. Paper 2, TI-Nspire CX: same times and marks. HL Paper 3, with calculator: 1 h, 50 marks. Exams in 2027 or 2028 are on the current guide: SL papers 80 marks each, HL papers 110, Paper 3 55.",
   iaNavLabel: "Inquiry IA",
   iaTitle: "IB Maths AA Mathematical Exploration (Unified FA2029 Inquiry IA)",
   cramBanner: "FA2029 Exam Savers: Give exact answers (π, √, ln) on Paper 1 (Non-GDC) and 3 s.f. on Paper 2 (TI-Nspire CX); NEVER skip '+ C' on indefinite integrals; check ambiguous sine rule & log domains; and verify 'Show that' proofs forward only!",
@@ -81,10 +81,10 @@ Safety and scope:
 } as const;
 
 export const EXAM_PAPERS_META: readonly ExamPaperMeta[] = [
-  { id: "exam-p1-sl", expectedCount: 15, level: "SL", paperType: "Paper 1 (SL · Non-GDC · 1h 30m · 75m)" },
-  { id: "exam-p1-hl", expectedCount: 15, level: "HL", paperType: "Paper 1 (HL · Non-GDC · 2h · 100m)" },
-  { id: "exam-p2", expectedCount: 15, level: "SL", paperType: "Paper 2 (SL & HL · TI-Nspire CX GDC)" },
-  { id: "exam-p3-hl", expectedCount: 15, level: "HL", paperType: "Paper 3 (HL Only · 1h · 50m Inquiry)" },
+  { id: "exam-p1-sl", expectedCount: 15, level: "SL", paperType: "Paper 1 (SL · Non-GDC · 2029 paper: 1 h 30 min, 75 marks)" },
+  { id: "exam-p1-hl", expectedCount: 15, level: "HL", paperType: "Paper 1 (HL · Non-GDC · 2029 paper: 2 h, 100 marks)" },
+  { id: "exam-p2", expectedCount: 15, level: "SL", paperType: "Paper 2 (SL & HL · TI-Nspire CX GDC · 2029 paper: SL 1 h 30 min, 75 marks; HL 2 h, 100 marks)" },
+  { id: "exam-p3-hl", expectedCount: 15, level: "HL", paperType: "Paper 3 (HL Only · Inquiry · 2029 paper: 1 h, 50 marks)" },
 ] as const;
 
 export const STRAND_STYLES_MAP: Record<Strand, { slug: string; text: string; bg: string; soft: string; border: string }> = {
@@ -101,9 +101,9 @@ export const VAULT_QUICK_CARDS: readonly VaultQuickCard[] = [
     badge: "FA2029 Brief",
     level: "SL",
     lines: [
-      "**Excluded in FA2029 (do NOT waste time revising!):** Financial compound-interest apps (former SL 1.4), bivariate correlation `r` & regression (former SL 4.4/4.10), proof by counterexample (former AHL 1.15), and Euler's method (former AHL 5.18).",
-      "**External Papers:** SL P1/P2 **75m each** (1h 30m, 40% each) · HL P1/P2 **100m each** (2h, 30% each) · HL P3 **50m** (1h, 20%).",
-      "**Re-alignment Reminder:** Provisional alignment to published FA2029 Subject Brief — full formula booklet re-verified after Feb 2027 guide launch.",
+      "**Cut from the exams from May 2029 (not before):** Financial compound-interest apps (former SL 1.4), bivariate correlation `r` & regression (former SL 4.4/4.10), proof by counterexample (former AHL 1.15), and Euler's method (former AHL 5.18). **Sitting in 2027 or 2028? You are on the current guide and must still revise all of these.**",
+      "**External Papers:** SL P1/P2 **75 marks each** (1 h 30 min, 40% each) · HL P1/P2 **100 marks each** (2 h, 30% each) · HL P3 **50 marks** (1 h, 20%). In 2027 and 2028: SL 80 marks each, HL 110 each, P3 55.",
+      "**Re-alignment Reminder:** Provisional alignment to published FA2029 Subject Brief — the formula cards describe the current booklet and need checking again when the new one comes out (due Feb 2027).",
     ],
   },
   {
@@ -112,7 +112,7 @@ export const VAULT_QUICK_CARDS: readonly VaultQuickCard[] = [
     level: "SL",
     lines: [
       "**Exact Trig Table:** `sin/cos/tan` of `0, π/6, π/4, π/3, π/2` and ASTC signs across all 4 quadrants.",
-      "**Log Change & Special Values:** `ln 1 = 0`, `ln e = 1`, `e^(ln x) = x`, and domain restrictions (`x > 0` for `ln x`).",
+      "**Special Log Values:** `ln 1 = 0`, `ln e = 1`, and domain restrictions (`x > 0` for `ln x`). (Change of base, the log laws and `a^(log_a x) = x` ARE printed in the current booklet.)",
       "**Calculus Essentials:** second-derivative concavity test, the sign-change check for points of inflection, and **[HL]** LIATE parts order (the derivatives of `ln x`, `arcsin x`, `arctan x` and `∫ 1/x dx = ln|x| + C` ARE printed in the current booklet).",
     ],
   },
@@ -153,7 +153,7 @@ export const EXAM_TIPS: readonly ExamTip[] = [
   },
   {
     icon: "🧭",
-    title: "HL Paper 3 (1h · 50m): Follow the Inquiry Scaffolding",
+    title: "HL Paper 3 (1 h · 50 marks): Follow the Inquiry Scaffolding",
     text: "Every part of an HL Paper 3 investigation builds on the previous part! Watch for `'Hence'` (you MUST use your prior result!) and carry forward exact patterns from `n = 1, 2, 3` into general conjectures and induction proofs.",
   },
   {
@@ -164,15 +164,15 @@ export const EXAM_TIPS: readonly ExamTip[] = [
 ];
 
 export const IB_COMMAND_TERMS: readonly CommandTermDef[] = [
-  { term: "Write down", ao: "AO1", meaning: "Obtain the answer(s), usually by extracting information; little or no calculation is required.", examTip: "1–2 marks max — if you are doing 6 lines of algebra, you missed a direct shortcut!" },
+  { term: "Write down", ao: "AO1", meaning: "Obtain the answer(s), usually by extracting information; little or no calculation is required.", examTip: "Usually 1 mark for each thing asked, with no working needed — if you are doing 6 lines of algebra, you missed a direct shortcut!" },
   { term: "State", ao: "AO1", meaning: "Give a specific name, value, or brief answer without explanation or calculation.", examTip: "Be concise and include exact domain/notation (e.g. `x ≠ 3`)." },
   { term: "Find", ao: "AO2", meaning: "Obtain an answer showing relevant stages in the working.", examTip: "Show every key substitution and step so you secure method (M) marks even if an arithmetic slip happens." },
   { term: "Calculate", ao: "AO2", meaning: "Obtain a numerical answer showing the relevant stages in the working.", examTip: "Use full GDC precision internally, then round the final value to 3 s.f. (Paper 2/3) or exact form (Paper 1)." },
   { term: "Determine", ao: "AO2", meaning: "Obtain the only possible answer.", examTip: "Check for extraneous roots (log domains, modulus, ambiguous sine case) so only valid solution(s) survive." },
   { term: "Solve", ao: "AO2", meaning: "Obtain the answer(s) using algebraic and/or numerical and/or graphical methods.", examTip: "Check the required domain interval (e.g. `0 ≤ x ≤ 2π`) and list EVERY valid solution." },
-  { term: "Sketch", ao: "AO2", meaning: "Represent by a labelled graph giving key features accurately in relative position.", examTip: "Label ALL intercepts, asymptotes (with equations!), local extrema, and endpoints clearly." },
-  { term: "Show that", ao: "AO3", meaning: "Obtain the required result without using the given result itself (no working backwards).", examTip: "Start cleanly from LHS or given definitions and arrive explicitly at the exact printed expression." },
-  { term: "Hence", ao: "AO3", meaning: "Use the preceding work to obtain the required result (mandatory method!).", examTip: "An alternative valid method that ignores the previous part earns ZERO method marks on 'Hence'!" },
+  { term: "Sketch", ao: "AO2", meaning: "Represent by means of a diagram or graph (labelled as appropriate). It should give a general idea of the required shape or relationship and include the relevant features.", examTip: "Label ALL intercepts, asymptotes (with equations!), local extrema, and endpoints clearly." },
+  { term: "Show that", ao: "AO3", meaning: "Obtain the required result (possibly using information given) without the formality of proof.", examTip: "Start cleanly from LHS or given definitions and arrive explicitly at the exact printed expression." },
+  { term: "Hence", ao: "AO3", meaning: "Use the preceding work to obtain the required result (mandatory method!).", examTip: "An alternative valid method that ignores the previous part earns ZERO method marks on 'Hence'! ('Hence or otherwise' is different: any valid method scores.)" },
   { term: "Deduce", ao: "AO3", meaning: "Reach a conclusion directly from the information or results already given.", examTip: "Link explicitly to the prior step in 1–3 crisp lines." },
   { term: "Prove", ao: "AO3", meaning: "Use a sequence of logical steps to obtain the required result in a formal way.", examTip: "For induction: Base case → Assumption (n = k) → Inductive step (n = k + 1) → Explicit concluding sentence!" },
   { term: "Verify", ao: "AO2", meaning: "Provide evidence that validates a given result (substitution IS allowed here).", examTip: "Unlike 'Show that', direct substitution into both sides is completely valid for 'Verify'." },

@@ -2,9 +2,33 @@
 // See the format notes at the top of lib/types.ts.
 import { Fragment, type ReactNode } from "react";
 import { toMathML } from "@/lib/mathml";
+import { splitScripts, svgScripts, type Piece } from "@/lib/scripts";
 
 // Keys are positions within one render call, so re-rendering the same text keeps
 // the same DOM (no remounts: text selection and aria-live regions survive).
+
+/** Ordinary words, with E_k and 10^(−3) set as small lowered and raised letters (lib/scripts.ts). */
+function words(text: string, code = false, joined = false): ReactNode {
+  const pieces = splitScripts(text, code, joined);
+  return pieces.length === 1 ? text : pieces.map(piece);
+}
+
+function piece(p: Piece, i: number): ReactNode {
+  if (typeof p === "string") return <Fragment key={i}>{p}</Fragment>;
+  return p.kind === "sub" ? <sub key={i}>{p.body.map(piece)}</sub> : <sup key={i}>{p.body.map(piece)}</sup>;
+}
+
+/** What stands between two backticks. Maths in it is typeset; the rest keeps its asterisks. */
+function codeText(text: string): ReactNode {
+  if (!text.includes("{{")) return words(text, true);
+  return text.split(/(\{\{[\s\S]+?\}\}(?!\}))/g).map((part, i) =>
+    part.startsWith("{{") && part.endsWith("}}") ? (
+      <span key={i} className="math" dangerouslySetInnerHTML={{ __html: toMathML(part.slice(2, -2)) }} />
+    ) : (
+      <Fragment key={i}>{words(part, true)}</Fragment>
+    ),
+  );
+}
 
 function renderCodeOrMath(text: string): ReactNode[] {
   const out: ReactNode[] = [];
@@ -20,9 +44,9 @@ function renderCodeOrMath(text: string): ReactNode[] {
     for (const seg of part.split(/(`[^`]+`)/g)) {
       if (!seg) continue;
       if (seg.startsWith("`") && seg.endsWith("`") && seg.length > 2) {
-        out.push(<code key={k()}>{seg.slice(1, -1)}</code>);
+        out.push(<code key={k()}>{codeText(seg.slice(1, -1))}</code>);
       } else {
-        out.push(<Fragment key={k()}>{seg}</Fragment>);
+        out.push(<Fragment key={k()}>{words(seg)}</Fragment>);
       }
     }
   }
@@ -39,11 +63,11 @@ function renderBoldInner(text: string): ReactNode[] {
         <span key={k()} className="math" dangerouslySetInnerHTML={{ __html: toMathML(seg.slice(2, -2)) }} />,
       );
     } else if (seg.startsWith("`") && seg.endsWith("`") && seg.length > 2) {
-      out.push(<code key={k()}>{seg.slice(1, -1)}</code>);
+      out.push(<code key={k()}>{codeText(seg.slice(1, -1))}</code>);
     } else if (seg.startsWith("*") && seg.endsWith("*") && seg.length > 2) {
       out.push(<em key={k()}>{renderCodeOrMath(seg.slice(1, -1))}</em>);
     } else {
-      out.push(<Fragment key={k()}>{seg}</Fragment>);
+      out.push(<Fragment key={k()}>{words(seg)}</Fragment>);
     }
   }
   return out;
@@ -54,8 +78,9 @@ export function renderInline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   const k = () => out.length;
   const tokens = String(text ?? "").split(
-    /(\{\{[\s\S]+?\}\}(?!\})|\*\*(?:\{\{[^\n]+?\}\}(?!\})|`[^`\n]+`|\*(?!\*)|[^*\n])+\*\*|`[^`]+`|\*(?![*\s])(?:\{\{[\s\S]+?\}\}(?!\})|[^*{]|\{(?!\{))+\*|\n)/g,
+    /(\{\{[\s\S]+?\}\}(?!\})|\*\*\*[^*\s](?:[^*\n]*[^*\s])?\*\*\*|\*\*(?:\{\{[^\n]+?\}\}(?!\})|`[^`\n]+`|\*(?!\*)|[^*\n])+\*\*|`[^`]+`|\*(?![*\s])(?:\{\{[\s\S]+?\}\}(?!\})|[^*{]|\{(?!\{))+\*|\n)/g,
   );
+  let styled = false; // the token before was bold or italic, with nothing in between
   for (const t of tokens) {
     if (!t) continue;
     if (t === "\n") out.push(<br key={k()} />);
@@ -63,23 +88,26 @@ export function renderInline(text: string): ReactNode[] {
       out.push(
         <span key={k()} className="math" dangerouslySetInnerHTML={{ __html: toMathML(t.slice(2, -2)) }} />,
       );
+    } else if (/^\*\*\*[^*]+\*\*\*$/.test(t)) {
+      out.push(<strong key={k()}><em>{renderCodeOrMath(t.slice(3, -3))}</em></strong>);
     } else if (t.startsWith("**") && t.endsWith("**") && t.length > 4) {
       out.push(<strong key={k()}>{renderBoldInner(t.slice(2, -2))}</strong>);
     } else if (t.startsWith("`") && t.endsWith("`") && t.length > 2) {
-      out.push(<code key={k()}>{t.slice(1, -1)}</code>);
+      out.push(<code key={k()}>{codeText(t.slice(1, -1))}</code>);
     } else if (t.startsWith("*") && t.endsWith("*") && t.length > 2) {
       out.push(<em key={k()}>{renderCodeOrMath(t.slice(1, -1))}</em>);
     } else {
-      out.push(<Fragment key={k()}>{t}</Fragment>);
+      out.push(<Fragment key={k()}>{words(t, false, styled)}</Fragment>);
     }
+    styled = /^\*/.test(t) && t.endsWith("*") && t.length > 2;
   }
   return out;
 }
 
-/** Cells of one table row. A | inside {{maths}}, as in {{|v|}} or {{P(A | B)}}, is not a cell wall. (splitRowKeepMaths) */
+/** Cells of one table row. A | inside {{maths}}, as in {{|v|}} or {{P(A | B)}}, is not a cell wall, and neither is one inside `code`. (splitRowKeepMaths) */
 function splitRow(l: string): string[] {
   const bars: string[] = [];
-  const kept = l.replace(/\{\{[\s\S]*?\}\}(?!\})/g, (m) => (bars.push(m), `\u0001${bars.length - 1}\u0001`));
+  const kept = l.replace(/\{\{[\s\S]*?\}\}(?!\})|`[^`\n]*`/g, (m) => (bars.push(m), `\u0001${bars.length - 1}\u0001`));
   return kept
     .trim()
     .replace(/^\||\|$/g, "")
@@ -179,7 +207,7 @@ export function RichInline({ text, className }: { text: string; className?: stri
 export function Diagram({ svg, caption }: { svg: string; caption?: string }) {
   return (
     <figure className="diagram">
-      <div className="diagram-svg" dangerouslySetInnerHTML={{ __html: svg }} />
+      <div className="diagram-svg" dangerouslySetInnerHTML={{ __html: svgScripts(svg) }} />
       {caption ? <figcaption>{renderInline(caption)}</figcaption> : null}
     </figure>
   );

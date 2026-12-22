@@ -610,7 +610,7 @@ export const practice: TopicPractice = {
           commandTerm: "Calculate",
           guideRef: "3d-geometry-sine-cosine",
           question: "In triangle ABC, a = 9.4 cm, b = 11.2 cm, and ∠C = 47°. Calculate the length of side c in cm, correct to 3 significant figures.",
-          answer: { type: "number", value: 8.38, tolerance: 0.02, display: "8.38 cm" },
+          answer: { type: "number", value: 8.38, tolerance: 0.005, display: "8.38 cm" },
           hints: [
             "Check your GDC is in DEGREE mode, then apply the cosine rule {{c^2 = a^2 + b^2 - 2ab cos C}}.",
             "Remember to take the square root of {{c^2 ≈ 70.20}}.",
@@ -628,7 +628,7 @@ export const practice: TopicPractice = {
           commandTerm: "Calculate",
           guideRef: "3d-geometry-sine-cosine",
           question: "A solid right cylinder of radius 4 cm and height 9 cm is melted down and recast without loss into a single solid sphere of radius R. Find R in cm, correct to 3 significant figures.",
-          answer: { type: "number", value: 4.76, tolerance: 0.02, display: "4.76 cm" },
+          answer: { type: "number", value: 4.76, tolerance: 0.005, display: "4.76 cm" },
           hints: [
             "Equate the cylinder volume {{pi r^2 h}} to the sphere volume {{(4/3) pi R^3}}.",
             "Cancel π to get {{R^3 = 108}}, then take the cube root.",
@@ -646,7 +646,7 @@ export const practice: TopicPractice = {
           commandTerm: "Calculate",
           guideRef: "3d-geometry-sine-cosine",
           question: "In triangle XYZ, ∠X = 38°, y = 15 cm, and x = 11 cm. Find the obtuse possible value of ∠Y in degrees, correct to 1 decimal place.",
-          answer: { type: "number", value: 122.9, tolerance: 0.1, display: "122.9°" },
+          answer: { type: "number", value: 122.9, tolerance: 0.05, display: "122.9°" },
           traps: [
             {
               spec: { type: "number", value: 57.1, tolerance: 0.1 },
@@ -689,7 +689,7 @@ export const practice: TopicPractice = {
           commandTerm: "Calculate",
           guideRef: "trig-identities-graphs-equations",
           question: "The depth of water D (in metres) at a pier t hours after midnight is modelled by {{D(t) = 2.4 cos((pi/6) t) + 5.1}}. Find the first time {{t > 0}} (in hours, correct to 2 decimal places) when the depth equals 4.0 m.",
-          answer: { type: "number", value: 3.91, tolerance: 0.02 },
+          answer: { type: "number", value: 3.91, tolerance: 0.005 },
           hints: [
             "Set {{2.4 cos((pi/6) t) + 5.1 = 4.0}} and isolate {{cos((pi/6) t) = -11/24}}.",
             "Make sure your GDC is in RADIAN mode when computing {{arccos(-11/24)}}, then multiply by {{6/pi}}.",
@@ -708,7 +708,7 @@ export const practice: TopicPractice = {
           commandTerm: "Calculate",
           guideRef: "reciprocal-inverse-compound-hl",
           question: "[HL] Solve {{sec x = -2.5}} for {{0 <= x <= pi}}, giving your answer in radians correct to 3 significant figures.",
-          answer: { type: "number", value: 1.98, tolerance: 0.01 },
+          answer: { type: "number", value: 1.98, tolerance: 0.005 },
           hints: [
             "Take the reciprocal of both sides: {{cos x = -1 / 2.5 = -0.4}}.",
             "Use your GDC in RADIAN mode to evaluate {{arccos(-0.4)}}.",
@@ -752,7 +752,7 @@ export const practice: TopicPractice = {
           ],
           modelAnswer:
             "(a) The square base has diagonal AC = 10√2 cm, so half-diagonal AO = 5√2 cm. In right triangle VOA, VO = √(13² − (5√2)²) = √(169 − 50) = √119 cm (≈ 10.9 cm).\n" +
-            "(b) The angle between VA and the base is ∠VAO: sin(∠VAO) = √119 / 13, giving ∠VAO = arcsin(√119 / 13) ≈ 57.05° → 57.0° (3 s.f.).\n" +
+            "(b) The angle between VA and the base is ∠VAO: sin(∠VAO) = √119 / 13, giving ∠VAO = arcsin(√119 / 13) ≈ 57.049° → 57.0° (3 s.f.).\n" +
             "(c) Let M be the midpoint of AB, so OM = 5 cm and OM ⊥ AB. The angle between face VAB and the base is ∠VMO: tan(∠VMO) = √119 / 5, giving ∠VMO = arctan(√119 / 5) ≈ 65.38° → 65.4° (3 s.f.).",
           markScheme: [
             { point: "Finds half-diagonal AO = 5√2 cm (M1)", keywords: ["5√2", "5sqrt(2)", "10√2"] },
@@ -784,7 +784,7 @@ export const practice: TopicPractice = {
           markScheme: [
             { point: "Finds back-bearing from B to A as 245° and shows 245° − 140° = 105° (A1)", keywords: ["245", "245° - 140°"] },
             { point: "Sets up cosine rule correctly with 18, 25, and cos 105° (M1)", keywords: ["cosine rule", "324 + 625", "cos 105"] },
-            { point: "Evaluates AC = 34.4 km (3 s.f.) using unrounded intermediate value 1181.94 (A1)", keywords: ["34.4", "34.38", "1181.9"] },
+            { point: "Evaluates AC = 34.4 km (3 s.f.) (A1)", keywords: ["34.4", "34.38", "1181.9"] },
             { point: "Applies sine rule to find sin(∠BAC) ≈ 0.7024 (M1)", keywords: ["sine rule", "0.702", "sin 105"] },
             { point: "Finds ∠BAC ≈ 44.6° (A1)", keywords: ["44.6", "44.62"] },
             { point: "Adds 065° + 44.62° to obtain true bearing 110° (A1)", keywords: ["110", "109.6"] },
@@ -920,7 +920,7 @@ export const practice: TopicPractice = {
             "Using the quadratic formula: x = (−3 ± √(9 + 8)) / 4 = (−3 ± √17) / 4.\n" +
             "Since x > 0, reject (−3 − √17)/4 and keep x = (√17 − 3) / 4 (which satisfies 2x² < 1, confirming both angles sum to π/4).",
           markScheme: [
-            { point: "Finds domain [0, 2] from −1 ≤ x − 1 ≤ 1 (A1)", keywords: ["[0, 2]", "0 <= x <= 2", "0 ≤ x ≤ 2"] },
+            { point: "Finds domain [0, 2] from −1 ≤ x − 1 ≤ 1 (A1)", keywords: ["[0, 2]", "0 ≤ x ≤ 2", "0 ≤ x ≤ 2"] },
             { point: "States range [0, 2π] from 2 × [0, π] (A1)", keywords: ["[0, 2π]", "[0, 2pi]", "0 ≤ y ≤ 2π"] },
             { point: "Applies tan(A + B) to obtain (x + 2x)/(1 − 2x²) = 1 (M1)", keywords: ["1 - 2x²", "1 - 2x^2", "x + 2x"] },
             { point: "Rearranges to quadratic 2x² + 3x − 1 = 0 (A1)", keywords: ["2x² + 3x - 1", "2x^2 + 3x - 1"] },
@@ -1195,7 +1195,7 @@ export const practice: TopicPractice = {
         "(b) Since −2(u − 1/2)² ≤ 0 and u = 1/2 lies in [−1, 1], the global maximum is 3/2, occurring when sin x = 1/2 ⇒ x = π/6 and x = 5π/6.\n" +
         "The endpoint furthest from u = 1/2 is u = −1, giving the global minimum g(−1) = −2(−3/2)² + 3/2 = −3, occurring when sin x = −1 ⇒ x = 3π/2.\n" +
         "(c) On [0, 2π), sin x = u yields 1 root when u = ±1 and 2 roots for every u ∈ (−1, 1) (noting u = 0 gives x = 0, π since 2π is excluded).\n" +
-        "For g(u) = k: k = −3 gives u = −1 (1 root); −3 < k < 1 gives one u ∈ (−1, 0) (2 roots); 1 < k < 3/2 gives two u values in (0, 1) (4 roots); k = 3/2 gives u = 1/2 (2 roots).\n" +
+        "For g(u) = k: k < −3 or k > 3/2 gives no u in [−1, 1] (0 roots); k = −3 gives u = −1 (1 root); −3 < k < 1 gives one u ∈ (−1, 0) (2 roots); 1 < k < 3/2 gives two u values in (0, 1) (4 roots); k = 3/2 gives u = 1/2 (2 roots).\n" +
         "At k = 1, g(u) = 1 yields u = 0 (2 roots: x = 0, π) AND u = 1 (1 root: x = π/2), giving 2 + 1 = 3 distinct solutions. Hence k = 1 is the unique value.",
       markScheme: [
         { point: "Substitutes cos 2x = 1 − 2 sin²x to get −2u² + 2u + 1 (M1)", keywords: ["-2u² + 2u + 1", "-2u^2 + 2u + 1", "1 - 2u²"] },

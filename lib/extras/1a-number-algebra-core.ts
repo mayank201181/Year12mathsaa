@@ -1,6 +1,6 @@
 import type { TopicExtras } from "../types.ts";
 
-const SVG_UNIT_SQUARE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" role="img" aria-label="Geometric visual proof that one half plus one quarter plus one eighth plus infinitely many halves equals one">
+const SVG_UNIT_SQUARE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" role="img" aria-label="Geometric visual proof that one half plus one quarter plus one eighth, and so on for ever, equals one">
   <rect width="460" height="220" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
   <rect x="26" y="20" width="180" height="180" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
   <rect x="26" y="20" width="90" height="180" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
@@ -25,11 +25,11 @@ const SVG_UNIT_SQUARE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46
 const SVG_PASCAL_FIB = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" role="img" aria-label="Shallow diagonals of Pascal's triangle summing to Fibonacci numbers">
   <rect width="480" height="220" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
   <text x="240" y="24" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">Hidden Fibonacci Diagonals Inside Pascal's Triangle</text>
-  <line x1="60" y1="54" x2="108" y2="54" stroke="#93c5fd" stroke-width="2" stroke-dasharray="3 3"/>
-  <line x1="60" y1="82" x2="152" y2="68" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="3 3"/>
-  <line x1="60" y1="110" x2="196" y2="82" stroke="#5eead4" stroke-width="2" stroke-dasharray="3 3"/>
-  <line x1="60" y1="138" x2="240" y2="96" stroke="#fcd34d" stroke-width="2.5"/>
-  <line x1="60" y1="166" x2="284" y2="110" stroke="#fca5a5" stroke-width="2.5"/>
+  <line x1="58" y1="60.5" x2="82" y2="46.5" stroke="#93c5fd" stroke-width="2" stroke-dasharray="3 3"/>
+  <line x1="58" y1="88.5" x2="82" y2="74.5" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="3 3"/>
+  <line x1="58" y1="116.5" x2="130" y2="74.5" stroke="#5eead4" stroke-width="2" stroke-dasharray="3 3"/>
+  <line x1="58" y1="144.5" x2="130" y2="102.5" stroke="#fcd34d" stroke-width="2.5"/>
+  <line x1="58" y1="172.5" x2="178" y2="102.5" stroke="#fca5a5" stroke-width="2.5"/>
   <text x="66" y="58" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b">1</text>
   <text x="66" y="86" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b">1</text>
   <text x="114" y="86" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b">1</text>
@@ -62,12 +62,12 @@ const SVG_PASCAL_FIB = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480
 </svg>`;
 
 export const extras: TopicExtras = {
-  hook: "Legend has it that a nine-year-old Carl Friedrich Gauss summed all the integers from 1 to 100 in seconds while his classmates laboured for an hour — and centuries earlier, John Napier doubled the working lifespan of astronomers by turning monstrous multiplications into simple additions with logarithms.",
+  hook: "Legend has it that a nine-year-old Carl Friedrich Gauss summed all the integers from 1 to 100 in seconds while his classmates laboured for an hour — and some 170 years earlier, John Napier doubled the working lifespan of astronomers by turning monstrous multiplications into simple additions with logarithms.",
   didYouKnow: [
     "Before pocket calculators existed, engineers sent Apollo astronauts to the Moon using **slide rules** — wooden and plastic rulers etched on a logarithmic scale so sliding two lengths together physically added {{log x + log y = log(xy)}}!",
-    "The harmonic series {{1 + 1/2 + 1/3 + 1/4 + …}} has terms that shrink to {{0}}, yet its sum diverges to infinity — proving that {{u_n → 0}} is necessary for convergence, but NOT sufficient (unlike geometric series with {{|r| < 1}}).",
+    "The harmonic series {{1 + 1/2 + 1/3 + 1/4 + …}} has terms that shrink to {{0}}, yet its sum diverges to infinity — so {{u_n → 0}}, although necessary for convergence, is NOT sufficient. (For a geometric series it is enough: {{u_n → 0}} exactly when {{|r| < 1}}.)",
     "Every row of Pascal's triangle sums to a power of {{2}} ({{∑_(r=0)^n nCr = 2^n}}), and colouring all odd entries in Pascal's triangle magically draws the **Sierpiński fractal triangle**!",
-    "Isaac Newton discovered the **generalised binomial theorem** for fractional and negative exponents at age 22 during the 1665 Cambridge plague lockdown — letting him approximate {{π}} to 15 decimal places by hand!",
+    "Isaac Newton discovered the **generalised binomial theorem** for fractional and negative exponents early in 1665, aged 22, a few months before plague closed Cambridge University — and soon used it to work out {{π}} to about 15 digits by hand!",
     "There are {{52! ≈ 8.07 * 10^67}} ways to shuffle a standard deck of 52 cards — far more than the number of atoms on Earth — so every genuinely shuffled deck almost certainly creates an ordering that has never existed before in human history.",
   ],
   activities: [
@@ -103,8 +103,8 @@ export const extras: TopicExtras = {
       materials: ["Blank grid paper", "Highlighter"],
       steps: [
         "Write Pascal's triangle left-aligned down to row {{n = 8}}.",
-        "Start at any `1` on the right edge (say {{2C2 = 1}}) and highlight downwards along the diagonal: {{2C2 + 3C2 + 4C2 + 5C2}}.",
-        "Check the sum ({{1 + 3 + 6 + 10 = 20}}) and look at the single entry directly down-and-right of your last highlighted number: {{6C3 = 20}}!",
+        "Start at any `1` on the right edge (say {{2C2 = 1}}) and highlight straight down that column: {{2C2 + 3C2 + 4C2 + 5C2}}.",
+        "Check the sum ({{1 + 3 + 6 + 10 = 20}}) and look at the single entry directly down-and-right of your last highlighted number: {{6C3 = 20}}.",
         "Try proving why this works in two lines using Pascal's identity {{(n-1)C(r-1) + (n-1)Cr = nCr}} repeatedly!",
       ],
       maths:
@@ -126,8 +126,8 @@ export const extras: TopicExtras = {
     },
   ],
   history: {
-    title: "Napier's Bones, Euler's Number e, and the Birth of Partial Fractions",
+    title: "Napier's Logarithms, Euler's Number e, and Partial Fractions",
     story:
-      "In 1614, Scottish mathematician John Napier published *Mirifici Logarithmorum Canonis Descriptio* after 20 years of hand calculation, introducing logarithms so astronomers like Johannes Kepler could compute planetary orbits in hours instead of months. A century later, Leonhard Euler linked logarithms to the constant {{e}}, formalised sigma notation ({{∑}}), and perfected **partial fractions** in his 1748 *Introductio in Analysin Infinitorum* to expand rational functions into infinite power series — unifying all four sections of Topic 1A into a single toolkit that still powers modern IB AA HL mathematics.",
+      "In 1614, Scottish mathematician John Napier published *Mirifici Logarithmorum Canonis Descriptio* after 20 years of hand calculation, introducing logarithms so astronomers like Johannes Kepler could compute planetary orbits in hours instead of months. More than a century later, Leonhard Euler linked logarithms to the constant {{e}}, formalised sigma notation ({{∑}}), and perfected **partial fractions** in his 1748 *Introductio in Analysin Infinitorum* to expand rational functions into infinite power series — unifying all four sections of Topic 1A into a single toolkit that still powers modern IB AA HL mathematics.",
   },
 };

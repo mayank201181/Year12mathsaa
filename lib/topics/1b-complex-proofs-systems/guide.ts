@@ -9,7 +9,7 @@ export const guide: TopicGuide = {
   summary:
     "Master the complex plane, polar & Euler forms, De Moivre's theorem and nth roots, formal proof by induction and contradiction, and 3×3 parametric linear systems (IB AA HL, FA2029 brief).",
   intro:
-    "In IB Mathematics: Analysis & Approaches HL, Topic 1B lifts algebra beyond the real number line into the two-dimensional **complex plane** ℂ, equips you with the formal machinery of **mathematical induction** and **proof by contradiction** (note: proof by counterexample was removed in the FA2029 subject brief), and unifies 3D geometry with **Gaussian elimination** for 3×3 parametric linear systems.",
+    "In IB Mathematics: Analysis & Approaches HL, Topic 1B lifts algebra beyond the real number line into the two-dimensional **complex plane** ℂ, equips you with the formal machinery of **mathematical induction** and **proof by contradiction** (note: proof by counterexample was removed in the FA2029 subject brief, which applies to exams from 2029; it can still be examined in 2027 and 2028), and unifies 3D geometry with **Gaussian elimination** for 3×3 parametric linear systems.",
   guide: [
     // =========================================================================
     // SECTION 1: Complex Numbers, Argand Diagrams & Conjugates
@@ -106,14 +106,14 @@ On the Argand plane, {{|z - w|}} is the **Euclidean distance** between points {{
   <!-- Labels -->
   <text x="318" y="57" font-size="12" font-weight="700" fill="var(--brand)">z = a + bi</text>
   <text x="318" y="205" font-size="12" font-weight="700" fill="var(--accent)">z∗ = a − bi</text>
-  <text x="234" y="88" font-size="12" font-weight="700" fill="var(--brand)">r = |z|</text>
+  <text x="208" y="86" font-size="12" font-weight="700" fill="var(--brand)">r = |z|</text>
   <text x="233" y="124" font-size="12" font-weight="700" fill="var(--brand)">+θ</text>
   <text x="233" y="146" font-size="12" font-weight="700" fill="var(--accent)">−θ</text>
-  <text x="306" y="144" font-size="11" fill="var(--ink-2)">a</text>
+  <text x="298" y="144" font-size="11" fill="var(--ink-2)">a</text>
   <text x="176" y="64" font-size="11" fill="var(--ink-2)">b</text>
   <text x="169" y="204" font-size="11" fill="var(--ink-2)">−b</text>
   <!-- Quadrant sign reminder box -->
-  <rect x="20" y="34" width="136" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="20" y="34" width="144" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/>
   <text x="28" y="51" font-size="10.5" font-weight="700" fill="var(--ink)">Principal arg(z) ∈ (−π, π]</text>
   <text x="28" y="67" font-size="10" fill="var(--ink-2)">Upper half: 0 ≤ θ ≤ π</text>
   <text x="28" y="82" font-size="10" fill="var(--ink-2)">Lower half: −π &lt; θ &lt; 0</text>
@@ -278,10 +278,10 @@ Geometrically, the {{n}} roots lie equally spaced on the circle of radius {{r^(1
   <circle cx="117.9" cy="61.1" r="5" fill="var(--brand)"/>
   <circle cx="81.1" cy="162.1" r="5" fill="var(--brand)"/>
   <circle cx="182.1" cy="198.9" r="5" fill="var(--brand)"/>
-  <text x="226" y="96" font-size="11" font-weight="700" fill="var(--brand)">w₀ (θ/n)</text>
-  <text x="88" y="54" font-size="11" font-weight="700" fill="var(--brand)">w₁</text>
-  <text x="58" y="176" font-size="11" font-weight="700" fill="var(--brand)">w₂</text>
-  <text x="188" y="212" font-size="11" font-weight="700" fill="var(--brand)">w₃</text>
+  <text x="226" y="96" font-size="11" font-weight="700" fill="var(--brand)">z₀ (θ/n)</text>
+  <text x="88" y="54" font-size="11" font-weight="700" fill="var(--brand)">z₁</text>
+  <text x="58" y="176" font-size="11" font-weight="700" fill="var(--brand)">z₂</text>
+  <text x="188" y="212" font-size="11" font-weight="700" fill="var(--brand)">z₃</text>
   <!-- Summary panel on right -->
   <rect x="282" y="36" width="124" height="184" rx="10" fill="var(--surface)" stroke="var(--line)"/>
   <text x="292" y="57" font-size="11.5" font-weight="700" fill="var(--ink)">nth Roots of w</text>
@@ -290,11 +290,11 @@ Geometrically, the {{n}} roots lie equally spaced on the circle of radius {{r^(1
   <text x="292" y="121" font-size="10.5" fill="var(--ink-2)">• Spacing: 2π/n</text>
   <text x="292" y="142" font-size="10.5" fill="var(--ink-2)">• Shape: regular</text>
   <text x="300" y="156" font-size="10.5" fill="var(--ink-2)">n-gon centred at O</text>
-  <text x="292" y="180" font-size="10.5" font-weight="700" fill="var(--brand)">• Sum: Σ wₖ = 0</text>
+  <text x="292" y="180" font-size="10.5" font-weight="700" fill="var(--brand)">• Sum: Σ zₖ = 0</text>
   <text x="292" y="202" font-size="10" fill="var(--accent)">k = 0, 1, …, n−1</text>
 </svg>`,
       diagramCaption:
-        "The n distinct solutions of zⁿ = r e^(iθ) sit on a circle of radius r^(1/n) with equal angular spacing 2π/n, forming a regular n-gon whose centroid is the origin (so Σ wₖ = 0).",
+        "The n distinct solutions of zⁿ = r e^(iθ) sit on a circle of radius r^(1/n) with equal angular spacing 2π/n, forming a regular n-gon whose centroid is the origin (so Σ zₖ = 0).",
       workedExamples: [
         {
           title: "Evaluating high powers using Euler form & De Moivre",
@@ -372,7 +372,7 @@ Geometrically, the {{n}} roots lie equally spaced on the circle of radius {{r^(1
           "Notice that {{1 = 1^2}}, {{1 + 3 = 2^2}}, {{1 + 3 + 5 = 3^2}}, and {{1 + 3 + 5 + 7 = 4^2}}. Checking 100 cases still leaves infinitely many unchecked — so how can a finite proof guarantee a formula holds for **every** positive integer? Conversely, how can you prove {{sqrt(2)}} can **never** be written as a fraction {{a/b}} when there are infinitely many pairs of integers to test?",
         idea: "Two supreme deductive weapons solve both problems: **Mathematical Induction** sets up a chain reaction (knock over domino 1, and prove any falling domino knocks over the next), while **Proof by Contradiction** assumes the opposite of what you want to prove and drives straight into an unavoidable logical absurdity!",
       },
-      body: `*(FA2029 IB AA HL note: **Proof by Mathematical Induction** and **Proof by Contradiction** are the two formal HL proof techniques assessed under AHL 1.15; proof by counterexample has been removed in the FA2029 subject brief.)*
+      body: `(FA2029 IB AA HL note: **Proof by Mathematical Induction** and **Proof by Contradiction** are the two formal HL proof techniques assessed under AHL 1.15; proof by counterexample has been removed in the FA2029 subject brief. If your exams are in 2027 or 2028 you are on the earlier guide, which still includes using a counterexample to show that a statement is not always true.)
 
 ### 1. Proof by Mathematical Induction
 
@@ -528,7 +528,7 @@ To prove a statement {{P}} by contradiction:
       discovery: {
         problem:
           "Two lines in 2D fail to intersect uniquely only if they are parallel (or identical). Now picture three planes in 3D: can three planes have **no common point at all** even when **no two of the planes are parallel**?",
-        idea: "Yes — picture the three rectangular sides of a Toblerone box (a triangular prism)! Each pair of planes intersects along a line, yet the three lines stay parallel and never meet. **Gaussian elimination** reveals every 3D plane configuration automatically just by inspecting the bottom row of the row-echelon augmented matrix!",
+        idea: "Yes — picture the three rectangular sides of a Toblerone box (a triangular prism)! Each pair of planes intersects along a line, yet the three lines stay parallel and never meet. **Gaussian elimination** shows whether the planes share one point, a whole line or nothing at all, just by inspecting the bottom row of the row-echelon augmented matrix! (Comparing the normal vectors then tells you which picture you have: a prism or parallel planes.)",
       },
       body: `### Augmented Matrices & Elementary Row Operations
 
@@ -559,7 +559,7 @@ Eliminate entries **column by column** below the diagonal pivots:
 | {{p = 0}} and {{q = 0}} | Row of zeros {{[0, 0, 0 | 0]}} (one free parameter {{t ∈ ℝ}}) | **Infinitely many solutions** (1-parameter line) | Three planes meet in a **common line** (sheaf, or two coincident + one intersecting) |
 | {{p = 0}} and {{q ≠ 0}} | Impossible row {{0 = q ≠ 0}} | **Inconsistent (no solution)** | Triangular prism, parallel planes, or two parallel planes cut by a third |
 
-*(If BOTH Row 2 and Row 3 reduce to {{[0, 0, 0 | 0]}}, there are two free parameters and all three equations represent the exact same plane!)*
+*(If BOTH Row 2 and Row 3 reduce to {{[0, 0, 0 | 0]}}, there are two free parameters and all three equations represent the exact same plane! And if any row reads {{[0, 0, 0 | c]}} with {{c ≠ 0}}, the system is inconsistent, even when the row below it is all zeros.)*
 
 ### Writing a Parametric Line Solution
 
@@ -597,10 +597,13 @@ When Row 3 collapses to {{[0, 0, 0 | 0]}} (and Row 2 has a non-zero pivot):
   <!-- Panel 3: Inconsistent (Triangular Prism) -->
   <rect x="282" y="14" width="126" height="212" rx="10" fill="var(--surface)" stroke="var(--bad)" stroke-width="1.5"/>
   <text x="345" y="34" font-size="11" font-weight="700" text-anchor="middle" fill="var(--bad)">Inconsistent</text>
-  <!-- Triangular prism cross-section -->
-  <polygon points="315,72 365,56 384,96 334,112" fill="var(--brand-soft)" fill-opacity="0.5" stroke="var(--brand)" stroke-width="1.3"/>
-  <polygon points="315,72 334,112 322,138 303,98" fill="var(--accent-soft)" fill-opacity="0.5" stroke="var(--accent)" stroke-width="1.3"/>
-  <polygon points="334,112 384,96 372,122 322,138" fill="var(--bad-soft)" fill-opacity="0.6" stroke="var(--bad)" stroke-width="1.3"/>
+  <!-- Triangular prism: the three planes meet in pairs along three parallel lines -->
+  <polygon points="298,130 342,130 390,104 346,104" fill="var(--bad-soft)" fill-opacity="0.6" stroke="var(--bad)" stroke-width="1.3"/>
+  <polygon points="298,130 320,80 368,54 346,104" fill="var(--brand-soft)" fill-opacity="0.5" stroke="var(--brand)" stroke-width="1.3"/>
+  <polygon points="342,130 320,80 368,54 390,104" fill="var(--accent-soft)" fill-opacity="0.5" stroke="var(--accent)" stroke-width="1.3"/>
+  <line x1="320" y1="80" x2="368" y2="54" stroke="var(--bad)" stroke-width="2.4"/>
+  <line x1="298" y1="130" x2="346" y2="104" stroke="var(--bad)" stroke-width="2.4"/>
+  <line x1="342" y1="130" x2="390" y2="104" stroke="var(--bad)" stroke-width="2.4"/>
   <text x="345" y="166" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ink)">[0 0 0 | q]</text>
   <text x="345" y="182" font-size="10" text-anchor="middle" fill="var(--bad)">p = 0 and q ≠ 0</text>
   <text x="345" y="200" font-size="9.5" text-anchor="middle" fill="var(--ink-2)">No solution (0 = q)</text>
@@ -650,7 +653,7 @@ When Row 3 collapses to {{[0, 0, 0 | 0]}} (and Row 2 has a non-zero pivot):
       whyItWorks:
         "Why do elementary row operations never change the solution set? Every row operation is **reversible**: swapping two rows swaps back, scaling by {{c ≠ 0}} undoes by {{1/c}}, and replacing {{R_i}} with {{R_i + c R_j}} undoes via {{R_i - c R_j}}. Because any solution of the old equations satisfies the new ones and vice versa, the intersection of the three planes stays identical while the equations become triangular and trivial to solve!",
       strategies: [
-        "Swap a row with leading coefficient {{1}} or {{-1}} into Row 1 before eliminating — it avoids fractions throughout the entire calculation.",
+        "Swap a row with leading coefficient {{1}} or {{-1}} into Row 1 before eliminating — it keeps fractions out of the first elimination step.",
         "If an IB question gives a parameter inside Row 1 or Row 2 (e.g. {{k x + y + z = 1}}), swap rows or reorder variables so the parameter sits in Row 3 if possible, keeping pivots clean!",
         "When verifying a parametric line {{(x_0 + d_1 t, y_0 + d_2 t, t)}}, test two quick values ({{t = 0}} and {{t = 1}}) in all three original equations to catch arithmetic slips in 10 seconds.",
       ],
@@ -751,7 +754,7 @@ When Row 3 collapses to {{[0, 0, 0 | 0]}} (and Row 2 has a non-zero pivot):
       "In Mathematical Induction, NEVER assume {{P(k)}} is true *for all {{k}}* — assume it for **some** {{k >= n_0}}, explicitly use it in the {{k + 1}} step, and write the complete concluding statement.",
       "In Proof by Contradiction, state the exact logical negation first (including *lowest terms* for irrationality proofs, or *finitely many primes* for Euclid's proof).",
       "In 3×3 Gaussian elimination, NEVER divide a row by a parameter expression like {{(k - 2)}} — keep it factored until the final consistency test.",
-      "A 3×3 system has infinitely many solutions (parametric line) when the last row becomes {{[0, 0, 0 | 0]}}, and is inconsistent when it becomes {{[0, 0, 0 | c]}} with {{c ≠ 0}}.",
+      "A 3×3 system has infinitely many solutions (usually a parametric line) when the last row becomes {{[0, 0, 0 | 0]}} and no other row is a contradiction; it is inconsistent when any row becomes {{[0, 0, 0 | c]}} with {{c ≠ 0}}.",
     ],
     misconceptions: [
       {
@@ -793,7 +796,7 @@ When Row 3 collapses to {{[0, 0, 0 | 0]}} (and Row 2 has a non-zero pivot):
     examMistakes: [
       "Leaving an argument as {{7pi/6}} or {{5pi/3}} when the question explicitly asks for the **principal argument** in {{(-pi, pi]}} — always subtract {{2pi}} to get {{-5pi/6}} or {{-pi/3}}.",
       "Applying De Moivre directly to {{(sin theta + i cos theta)^n}} without rewriting as {{(cos(pi/2 - theta) + i sin(pi/2 - theta))^n}} first.",
-      "Omitting the base case check (or checking both sides together instead of LHS and RHS separately) in an induction proof — IB requires explicit LHS = RHS verification.",
+      "Omitting the base case check (or checking both sides together instead of LHS and RHS separately) in an induction proof — for a formula, work out LHS and RHS separately at {{n_0}}; for divisibility or an inequality, show the statement is true at {{n_0}}.",
       "Forgetting the final concluding sentence in Mathematical Induction — even a flawless base case and inductive step drops the final R1 reasoning mark without it!",
       "In an induction proof, starting with the equation {{P(k+1)}} and manipulating both sides simultaneously until reaching {{0 = 0}} (backward logic) — always start from LHS of {{P(k+1)}} and transform it step-by-step into RHS.",
       "In a Proof by Contradiction for {{sqrt(3)}} irrational, jumping straight from '{{3}} divides {{a^2}}' to '{{3}} divides {{a}}' without noting that 3 is prime (or checking {{a = 3m + 1}} and {{a = 3m + 2}}).",
@@ -852,7 +855,7 @@ When Row 3 collapses to {{[0, 0, 0 | 0]}} (and Row 2 has a non-zero pivot):
       {
         title: "Formal Software Verification & Cryptography",
         detail:
-          "Loop invariants and recursive algorithms are proven bug-free by **mathematical induction**, while Euclid's contradiction proof of infinitely many primes underpins public-key RSA encryption.",
+          "Loop invariants and recursive algorithms are proven bug-free by **mathematical induction**, while the fact that there are infinitely many primes (proved by Euclid) means public-key RSA encryption can always move to larger primes.",
         emoji: "🔐",
       },
       {
@@ -888,73 +891,73 @@ When Row 3 collapses to {{[0, 0, 0 | 0]}} (and Row 2 has a non-zero pivot):
       {
         name: "Modulus & Conjugate Product",
         formula: "{{|z| = sqrt(a^2 + b^2)}},  {{z · z^∗ = |z|^2 = a^2 + b^2}}",
-        note: "For {{z = a + bi}} with {{a, b ∈ ℝ}}",
+        note: "Not in booklet — memorise! For {{z = a + bi}} with {{a, b ∈ ℝ}}",
         level: "HL",
       },
       {
         name: "Modulus Laws",
         formula: "{{|zw| = |z||w|}},  {{|z/w| = |z|/|w|}},  {{|z^n| = |z|^n}}",
-        note: "Apply before expanding complicated products/powers",
+        note: "Not in booklet — memorise! Apply before expanding complicated products/powers",
         level: "HL",
       },
       {
         name: "Argument Laws (modulo 2π)",
         formula: "arg(zw) = arg(z) + arg(w),  arg(z/w) = arg(z) − arg(w)",
-        note: "Adjust by {{+- 2pi}} to stay in principal interval {{(-pi, pi]}}",
+        note: "Not in booklet — memorise! Adjust by {{+- 2pi}} to stay in principal interval {{(-pi, pi]}}",
         level: "HL",
       },
       {
         name: "Polar & Euler Forms",
         formula: "{{z = r(cos theta + i sin theta) = r e^(i theta)}}",
-        note: "{{r = |z| > 0}}, {{theta = arg(z) ∈ (-pi, pi]}}",
+        note: "In IB Formula Booklet (AHL 1.13); {{r = |z| > 0}}, {{theta = arg(z) ∈ (-pi, pi]}}",
         level: "HL",
       },
       {
         name: "De Moivre's Theorem",
         formula: "{{[r(cos theta + i sin theta)]^n = r^n (cos(n theta) + i sin(n theta))}}",
-        note: "Equivalently {{(r e^(i theta))^n = r^n e^(i n theta)}} for {{n ∈ ℤ}}",
+        note: "In IB Formula Booklet (AHL 1.14); equivalently {{(r e^(i theta))^n = r^n e^(i n theta)}} for {{n ∈ ℤ}}",
         level: "HL",
       },
       {
         name: "Euler Power-Reduction Identities",
         formula: "{{z^n + z^(-n) = 2 cos(n theta)}},  {{z^n - z^(-n) = 2i sin(n theta)}}",
-        note: "Where {{z = e^(i theta)}} (unit modulus)",
+        note: "Not in booklet — memorise! Where {{z = e^(i theta)}} (unit modulus)",
         level: "HL",
       },
       {
         name: "nth Roots of a Complex Number",
         formula: "{{z_k = r^(1/n) e^(i(theta + 2k pi)/n)}},  {{k = 0, 1, …, n - 1}}",
-        note: "Solutions of {{z^n = r e^(i theta)}}; sum of all {{n}} roots is {{0}}",
+        note: "Not in booklet — memorise! Solutions of {{z^n = r e^(i theta)}}; sum of all {{n}} roots is {{0}}",
         level: "HL",
       },
       {
         name: "Real & Imaginary Parts via Conjugate",
         formula: "Re(z) = {{(z + z^∗)/2}},  Im(z) = {{(z - z^∗)/(2i)}}",
-        note: "Useful in algebraic loci and identity proofs",
+        note: "Not in booklet — memorise! Useful in algebraic loci and identity proofs",
         level: "HL",
       },
       {
         name: "Real Quadratic Factor from Conjugate Pair",
         formula: "{{(z - w)(z - w^∗) = z^2 - 2 Re(w) z + |w|^2}}",
-        note: "For any non-real root {{w = a + bi}} of a real polynomial",
+        note: "Not in booklet — memorise! For any non-real root {{w = a + bi}} of a real polynomial",
         level: "HL",
       },
       {
         name: "Argand Circle & Bisector Loci",
         formula: "{{|z - z_0| = R}} (circle),  {{|z - z_1| = |z - z_2|}} (perp. bisector)",
-        note: "{{|z - w|}} is the Euclidean distance between {{z}} and {{w}}",
+        note: "Not in booklet — memorise! {{|z - w|}} is the Euclidean distance between {{z}} and {{w}}",
         level: "HL",
       },
       {
         name: "Weak Induction Principle",
         formula: "{{P(n_0)}} true  ∧  {{(P(k) => P(k+1))}}  ⇒  {{P(n)}} true ∀ {{n >= n_0}}",
-        note: "All 4 IB stages required (Base, Hypothesis, Step, Conclusion)",
+        note: "Not in booklet — memorise! All 4 IB stages required (Base, Hypothesis, Step, Conclusion)",
         level: "HL",
       },
       {
         name: "3×3 Row-Echelon Final Row Criterion",
         formula: "{{[0, 0, p | q]}}:  {{p ≠ 0}} unique; {{p = 0, q = 0}} infinite; {{p = 0, q ≠ 0}} none",
-        note: "Never divide by a parameter expression before testing {{p = 0}}",
+        note: "Not in booklet — memorise! Never divide by a parameter expression before testing {{p = 0}}",
         level: "HL",
       },
     ],

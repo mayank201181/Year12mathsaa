@@ -12,6 +12,19 @@ function fracDisplay(n: number, d: number): string {
   return frac(n, d);
 }
 
+/** Series text from [n, d, power] terms: tidy signs, and each fraction in brackets so (9/2)x^2 is not shown as 9 over 2x^2. */
+function series(terms: Array<[number, number, string]>): string {
+  let out = "";
+  for (const [n, d, v] of terms) {
+    const [sn, sd] = simplify(n, d);
+    if (sn === 0) continue;
+    const a = Math.abs(sn);
+    const coef = sd === 1 ? (a === 1 && v ? "" : String(a)) : `(${a}/${sd})`;
+    out += `${out ? (sn < 0 ? " - " : " + ") : sn < 0 ? "-" : ""}${coef}${v}`;
+  }
+  return out;
+}
+
 export const drills: Drill[] = [
   // ===========================================================================
   // DRILL 1 (SL, Level 1): Definite Integrals & Boundary Conditions (+ C)
@@ -71,7 +84,7 @@ export const drills: Drill[] = [
         if (ans - C !== ans) {
           traps.push({
             spec: { type: "number" as const, value: ans - C },
-            feedback: "You forgot to add the constant of integration C!",
+            feedback: "You forgot to add the constant of integration C.",
           });
         }
         return {
@@ -104,7 +117,7 @@ export const drills: Drill[] = [
           if (q - p !== ans) {
             traps.push({
               spec: { type: "number" as const, value: q - p },
-              feedback: "Watch the lower limit at x = 0: cos(0) = 1, so subtracting −p cos(0) ADDS p!",
+              feedback: "Watch the lower limit at x = 0: cos(0) = 1, so subtracting −p cos(0) ADDS p.",
             });
           }
           if (k > 1 && ans * k !== ans) {
@@ -139,11 +152,11 @@ export const drills: Drill[] = [
           return {
             prompt: `Given {{f'(x) = ${expr}}} and {{f(0) = ${num(y0)}}}, write {{f(x) = ${anti} + C}} and find the exact value of {{C}}.`,
             answer: { type: "number", value: C },
-            hint: `Substitute {{x = 0}} and remember {{e^0 = 1}}, not {{0}}!`,
+            hint: `Substitute {{x = 0}} and remember {{e^0 = 1}}, not {{0}}.`,
             traps: [
               {
                 spec: { type: "number", value: y0 },
-                feedback: `Careful: e^0 = 1, not 0! So f(0) = ${num(a)} + C, not C.`,
+                feedback: `Careful: e^0 = 1, not 0. So f(0) = ${num(a)} + C, not C.`,
               },
             ],
             solution: [
@@ -613,7 +626,7 @@ export const drills: Drill[] = [
           traps: [
             {
               spec: { type: "number", value: y0 },
-              feedback: `Remember y(0) = p + q, not just q! Subtract p = ${num(k)} from y(0) = ${num(y0)}.`,
+              feedback: `Remember y(0) = p + q, not just q. Subtract p = ${num(k)} from y(0) = ${num(y0)}.`,
             },
           ],
           solution: [
@@ -729,9 +742,9 @@ export const drills: Drill[] = [
           return {
             prompt: `Find the exact coefficient of {{x^3}} in the Maclaurin expansion of {{e^(${ax}) cos(${bx})}} as an integer or simplified fraction.`,
             answer: fracAnswer(sn, sd),
-            hint: `Multiply {{(1 + ${ax} + ${fracDisplay(a * a, 2).replace(/\{\{|\}\}/g, "")}x^2 + ${fracDisplay(a ** 3, 6).replace(/\{\{|\}\}/g, "")}x^3)}} by {{(1 - ${fracDisplay(b * b, 2).replace(/\{\{|\}\}/g, "")}x^2)}}.`,
+            hint: `Multiply {{(${series([[1, 1, ""], [a, 1, "x"], [a * a, 2, "x^2"], [a ** 3, 6, "x^3"]])})}} by {{(${series([[1, 1, ""], [-b * b, 2, "x^2"]])})}}.`,
             solution: [
-              `Expand factors: {{e^(${ax}) = 1 + ${ax} + (${a * a}/2)x^2 + (${a ** 3}/6)x^3 + ...}} and {{cos(${bx}) = 1 - (${b * b}/2)x^2 + ...}}.`,
+              `Expand factors: {{e^(${ax}) = ${series([[1, 1, ""], [a, 1, "x"], [a * a, 2, "x^2"], [a ** 3, 6, "x^3"]])} + ...}} and {{cos(${bx}) = ${series([[1, 1, ""], [-b * b, 2, "x^2"]])} + ...}}.`,
               `Collect {{x^3}} pairs: {{(${a ** 3}/6)(1) + (${a})(-${b * b}/2) = ${fracDisplay(sn, sd).replace(/\{\{|\}\}/g, "")}}}.`,
             ],
           };
@@ -742,10 +755,10 @@ export const drills: Drill[] = [
           return {
             prompt: `Find the exact coefficient of {{x^3}} in the Maclaurin expansion of {{e^(${ax}) sin(${bx})}} as an integer or simplified fraction.`,
             answer: fracAnswer(sn, sd),
-            hint: `Collect products of degree {{3}} from {{(1 + ${ax} + (${a * a}/2)x^2)}} and {{(${bx} - (${b ** 3}/6)x^3)}}.`,
+            hint: `Collect products of degree {{3}} from {{(${series([[1, 1, ""], [a, 1, "x"], [a * a, 2, "x^2"]])})}} and {{(${series([[b, 1, "x"], [-(b ** 3), 6, "x^3"]])})}}.`,
             solution: [
-              `Expand factors up to {{x^3}}: {{e^(${ax})}} and {{sin(${bx}) = ${bx} - (${b ** 3}/6)x^3 + ...}}.`,
-              `Coefficient of {{x^3}} is {{(1)(-${b ** 3}/6) + (${a * a}/2)(${b}) = ${fracDisplay(sn, sd).replace(/\{\{|\}\}/g, "")}}}.`,
+              `Expand factors up to {{x^3}}: {{e^(${ax}) = ${series([[1, 1, ""], [a, 1, "x"], [a * a, 2, "x^2"], [a ** 3, 6, "x^3"]])} + ...}} and {{sin(${bx}) = ${series([[b, 1, "x"], [-(b ** 3), 6, "x^3"]])} + ...}}.`,
+              `Coefficient of {{x^3}} is {{(1)(${-(b ** 3)}/6) + (${a * a}/2)(${b}) = ${fracDisplay(sn, sd).replace(/\{\{|\}\}/g, "")}}}.`,
             ],
           };
         }
@@ -755,7 +768,7 @@ export const drills: Drill[] = [
         return {
           prompt: `Find the exact coefficient of {{x^3}} in the Maclaurin expansion of {{e^(${ax}) ln(${inside})}} as an integer or simplified fraction.`,
           answer: fracAnswer(sn, sd),
-          hint: `Multiply {{1 + ${ax} + (${a * a}/2)x^2}} by {{${bx} - (${b * b}/2)x^2 + (${b ** 3}/3)x^3}} and collect {{x^3}} terms.`,
+          hint: `Multiply {{${series([[1, 1, ""], [a, 1, "x"], [a * a, 2, "x^2"]])}}} by {{${series([[b, 1, "x"], [-b * b, 2, "x^2"], [b ** 3, 3, "x^3"]])}}} and collect {{x^3}} terms.`,
           solution: [
             `Coefficient of {{x^3}} equals {{(1)(${b ** 3}/3) + (${a})(-${b * b}/2) + (${a * a}/2)(${b})}}.`,
             `Simplifying over denominator {{6}} yields ${fracDisplay(sn, sd)}.`,
@@ -779,7 +792,7 @@ export const drills: Drill[] = [
         if (y3 !== 0 && gcd(Math.abs(y3), 6) < 6) {
           traps.push({
             spec: { type: "number" as const, value: y3 },
-            feedback: "You found y'''(0), not the coefficient of x³! Remember to divide by 3! = 6.",
+            feedback: "You found y'''(0), not the coefficient of x³. Remember to divide by 3! = 6.",
           });
         }
         return {
@@ -806,7 +819,7 @@ export const drills: Drill[] = [
         ? [
             {
               spec: { type: "number" as const, value: y3 },
-              feedback: "You computed y'''(0), not the coefficient of x³! Divide by 3! = 6.",
+              feedback: "You computed y'''(0), not the coefficient of x³. Divide by 3! = 6.",
             },
           ]
         : [];

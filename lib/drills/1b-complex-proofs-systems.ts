@@ -351,9 +351,9 @@ export const drills: Drill[] = [
           return {
             prompt: `Find the modulus of every complex root of the equation {{z^${n} = ${R} e^(i(${theta}))}}.`,
             answer: { type: "number", value: base },
-            hint: `Take moduli of both sides: {{|z|^${n} = ${R}}}, then take the positive ${n}th root.`,
+            hint: `Take moduli of both sides: {{|z|^${n} = ${R}}}, then take the positive ${n === 2 ? "square" : n === 3 ? "cube" : `${n}th`} root.`,
             solution: [
-              `Every ${n}th root has modulus {{${R}^(1/${n}) = ${base}}}.`,
+              `Every ${n === 2 ? "square" : n === 3 ? "cube" : `${n}th`} root has modulus {{${R}^(1/${n}) = ${base}}}.`,
             ],
           };
         }
@@ -402,12 +402,12 @@ export const drills: Drill[] = [
       if (rng.bool(0.5)) {
         const k = rng.int(1, 3);
         const forms = [
-          { base: `${k} + ${k === 1 ? "" : k}i`, n: 4, val: -4 * Math.pow(k, 4), rDesc: `${k}sqrt(2)`, ang: "pi/4" },
-          { base: `${k} - ${k === 1 ? "" : k}i`, n: 4, val: -4 * Math.pow(k, 4), rDesc: `${k}sqrt(2)`, ang: "-pi/4" },
+          { base: `${k} + ${k === 1 ? "" : k}i`, n: 4, val: -4 * Math.pow(k, 4), rDesc: `${k === 1 ? "" : k}sqrt(2)`, ang: "pi/4" },
+          { base: `${k} - ${k === 1 ? "" : k}i`, n: 4, val: -4 * Math.pow(k, 4), rDesc: `${k === 1 ? "" : k}sqrt(2)`, ang: "-pi/4" },
           { base: `${k} + ${k === 1 ? "" : k}sqrt(3)i`, n: 3, val: -8 * Math.pow(k, 3), rDesc: `${2 * k}`, ang: "pi/3" },
           { base: `${k} - ${k === 1 ? "" : k}sqrt(3)i`, n: 3, val: -8 * Math.pow(k, 3), rDesc: `${2 * k}`, ang: "-pi/3" },
           { base: `${k} + ${k === 1 ? "" : k}sqrt(3)i`, n: 6, val: 64 * Math.pow(k, 6), rDesc: `${2 * k}`, ang: "pi/3" },
-          { base: `-${k} + ${k === 1 ? "" : k}i`, n: 4, val: -4 * Math.pow(k, 4), rDesc: `${k}sqrt(2)`, ang: "3pi/4" },
+          { base: `-${k} + ${k === 1 ? "" : k}i`, n: 4, val: -4 * Math.pow(k, 4), rDesc: `${k === 1 ? "" : k}sqrt(2)`, ang: "3pi/4" },
         ];
         const f = rng.pick(forms);
         return {
@@ -563,7 +563,7 @@ export const drills: Drill[] = [
           answer: { type: "number", value: n0 },
           hint: `Evaluate {{2^n}} and {{${a}n + ${b}}} for consecutive integers until {{2^n}} first exceeds {{${a}n + ${b}}}.`,
           solution: [
-            `At {{n = ${n0 - 1}}}: {{2^${n0 - 1} = ${Math.pow(2, n0 - 1)} <= ${a * (n0 - 1) + b}}} (false).`,
+            `At {{n = ${n0 - 1}}}: {{2^${n0 - 1} = ${Math.pow(2, n0 - 1)}}} is not greater than {{${a * (n0 - 1) + b}}}, so the inequality fails.`,
             `At {{n = ${n0}}}: {{2^${n0} = ${Math.pow(2, n0)} > ${a * n0 + b}}} (true, and since {{2^n > ${a}}}, it stays true for all {{n >= ${n0}}}).`,
             `Smallest valid base case: {{n_0 = ${n0}}}.`,
           ],
@@ -608,9 +608,9 @@ export const drills: Drill[] = [
         const q = regime === 1 ? 0 : regime === 2 ? rng.nonZero(-7, 7) : rng.int(-7, 7);
         const spec =
           regime === 0
-            ? ({ type: "text", accept: ["unique", "unique solution"] } as const)
+            ? ({ type: "text", accept: ["unique", "unique solution", "one solution", "exactly one solution"] } as const)
             : regime === 1
-              ? ({ type: "text", accept: ["infinite", "infinitely many", "infinitely many solutions"] } as const)
+              ? ({ type: "text", accept: ["infinite", "infinitely many", "infinitely many solutions", "infinite solutions", "infinite number of solutions"] } as const)
               : ({ type: "text", accept: ["inconsistent", "no solution", "none"] } as const);
         const label = regime === 0 ? "unique" : regime === 1 ? "infinite" : "inconsistent";
         return {

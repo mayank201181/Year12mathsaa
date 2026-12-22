@@ -36,6 +36,11 @@ function jumpTo(e: MouseEvent<HTMLAnchorElement>, id: string) {
 /** Maths markup inside {{ }} → spoken words. */
 function mathToWords(m: string): string {
   let s = m;
+  s = s.replace(/\bcol\s*\(([^()]*)\)/g, " the column vector $1 ");
+  // Brackets change the answer, so (3x)^2 must not sound like 3x^2, and (x + 1)(x + 2) is a product.
+  s = s.replace(/\)\s*\^\s*2(?![\d.])/g, ") all squared ").replace(/\)\s*\^\s*3(?![\d.])/g, ") all cubed ");
+  s = s.replace(/\)\s*\^\s*(-?[\w.]+)/g, ") all to the power $1 ");
+  s = s.replace(/(?<![\^_])\(([^()]*)\)\s*(?=\()/g, "($1) times ");
   s = s.replace(/\bsqrt\s*\(([^()]*)\)/g, " the square root of $1 ");
   s = s.replace(/\bcbrt\s*\(([^()]*)\)/g, " the cube root of $1 ");
   s = s.replace(/\^\(\s*([^()]*)\)/g, " to the power $1 ");
@@ -48,7 +53,7 @@ function mathToWords(m: string): string {
   s = s.replace(/=>|⇒/g, ", so ");
   s = s.replace(/<->|↔/g, " swaps with ");
   s = s.replace(/->|→/g, " to ");
-  s = s.replace(/\+-/g, " plus or minus ");
+  s = s.replace(/\+-/g, " plus or minus ").replace(/-\+|∓/g, " minus or plus ");
   s = s.replace(/ \| /g, " given ");
   s = s.replace(/_/g, " ");
   s = s.replace(/∩/g, " and ").replace(/∪/g, " or ").replace(/∞/g, " infinity ").replace(/Δ|\bDelta\b/g, " delta ");
@@ -86,6 +91,7 @@ export function toSpeech(text: string): string {
     .replace(/^\s*[-•]\s+/gm, "")
     .replace(/^>\s?/gm, "")
     // Maths written outside {{ }} (plain ASCII in prose).
+    .replace(/([\p{L}\p{N}\p{M})\]])_[({]?(?=[\p{L}\p{N}])/gu, "$1 ") // E_k is read "E k"
     .replace(/\bsqrt\s*\(([^()]*)\)/g, " the square root of $1 ")
     .replace(/\^\s*2(?![\d.])/g, " squared")
     .replace(/\^\s*3(?![\d.])/g, " cubed")

@@ -758,7 +758,7 @@ export const practice: TopicPractice = {
           commandTerm: "Estimate",
           guideRef: "descriptive-stats-sampling",
           question:
-            "Delivery times (minutes) for `40` orders are grouped as: `10 ≤ t < 20` (`4`), `20 ≤ t < 30` (`10`), `30 ≤ t < 40` (`16`), `40 ≤ t < 50` (`10`). Using mid-interval values, estimate the exact **mean** delivery time (in minutes).",
+            "Delivery times (minutes) for `40` orders are grouped as: `10 ≤ t < 20` (`4`), `20 ≤ t < 30` (`10`), `30 ≤ t < 40` (`16`), `40 ≤ t < 50` (`10`). Using mid-interval values, estimate the **mean** delivery time (in minutes).",
           answer: { type: "number", value: 33 },
           hints: [
             "The four mid-interval values are `15, 25, 35, 45`.",
@@ -859,9 +859,9 @@ export const practice: TopicPractice = {
             "Evaluate `binomPdf(14, 0.4, 7) / binomCdf(14, 0.4, 5, 14)` on your GDC.",
           ],
           solution: [
-            "{{P(X = 7) = " + "\"binomPdf\"" + "(14, 0.4, 7) ≈ 0.157432}}.",
-            "{{P(X >= 5) = " + "\"binomCdf\"" + "(14, 0.4, 5, 14) ≈ 0.720856}}.",
-            "{{P(X = 7 | X >= 5) = 0.157432 / 0.720856 ≈ 0.218396 ≈ 0.218}} (to `3` s.f.).",
+            "{{P(X = 7) = " + "\"binomPdf\"" + "(14, 0.4, 7) ≈ 0.157408}}.",
+            "{{P(X ≥ 5) = " + "\"binomCdf\"" + "(14, 0.4, 5, 14) ≈ 0.720743}}.",
+            "{{P(X = 7 | X >= 5) = 0.157408 / 0.720743 ≈ 0.218396 ≈ 0.218}} (to `3` s.f.).",
           ],
         },
         {
@@ -919,7 +919,7 @@ export const practice: TopicPractice = {
           solution: [
             "With {{μ = 160}} and {{σ = 10}}, {{p = P(M > 175) = 0.0668072...}}.",
             "Let {{Y ~ B(12, 0.0668072...)}}.",
-            "{{P(Y >= 3) = " + "\"binomCdf\"" + "(12, p, 3, 12) = 0.041586... ≈ 0.0416}} (to `3` s.f.).",
+            "{{P(Y ≥ 3) = " + "\"binomCdf\"" + "(12, p, 3, 12) = 0.041586... ≈ 0.0416}} (to `3` s.f.).",
           ],
         },
         {
@@ -935,7 +935,7 @@ export const practice: TopicPractice = {
           hints: [
             "Find standard normal quantiles: {{z_1 = " + "\"invNorm\"" + "(0.12, 0, 1) ≈ -1.1750}} and {{z_2 = " + "\"invNorm\"" + "(0.95, 0, 1) ≈ +1.6449}}.",
             "Set up simultaneous equations {{420 - μ = -1.1750 σ}} and {{510 - μ = 1.6449 σ}} and subtract to eliminate {{μ}}.",
-            "For IQR, use {{Q_3 - Q_1 = 2 * " + "\"invNorm\"" + "(0.75, 0, 1) * σ ≈ 1.3490 σ}}.",
+            "For IQR, use {{Q_3 - Q_1 = 2 * " + "\"invNorm\"" + "(0.75, 0, 1) × σ ≈ 1.3490 σ}}.",
           ],
           modelAnswer:
             "(a) Standardising both tails via the standard Normal inverse gives `z₁ = invNorm(0.12, 0, 1) = −1.17499` and `z₂ = invNorm(0.95, 0, 1) = +1.64485`. Therefore `420 − μ = −1.17499 σ` and `510 − μ = 1.64485 σ`. Subtracting the first equation from the second yields `90 = 2.81984 σ`, so `σ = 31.917 ≈ 31.9` g. Substituting back gives `μ = 420 + 1.17499(31.917) = 457.50 ≈ 458` g.\n(b) Since the quartiles sit at `z = ±0.67449`, the interquartile spread is `2 × 0.67449 × 31.917 = 43.055 ≈ 43.1` g.",
@@ -1001,12 +1001,12 @@ export const practice: TopicPractice = {
             "(a) Stratified selection guarantees proportional representation from every year cohort and chooses individuals randomly, preventing the strong selection bias inherent when only polling friends or whoever happens to walk past.\n(b) Combined mean is `(20 × 64 + 30 × 74) / 50 = (1280 + 2220) / 50 = 3500 / 50 = 70`. Recovering each sum of squares via `n(σ² + μ²)` gives `20(25 + 4096) = 82420` and `30(49 + 5476) = 165750`, totalling `248170`. Combined variance is `248170 / 50 − 70² = 4963.4 − 4900 = 63.4`, so the combined standard deviation is `√63.4 = 7.9624 ≈ 7.96`.",
           markScheme: [
             {
-              point: "R1: Notes proportional representation of every year group.",
-              keywords: ["proportional", "representation"],
+              point: "R1: States one correct advantage of stratified sampling: every year group is represented in proportion to its size, OR students are chosen at random within each year group so there is less selection bias.",
+              keywords: ["proportional","representation","random","bias"],
             },
             {
-              point: "R1: Contrasts random selection with selection bias of convenience sampling.",
-              keywords: ["bias", "random"],
+              point: "R1: Explains that advantage for this survey by comparing with convenience sampling, e.g. asking only friends or whoever is nearby could miss or over-represent some year groups, so the results would not represent the whole school.",
+              keywords: ["friends","walk past","nearby","over-represent","miss","whole school"],
             },
             {
               point: "A1: Correct combined mean = 3500 / 50 = 70.",
@@ -1152,7 +1152,7 @@ export const practice: TopicPractice = {
               keywords: ["1.24", "1.238"],
             },
             {
-              point: "A1: Computes Var(X) = E(X²) − [E(X)]² ≈ 0.2456 and SD(X) ≈ 0.496 (3 s.f.).",
+              point: "A1: Correct SD(X) ≈ 0.496 (3 s.f.). Var(X) ≈ 0.2456 need not be shown.",
               keywords: ["0.496", "0.4956"],
             },
             {

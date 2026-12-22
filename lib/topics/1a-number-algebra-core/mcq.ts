@@ -562,7 +562,7 @@ export const mcqPapers: Paper[] = [
         commandTerm: "Calculate",
         guideRef: "binomial-counting-hl",
         question:
-          "[HL] How many {{4}}-digit access codes with no repeated digits can be formed from the set of digits {{{1, 2, 3, 4, 5, 6}}}?",
+          "[HL] How many {{4}}-digit access codes with no repeated digits can be formed from the set of digits {1, 2, 3, 4, 5, 6}?",
         options: ["{{15}}", "{{360}}", "{{1296}}", "{{720}}"],
         answerIndex: 1,
         hints: [
@@ -579,7 +579,7 @@ export const mcqPapers: Paper[] = [
         level: "HL",
         commandTerm: "Calculate",
         guideRef: "binomial-counting-hl",
-        question: "[HL] How many distinct arrangements can be formed using all {{10}} letters of the word `STATISTICS`?",
+        question: "[Beyond HL syllabus] How many distinct arrangements can be formed using all {{10}} letters of the word `STATISTICS`?",
         options: ["{{100800}}", "{{151200}}", "{{25200}}", "{{50400}}"],
         answerIndex: 3,
         hints: [
@@ -650,7 +650,7 @@ export const mcqPapers: Paper[] = [
         level: "HL",
         commandTerm: "Find",
         guideRef: "binomial-counting-hl",
-        question: "[HL] State the exact range of values of {{x}} for which the generalised binomial expansion of {{(3 + 2x)^(-1/2)}} converges.",
+        question: "[HL] State the range of values of {{x}} for which the generalised binomial expansion of {{(3 + 2x)^(-1/2)}} is valid.",
         options: ["{{|x| < 2/3}}", "{{|x| < 1}}", "{{|x| < 3}}", "{{|x| < 3/2}}"],
         answerIndex: 3,
         hints: [
@@ -701,7 +701,7 @@ export const mcqPapers: Paper[] = [
         level: "HL",
         commandTerm: "Identify",
         guideRef: "partial-fractions-hl",
-        question: "[HL] Which template is the correct partial fractions form for {{(2x^2 + 3x + 4)/((x - 1)(x + 3))}}?",
+        question: "[Beyond HL syllabus] Which template is the correct partial fractions form for {{(2x^2 + 3x + 4)/((x - 1)(x + 3))}}?",
         options: [
           "{{A/(x - 1) + B/(x + 3)}}",
           "{{2x + A/(x - 1) + B/(x + 3)}}",
@@ -723,7 +723,7 @@ export const mcqPapers: Paper[] = [
         level: "HL",
         commandTerm: "Find",
         guideRef: "partial-fractions-hl",
-        question: "[HL] Given the identity {{(5x - 3)/(x - 1)^2 ≡ A/(x - 1) + B/(x - 1)^2}}, find the constant {{B}}.",
+        question: "[Beyond HL syllabus] Given the identity {{(5x - 3)/(x - 1)^2 ≡ A/(x - 1) + B/(x - 1)^2}}, find the constant {{B}}.",
         options: ["{{B = 5}}", "{{B = -3}}", "{{B = 2}}", "{{B = -2}}"],
         answerIndex: 2,
         hints: [
@@ -741,7 +741,7 @@ export const mcqPapers: Paper[] = [
         commandTerm: "Find",
         guideRef: "partial-fractions-hl",
         question:
-          "[HL] Given {{(2x^2 - 4x + 6)/((x + 1)(x - 1)^2) ≡ A/(x + 1) + B/(x - 1) + C/(x - 1)^2}}, find the value of {{B}}.",
+          "[Beyond HL syllabus] Given {{(2x^2 - 4x + 6)/((x + 1)(x - 1)^2) ≡ A/(x + 1) + B/(x - 1) + C/(x - 1)^2}}, find the value of {{B}}.",
         options: ["{{B = 3}}", "{{B = -1}}", "{{B = 2}}", "{{B = 1}}"],
         answerIndex: 1,
         hints: [
@@ -759,7 +759,7 @@ export const mcqPapers: Paper[] = [
         commandTerm: "Find",
         guideRef: "partial-fractions-hl",
         question:
-          "[HL] Given {{(3x^2 + 2x + 7)/((x + 1)(x^2 + 3)) ≡ A/(x + 1) + (Bx + C)/(x^2 + 3)}}, find {{B}} and {{C}}.",
+          "[Beyond HL syllabus] Given {{(3x^2 + 2x + 7)/((x + 1)(x^2 + 3)) ≡ A/(x + 1) + (Bx + C)/(x^2 + 3)}}, find {{B}} and {{C}}.",
         options: [
           "{{B = 1}}, {{C = 1}}",
           "{{B = 2}}, {{C = 1}}",

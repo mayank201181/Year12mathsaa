@@ -35,16 +35,16 @@ export interface IaSectionGuide {
 export const IA_GUIDE = {
   title: "IB Maths AA Exploration IA (Unified FA2029 Inquiry Process)",
   subtitle: "Provisional: aligned to FA2029 subject brief (full guide due Feb 2027) · SL & HL IDENTICAL Criteria · 20 marks · 20%",
-  hoursNote: "Under the published FA2029 Subject Brief, the Maths AA Exploration IA is rebuilt around the 4-stage Mathematical Inquiry Process and uses the EXACT SAME 4 criteria (20 marks total) at both SL and HL (while expecting HL-level mathematical depth for HL candidates). Tanglin launches the Maths IA in Term 3 of Year 12 (DP1).",
+  hoursNote: "These criteria are for first exams in May 2029. Sitting in 2027 or 2028? Your Exploration is marked on the current guide's five criteria instead: A Presentation (4), B Mathematical communication (4), C Personal engagement (3), D Reflection (3) and E Use of mathematics (6), 20 marks in all. Under the published FA2029 Subject Brief, the Maths AA Exploration IA is rebuilt around the 4-stage Mathematical Inquiry Process and uses the EXACT SAME 4 criteria (20 marks total) at both SL and HL (while expecting HL-level mathematical depth for HL candidates). Tanglin launches the Maths IA in Term 3 of Year 12 (DP1).",
   wordLimit: 0,
   totalMarks: 20,
   weightSL: "20%",
   weightHL: "20%",
   keyChanges2025: [
-    "**Provisional Notice (FA2029 Subject Brief):** Criteria A–D below reflect the published FA2029 Mathematical Inquiry Process brief (A Problem specification 4 · B Abstraction 6 · C Computation 4 · D Interpretation 6). Final exact markband prose will be locked in once the full IBO guide publishes in February 2027.",
+    "**Provisional Notice (FA2029 Subject Brief):** Criteria A–D below reflect the published FA2029 Mathematical Inquiry Process brief (A Problem specification 4 · B Abstraction 6 · C Computation 4 · D Interpretation 6). The level descriptions on this page are our own draft wording, not the IB's; the official ones will replace them once the full guide is published in February 2027.",
     "**Unified SL & HL Criteria (NEW in FA2029!):** Gone is the old 2021 split between Criterion E (SL) and Criterion E (HL) — both SL and HL are now assessed through the exact same 4 Inquiry-Process stages, scaled to the sophistication of the course level taken.",
     "**4-Stage Mathematical Inquiry Cycle:** (1) **Problem specification** (define a genuine mathematical question & scope) → (2) **Abstraction** (translate into variables, assumptions, models & mathematical structure) → (3) **Computation** (execute accurate analytical/GDC mathematics cleanly) → (4) **Interpretation** (evaluate results, sensitivity, limitations & iterate/refine the model!).",
-    "**Avoid Retired FA2029 Cuts:** Do NOT centre your Exploration around simple bivariate linear regression or basic compound-interest tables — choose rich calculus, differential equations, functions/modelling, probability distributions, geometry/vectors, or pure-maths inquiry!",
+    "**Pick maths at the level of the course:** A single linear regression or a basic compound-interest table is too simple to carry an Exploration — choose rich calculus, differential equations, functions/modelling, probability distributions, geometry/vectors, or pure-maths inquiry!",
   ],
   criteria: [
     {
@@ -139,7 +139,7 @@ export const IA_GUIDE = {
       phase: "1. Topic Vetting & Inquiry Question (DP1 Term 3)",
       timing: "Apr – Jun 2028 (Tanglin IA Launch)",
       tasks: [
-        "Brainstorm 3 candidate questions anchored in FA2029 SL/HL topics (calculus/ODEs, volumes, vectors, probability distributions, complex/Maclaurin, optimization — avoiding retired finance/bivariate cuts!).",
+        "Brainstorm 3 candidate questions anchored in FA2029 SL/HL topics (calculus/ODEs, volumes, vectors, probability distributions, complex/Maclaurin, optimisation).",
         "Confirm sufficient level-appropriate maths depth with your teacher before collecting data or drafting.",
       ],
     },
@@ -161,14 +161,14 @@ export const IA_GUIDE = {
   ] as IaMilestone[],
   moderatorTraps: [
     "Writing a textbook summary ('The history of Euler's number') with zero genuine inquiry problem or iterative mathematical investigation.",
-    "Choosing a topic relying on FA2029-removed content (basic compound interest or elementary linear regression scatterplots) or below DP course level.",
+    "Choosing maths below the level of the course, such as only basic compound interest or one linear-regression scatterplot.",
     "Using raw keyboard/calculator syntax (`x^2`, `3*x`, `2.5E-4`, `normCdf(...)`) instead of proper typeset mathematical notation (`x²`, `3x`, `2.5 × 10⁻⁴`).",
     "Dumping unverified black-box software output without showing you understand the underlying mathematical computation.",
     "Treating Criterion D (Interpretation — 6/20 marks!) as a 3-sentence afterthought blaming 'human measurement error' instead of interrogating mathematical assumptions and refining the model.",
   ],
   checklist: [
     "My Exploration follows all 4 FA2029 Inquiry stages: Problem Specification (A), Abstraction (B), Computation (C), and Interpretation (D).",
-    "Zero reliance on FA2029-excluded legacy topics (no elementary financial tables, no bivariate correlation/regression, no Euler's method).",
+    "My maths comes from the course, or is at a similar level or slightly beyond it (a finance table or a single regression line is not enough on its own).",
     "Every variable, domain restriction, assumption, and graph axis is explicitly defined in proper typeset mathematical notation.",
     "Mathematical complexity is genuinely commensurate with my level (SL or HL) and every key step is justified, not black-boxed.",
     "My Interpretation section tests limitations mathematically, checks sensitivity/error, and includes at least one genuine model refinement or extension.",

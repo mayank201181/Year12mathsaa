@@ -79,7 +79,7 @@ export function IaGuideView() {
 
       {IA_GUIDE.keyChanges2025.length > 0 ? (
         <section className="card border-brand/30 bg-brand-soft/40 p-5">
-          <h2 className="section-title">⚡ Key Official IBO Rules to Know</h2>
+          <h2 className="section-title">⚡ What is new in the May 2029 IA (provisional)</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {IA_GUIDE.keyChanges2025.map((item, i) => (
               <li key={i} className="flex gap-2">
@@ -116,7 +116,7 @@ export function IaGuideView() {
                 </ul>
               </div>
               <details className="rounded-xl border border-line bg-surface-2 p-3 text-sm">
-                <summary className="cursor-pointer font-bold">View official markband descriptors</summary>
+                <summary className="cursor-pointer font-bold">View draft level descriptors (not the official IB wording)</summary>
                 <div className="mt-2 space-y-2">
                   {c.bands.map((b, i) => (
                     <div key={i} className="rounded-lg border border-line bg-surface p-2.5">
@@ -152,7 +152,7 @@ export function IaGuideView() {
       </section>
 
       <section className="card p-5 space-y-3">
-        <h2 className="section-title">🏗️ Exemplar Structure &amp; Word-Budget Plan</h2>
+        <h2 className="section-title">🏗️ Exemplar Structure &amp; Page Plan</h2>
         <div className="space-y-2.5">
           {IA_GUIDE.exemplarStructure.map((s, i) => (
             <div key={i} className="rounded-xl border border-line bg-surface-2 p-3.5">

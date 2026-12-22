@@ -12,7 +12,8 @@ test("numbers: formats", () => {
   assert.equal(st(s, "11"), "incorrect");
   assert.equal(checkAnswer(s, "11").feedback, "Check the sign (+ or −).");
   assert.equal(st(s, ""), "invalid");
-  assert.equal(st(s, "eleven"), "invalid");
+  assert.equal(st(s, "eleven"), "incorrect"); // 11 is not −11
+  assert.equal(st(s, "elephants"), "invalid");
 });
 
 test("numbers: money, units, thousands", () => {

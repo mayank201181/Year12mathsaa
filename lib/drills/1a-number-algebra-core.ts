@@ -1,6 +1,6 @@
 import type { AnswerSpec, Trap } from "../types.ts";
 import type { Drill, DrillItem, Rng } from "./types.ts";
-import { clean, num, poly, simplify } from "./helpers.ts";
+import { br, clean, num, poly, simplify } from "./helpers.ts";
 
 function rawFrac(n: number, d: number): string {
   const [a, b] = simplify(n, d);
@@ -66,7 +66,7 @@ const arithGeomDrill: Drill = {
           traps,
           solution: [
             `Use {{u_n = u_1 + (n - 1)d}} with {{u_1 = ${u1}}}, {{d = ${d}}}, and {{n = ${n}}}.`,
-            `{{u_${n} = ${u1} + (${n - 1})(${d}) = ${u1} + ${(n - 1) * d} = ${ans}}}.`,
+            `{{u_${n} = ${u1} + (${n - 1})(${d}) = ${u1} + ${br((n - 1) * d)} = ${ans}}}.`,
           ],
         };
       }
@@ -86,7 +86,7 @@ const arithGeomDrill: Drill = {
         traps,
         solution: [
           `Substitute into {{u_n = u_1 r^(n-1)}} with {{n = ${n}}}.`,
-          `{{u_${n} = ${u1} * (${r})^${n - 1} = ${u1} * ${Math.pow(r, n - 1)} = ${ans}}}.`,
+          `{{u_${n} = ${u1} * (${r})^${n - 1} = ${u1} * ${br(Math.pow(r, n - 1))} = ${ans}}}.`,
         ],
       };
     }
@@ -135,7 +135,7 @@ const arithGeomDrill: Drill = {
           solution: [
             `First term ({{k = ${m}}}): {{${first}}}. Last term ({{k = ${top}}}): {{${last}}}.`,
             `Number of terms: {{${top} - ${m} + 1 = ${count}}}.`,
-            `Sum: {{(${count}/2)(${first} + ${last}) = ${ans}}}.`,
+            `Sum: {{(${count}/2)(${first} + ${br(last)}) = ${ans}}}.`,
           ],
         };
       }
@@ -173,7 +173,7 @@ const arithGeomDrill: Drill = {
         hint: `Subtract {{u_${q} - u_${p} = ${q - p}d}} to find {{d}}, then recover {{u_1}} and compute {{S_${n}}}.`,
         solution: [
           `{{u_${q} - u_${p} = ${q - p}d = ${uq - up} ⇒ d = ${d}}}.`,
-          `{{u_1 = u_${p} - ${p - 1}d = ${up} - ${(p - 1) * d} = ${u1}}}.`,
+          `{{u_1 = u_${p} - ${p === 2 ? "" : p - 1}d = ${up} - ${br((p - 1) * d)} = ${u1}}}.`,
           `{{S_${n} = (${n}/2)[2(${u1}) + ${n - 1}(${d})] = ${ans}}}.`,
         ],
       };
@@ -261,7 +261,7 @@ const infiniteGeomDrill: Drill = {
           traps: [
             {
               spec: trapAns,
-              feedback: "Watch the sign of {{r}}: subtracting a negative ratio adds it ({{1 - (-r) = 1 + |r|}}).",
+              feedback: "Watch the sign of {{r}}: subtracting a negative ratio adds it ({{1 - r = 1 + |r|}} when {{r < 0}}).",
             },
           ],
           solution: [
@@ -401,7 +401,7 @@ const logLawsDrill: Drill = {
         solution: [
           neg
             ? `Invert for the negative exponent: {{(${denBase}/${numBase})^(${p}/${q})}}.`
-            : `Take the {{${q}}}th root first: {{(${a}/${c})^${p}}}.`,
+            : `Take the ${q === 2 ? "square" : "cube"} root first: {{(${a}/${c})^${p}}}.`,
           `Final exact value: {{${rawFrac(ansN, ansD)}}}.`,
         ],
       };
@@ -497,7 +497,7 @@ const logLawsDrill: Drill = {
       hint: "Combine the logarithms, solve the resulting quadratic, and reject the extraneous root that makes the log arguments negative.",
       traps: [
         {
-          spec: { type: "list", values: [r1, r2], ordered: false },
+          spec: { type: "number", value: r2 },
           feedback: `Check the domain: {{x = ${r2}}} gives logarithms of negative numbers and must be rejected!`,
         },
       ],
@@ -542,7 +542,7 @@ const binomialCountingDrill: Drill = {
         answer: { type: "number", value: ans },
         hint: `Compute {{${n}C${r} * (${b})^${r}}}.`,
         solution: [
-          `The {{x^${r}}} term is {{${n}C${r} * 1^${n - r} * (${b}x)^${r} = ${nCr(n, r)} * ${Math.pow(b, r)}x^${r}}}.`,
+          `The {{x^${r}}} term is {{${n}C${r} * 1^${n - r} * (${b}x)^${r} = ${nCr(n, r)} * (${Math.pow(b, r)}x^${r})}}.`,
           `Hence the coefficient is {{${ans}}}.`,
         ],
       };
@@ -566,7 +566,7 @@ const binomialCountingDrill: Drill = {
           hint: `Use {{T_(r+1) = ${n}C${r} * (${a})^${n - r} * (${b}x)^${r}}}.`,
           traps,
           solution: [
-            `Set {{r = ${r}}}: {{${n}C${r} * ${a}^${n - r} * (${b})^${r} = ${nCr(n, r)} * ${Math.pow(a, n - r)} * ${Math.pow(b, r)} = ${ans}}}.`,
+            `Set {{r = ${r}}}: {{${n}C${r} * ${a}^${n - r} * (${b})^${r} = ${nCr(n, r)} * ${Math.pow(a, n - r)} * ${br(Math.pow(b, r))} = ${ans}}}.`,
           ],
         };
       }
@@ -584,7 +584,7 @@ const binomialCountingDrill: Drill = {
         hint: `Set the net exponent of {{x}} equal to {{0}}: {{${n} - 2r = 0 ⇒ r = ${m}}}.`,
         solution: [
           `Power of {{x}} in general term is {{x^(${n} - 2r)}}; setting {{${n} - 2r = 0}} gives {{r = ${m}}}.`,
-          `Constant term: {{${n}C${m} * ${a}^${m} * (${b})^${m} = ${nCr(n, m)} * ${Math.pow(a, m)} * ${Math.pow(b, m)} = ${ans}}}.`,
+          `Constant term: {{${n}C${m} * ${a}^${m} * (${b})^${m} = ${nCr(n, m)} * ${Math.pow(a, m)} * ${br(Math.pow(b, m))} = ${ans}}}.`,
         ],
       };
     }
@@ -735,7 +735,7 @@ const partialFractionsDrill: Drill = {
       const numStr = poly([[A, "x"], [A * p + B, ""]]);
       const f = linFactor(1, p);
       return {
-        prompt: `[HL] Find the constants {{A, B}} (in that exact order) such that {{(${numStr})/${f}^2 ≡ A/${f} + B/${f}^2}}.`,
+        prompt: `[Beyond HL syllabus] Find the constants {{A, B}} (in that exact order) such that {{(${numStr})/${f}^2 ≡ A/${f} + B/${f}^2}}.`,
         answer: { type: "list", values: [A, B], ordered: true },
         hint: `Multiply through by {{${f}^2}}: {{${numStr} ≡ A${f} + B}}.`,
         solution: [
@@ -762,7 +762,7 @@ const partialFractionsDrill: Drill = {
       const f1 = linFactor(1, p);
       const f2 = linFactor(1, q);
       return {
-        prompt: `[HL] Find {{A, B, C}} (in that exact order) such that {{(${numStr})/(${f1}${f2}^2) ≡ A/${f1} + B/${f2} + C/${f2}^2}}.`,
+        prompt: `[Beyond HL syllabus] Find {{A, B, C}} (in that exact order) such that {{(${numStr})/(${f1}${f2}^2) ≡ A/${f1} + B/${f2} + C/${f2}^2}}.`,
         answer: { type: "list", values: [A, B, C], ordered: true },
         hint: `Substitute {{x = ${-p}}} for {{A}}, {{x = ${-q}}} for {{C}}, then compare {{x^2}} coefficients ({{${c2} = A + B}}) for {{B}}.`,
         solution: [
@@ -786,7 +786,7 @@ const partialFractionsDrill: Drill = {
     const f1 = linFactor(1, p);
     const qf = `(x^2 + ${k})`;
     return {
-      prompt: `[HL] Find {{A, B, C}} (in that exact order) such that {{(${numStr})/(${f1}${qf}) ≡ A/${f1} + (Bx + C)/${qf}}}.`,
+      prompt: `[Beyond HL syllabus] Find {{A, B, C}} (in that exact order) such that {{(${numStr})/(${f1}${qf}) ≡ A/${f1} + (Bx + C)/${qf}}}.`,
       answer: { type: "list", values: [A, B, C], ordered: true },
       hint: `Substitute {{x = ${-p}}} for {{A}}, compare {{x^2}} coefficients for {{B}}, and set {{x = 0}} for {{C}}.`,
       solution: [

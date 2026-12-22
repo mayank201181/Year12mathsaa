@@ -205,7 +205,7 @@ export const drills: Drill[] = [
         const rem = targetUW - u0 * w[0] - u1 * w[1];
         if (rem % w[2] === 0 && Math.abs(rem / w[2]) <= 7) {
           u = [u0, u1, rem / w[2]];
-          if (!isZero(u)) {
+          if (!isZero(u) && !isZero(add(u, scale(k, v)))) {
             built = true;
             break;
           }
@@ -329,7 +329,7 @@ export const drills: Drill[] = [
           const triple = dot(sub(a2, a1), n);
           solution = [
             `Directions **b**₁ = ${vecStr(b1)} and **b**₂ = ${vecStr(b2)} are not scalar multiples (not parallel).`,
-            `Check coplanarity via (**a**₂ − **a**₁) · (**b**₁ × **b**₂) = ${vecStr(sub(a2, a1))} · ${vecStr(n)} = ${num(triple)} ≠ 0 (equivalently, solving x and y gives a contradiction in z).`,
+            `Check coplanarity via (**a**₂ − **a**₁) · (**b**₁ × **b**₂) = ${vecStr(sub(a2, a1))} · ${vecStr(n)} = ${num(triple)} ≠ 0 (equivalently, no single pair (λ, μ) satisfies the x-, y- and z-equations together).`,
             "Since they are neither parallel nor intersecting, the lines are **skew**.",
           ];
         }

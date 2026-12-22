@@ -715,11 +715,11 @@ function WrittenBody({ q, mode, restored, onDone, onAnswer, topicId, onNext, nex
           </div>
           {q.markbands?.length ? (
             <details className="rounded-xl border border-line bg-surface p-3 text-sm">
-              <summary className="cursor-pointer font-bold">📊 IB Markband Rubric ({q.marks} marks)</summary>
+              <summary className="cursor-pointer font-bold">📊 What each score range looks like ({q.marks} marks)</summary>
               <div className="mt-2 space-y-2">
                 {q.markbands.map((b, bi) => (
                   <div key={bi} className="rounded-lg border border-line bg-surface-2 p-2.5">
-                    <div className="font-extrabold text-brand">{b.band} marks</div>
+                    <div className="font-extrabold text-brand">{/mark/i.test(b.band) ? b.band : /\d/.test(b.band) ? `${b.band} marks` : `${b.band} (${b.marks[0]}–${b.marks[1]} marks)`}</div>
                     <p className="mt-0.5 text-ink-2">
                       <RichInline text={b.descriptor} />
                     </p>

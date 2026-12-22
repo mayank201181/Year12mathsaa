@@ -129,11 +129,11 @@ function RiemannVolumeWidget() {
 
   return (
     <WidgetFrame
-      title="Riemann Sum, Area & Volume of Revolution Visualizer"
+      title="Riemann Sum, Area & [HL] Volume of Revolution Visualizer"
       tryThis={[
         "Switch between **2D Area** and **3D Volume Disks** and drag {{n}} from {{2}} up to {{32}} to watch the stepped stack converge to the exact solid.",
-        "Compare **Left**, **Midpoint**, and **Right** sums on {{y = x^2/2}} — notice why **Midpoint** beats Left/Right even at small {{n}}!",
-        "Check {{y = sqrt(x)}} on {{[0, 2]}}: the exact volume about the {{x}}-axis is {{2pi}} regardless of the square root!",
+        "Compare **Left**, **Midpoint**, and **Right** sums on {{y = x^2/2}} — notice why **Midpoint** beats Left/Right even at small {{n}}.",
+        "Check {{y = sqrt(x)}} on {{[0, 2]}}: the exact volume about the {{x}}-axis is just {{2pi}}, because squaring {{y}} removes the square root!",
       ]}
       caption={
         <span>
@@ -163,7 +163,7 @@ function RiemannVolumeWidget() {
             onChange={setView}
             options={[
               { value: "area", label: "2D Area" },
-              { value: "volume", label: "3D Volume Disks" },
+              { value: "volume", label: "[HL] 3D Volume Disks" },
             ]}
           />
           <Segmented
@@ -373,7 +373,7 @@ const MACLAURIN_FUNCS: Record<MaclaurinKey, MaclaurinSpec> = {
     defaultProbe: 0.7,
     f: (x) => (x > -1 ? Math.log(1 + x) : NaN),
     coeff: (k) => (k === 0 ? 0 : (k % 2 === 1 ? 1 : -1) / k),
-    intervalNote: "Converges ONLY for −1 < x ≤ 1 (diverges for x > 1!)",
+    intervalNote: "Converges ONLY for −1 < x ≤ 1 (diverges for x > 1)",
   },
 };
 
@@ -421,18 +421,23 @@ function buildClippedPath(
   steps = 160,
 ): string {
   const segs: string[] = [];
-  let penDown = false;
-  const yPad = (plane.yMax - plane.yMin) * 0.25;
+  const inside = (y: number) => y >= plane.yMin && y <= plane.yMax;
+  const put = (cmd: "M" | "L", x: number, y: number) => segs.push(`${cmd} ${plane.px(x).toFixed(1)} ${plane.py(y).toFixed(1)}`);
+  let last: { x: number; y: number } | null = null;
   for (let i = 0; i <= steps; i++) {
     const x = xStart + ((xEnd - xStart) * i) / steps;
     const y = fn(x);
-    if (!Number.isFinite(y) || y < plane.yMin - yPad || y > plane.yMax + yPad) {
-      penDown = false;
+    if (!Number.isFinite(y)) {
+      last = null;
       continue;
     }
-    const clampedY = Math.max(plane.yMin, Math.min(plane.yMax, y));
-    segs.push(`${penDown ? "L" : "M"} ${plane.px(x).toFixed(1)} ${plane.py(clampedY).toFixed(1)}`);
-    penDown = true;
+    if (last && inside(last.y) !== inside(y)) {
+      // Cut the curve where it leaves the grid, so it never looks as if it levels off at the edge.
+      const edge = (inside(y) ? last.y : y) > plane.yMax ? plane.yMax : plane.yMin;
+      put(inside(y) ? "M" : "L", last.x + ((edge - last.y) / (y - last.y)) * (x - last.x), edge);
+    }
+    if (inside(y)) put(last ? "L" : "M", x, y);
+    last = { x, y };
   }
   return segs.join(" ");
 }
@@ -488,8 +493,8 @@ function MaclaurinExplorerWidget() {
     <WidgetFrame
       title="[HL] Maclaurin Polynomial Approximation Slider"
       tryThis={[
-        "Start on {{sin x}} at degree {{N = 1}} (the tangent line {{y = x}}) and slide up to {{N = 9}}: notice why even degrees don't change {{sin x}}!",
-        "Switch to {{ln(1 + x)}} and drag the probe {{x_0}} past {{x = 1}} (e.g. {{x_0 = 1.5}}): watch the error **explode** as {{N}} grows outside the convergence interval {{(-1, 1]}}!",
+        "Start on {{sin x}} at degree {{N = 1}} (the tangent line {{y = x}}) and slide up to {{N = 9}}: notice why even degrees don't change the polynomial for {{sin x}}.",
+        "Switch to {{ln(1 + x)}} and drag the probe {{x_0}} past {{x = 1}} (e.g. {{x_0 = 1.5}}): watch the error **explode** as {{N}} grows outside the convergence interval {{(-1, 1]}}.",
         "Compare {{e^x}} at {{x_0 = 1.5}} for {{N = 3}} vs {{N = 7}} to see how quickly factorial denominators crush the error.",
       ]}
       caption={
@@ -577,8 +582,11 @@ function MaclaurinExplorerWidget() {
                   strokeWidth={1.4}
                   strokeDasharray="4 3"
                 />
-                <text x={plane.px(0)} y={plane.py(spec.yMax) + 14} fontSize={10} textAnchor="middle" fontWeight={700} fill="var(--good)">
-                  converges on (−1, 1]
+                <text x={plane.px(0.52)} y={plane.py(spec.yMax) + 21} fontSize={10} textAnchor="middle" fontWeight={700} fill="var(--good)">
+                  converges on
+                  <tspan x={plane.px(0.52)} dy={12}>
+                    (−1, 1]
+                  </tspan>
                 </text>
               </g>
             ) : null}
@@ -638,7 +646,7 @@ function MaclaurinExplorerWidget() {
 export const widgets: WidgetDef[] = [
   {
     id: "riemann-volume-revolution",
-    title: "Riemann Sum, Area & Volume of Revolution Visualizer",
+    title: "Riemann Sum, Area & [HL] Volume of Revolution Visualizer",
     blurb: "Adjust slice count n and switch between 2D Riemann rectangles and 3D cylindrical disks rotated around the x-axis.",
     Component: RiemannVolumeWidget,
   },

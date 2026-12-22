@@ -6,7 +6,7 @@ export const paper: ExamPaper = {
   level: "SL",
   calculator: false,
   minutes: 90,
-  paperType: "Paper 1 (SL · Non-GDC · 1h 30m · 75m)",
+  paperType: "Paper 1 (SL · Non-GDC · 2029 paper: 1 h 30 min, 75 marks)",
   questions: [
     // ======================= SECTION A (Short & Exact) =======================
     {
@@ -78,7 +78,7 @@ export const paper: ExamPaper = {
       commandTerm: "Find",
       question:
         "[Section A · Non-GDC] The functions {{f}} and {{g}} are defined by {{f(x) = (2x + 3)/(x - 1)}} for {{x ≠ 1}}, and {{g(x) = 3x - 2}} for {{x ∈ ℝ}}. Find the exact value of {{(f^(-1) ∘ g)(2)}} as an improper fraction.",
-      answer: { type: "fraction", n: 7, d: 2, simplest: true, allowDecimal: true },
+      answer: { type: "fraction", n: 7, d: 2, simplest: false, allowDecimal: true },
       traps: [
         {
           spec: { type: "fraction", n: 11, d: 3 },
@@ -288,7 +288,7 @@ export const paper: ExamPaper = {
       guideRef: "curve-sketching-optimization-kinematics",
       commandTerm: "Determine",
       question:
-        "[Section A · Non-GDC] A particle moves along a straight line with velocity {{v(t) = 3t^2 - 12t + 9}} (in {{m/s}}) for {{t ≥ 0}}. Determine the interval of {{t}} during which the particle is moving in the negative direction and its speed is increasing.",
+        "[Section A · Non-GDC] A particle moves along a straight line with velocity {{v(t) = 3t^2 - 12t + 9}} (in m s⁻¹) for {{t ≥ 0}}. Determine the interval of {{t}} during which the particle is moving in the negative direction and its speed is increasing.",
       options: [
         "{{2 < t < 3}}",
         "{{1 < t < 3}}",
@@ -384,7 +384,7 @@ export const paper: ExamPaper = {
           keywords: ["a^2 = 9", "a^2=9"],
         },
         {
-          point: "A1: Rejects −3 using a > 0 to give the unique answer a = 3",
+          point: "A1: Gives a = 3 as the only answer (−3 is impossible because a > 0)",
           keywords: ["a = 3", "a=3"],
         },
       ],
@@ -405,7 +405,7 @@ export const paper: ExamPaper = {
           descriptor: "Fully rigorous general term, exact constant term 240a², and clean rejection of a = −3 to conclude a = 3.",
         },
       ],
-      commonError: "Dropping the negative sign on (−a)^r, or failing to state why a = −3 is rejected.",
+      commonError: "Dropping the negative sign on (−a)^r, or giving a = ±3 when the question says a > 0.",
     },
     {
       id: "exam-p1-sl-q13",
@@ -428,11 +428,11 @@ export const paper: ExamPaper = {
         "(a) Starting from the left-hand side and substituting the double-angle identity cos 2x = 1 - 2sin^2 x gives LHS = (1 - 2sin^2 x) + 3sin x - 2 = -2sin^2 x + 3sin x - 1 = RHS.\n(b) Using part (a), the equation cos 2x + 3sin x - 2 = 0 becomes -2sin^2 x + 3sin x - 1 = 0, or equivalently 2sin^2 x - 3sin x + 1 = 0. Factorising gives (2sin x - 1)(sin x - 1) = 0. Therefore sin x = 1/2 or sin x = 1. On the domain 0 ≤ x ≤ 2π, sin x = 1/2 yields x = π/6 and x = 5π/6 (Quadrants I and II), while sin x = 1 yields x = π/2. Thus the complete set of exact solutions is x = π/6, π/2, 5π/6.",
       markScheme: [
         {
-          point: "M1: Substitutes cos 2x = 1 − 2 sin²x into the LHS (working forward only)",
+          point: "M1: Uses cos 2x = 1 − 2 sin²x on one side of the identity (starting from either side is valid)",
           keywords: ["1 - 2sin^2", "1 - 2 sin^2"],
         },
         {
-          point: "A1: Simplifies cleanly to −2 sin²x + 3 sin x − 1 matching RHS",
+          point: "A1: Reaches the other side with correct algebra, e.g. LHS = −2 sin²x + 3 sin x − 1 = RHS",
           keywords: ["rhs", "left-hand side"],
         },
         {
@@ -528,7 +528,7 @@ export const paper: ExamPaper = {
           keywords: ["12", "local minimum"],
         },
         {
-          point: "A1: Finds point of inflection (1, −6) with justification that f'' changes sign",
+          point: "A1: Finds the point of inflection (1, −6), from f''(x) = 0",
           keywords: ["(1, -6)", "changes sign"],
         },
         {
@@ -550,10 +550,10 @@ export const paper: ExamPaper = {
         {
           band: "High (7–9 marks)",
           marks: [7, 9],
-          descriptor: "Complete, accurate coordinates and classification of both extrema, justified inflection point (1, −6), and concave-up interval x > 1.",
+          descriptor: "Complete, accurate coordinates and classification of both extrema, correct inflection point (1, −6), and concave-up interval x > 1.",
         },
       ],
-      commonError: "Forgetting to find the y-coordinates when 'coordinates' are asked, or omitting the sign-change justification for the inflection point.",
+      commonError: "Forgetting to find the y-coordinates when 'coordinates' are asked, or, when a question says 'justify' or 'show', leaving out the sign change of f''(x) at a point of inflection.",
     },
     {
       id: "exam-p1-sl-q15",
@@ -565,7 +565,7 @@ export const paper: ExamPaper = {
       commandTerm: "Find",
       marks: 8,
       diagram:
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="Parabola y = 4x minus x squared and line y = x intersecting at the origin O and point P with shaded enclosed region"><rect width="300" height="220" fill="#f8fafc" rx="10"/><line x1="35" y1="185" x2="280" y2="185" stroke="#64748b" stroke-width="1.5"/><line x1="55" y1="200" x2="55" y2="18" stroke="#64748b" stroke-width="1.5"/><path d="M 55 185 Q 155 -75 255 185" fill="none" stroke="#4338ca" stroke-width="2.2"/><path d="M 55 185 Q 130 -10 205 87.5 L 55 185 Z" fill="#c7d2fe" fill-opacity="0.65"/><line x1="40" y1="194.75" x2="250" y2="58.25" stroke="#0f766e" stroke-width="2"/><circle cx="55" cy="185" r="3.5" fill="#1e293b"/><circle cx="205" cy="87.5" r="4" fill="#dc2626"/><text x="41" y="198" font-family="sans-serif" font-size="12" fill="#1e293b">O</text><text x="222" y="101" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">P</text><text x="120" y="34" font-family="sans-serif" font-size="12" fill="#4338ca">y = 4x − x²</text><text x="218" y="32" font-family="sans-serif" font-size="12" fill="#0f766e">y = x</text><text x="272" y="179" font-family="sans-serif" font-size="12" fill="#64748b">x</text><text x="62" y="28" font-family="sans-serif" font-size="12" fill="#64748b">y</text></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="Parabola y = 4x minus x squared and line y = x intersecting at the origin O and point P with shaded enclosed region"><rect width="300" height="220" fill="#f8fafc" rx="10"/><line x1="35" y1="185" x2="280" y2="185" stroke="#64748b" stroke-width="1.5"/><line x1="55" y1="200" x2="55" y2="18" stroke="#64748b" stroke-width="1.5"/><path d="M 55 185 Q 155 -75 255 185" fill="none" stroke="#4338ca" stroke-width="2.2"/><path d="M 55 185 Q 130 -10 205 87.5 L 55 185 Z" fill="#c7d2fe" fill-opacity="0.65"/><line x1="40" y1="194.75" x2="250" y2="58.25" stroke="#0f766e" stroke-width="2"/><circle cx="55" cy="185" r="3.5" fill="#1e293b"/><circle cx="205" cy="87.5" r="4" fill="#dc2626"/><text x="60" y="199" font-family="sans-serif" font-size="12" fill="#1e293b">O</text><text x="222" y="101" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">P</text><text x="120" y="34" font-family="sans-serif" font-size="12" fill="#4338ca">y = 4x − x²</text><text x="218" y="32" font-family="sans-serif" font-size="12" fill="#0f766e">y = x</text><text x="272" y="179" font-family="sans-serif" font-size="12" fill="#64748b">x</text><text x="62" y="28" font-family="sans-serif" font-size="12" fill="#64748b">y</text></svg>',
       question:
         "[Section B · Non-GDC · 8 marks] The diagram shows the parabola {{y = 4x - x^2}} and the line {{y = x}} intersecting at the origin {{O}} and at point {{P}}.\n(a) Find the coordinates of the intersection point {{P}}. [2 marks]\n(b) Find the exact area of the shaded region enclosed between the parabola and the line. [4 marks]\n(c) A vertical line {{x = k}} ({{0 < k < 3}}) divides the shaded region into two equal areas. Using the symmetry of the vertical height function {{h(x) = 3x - x^2}} (or direct integration), determine the exact value of {{k}}. [2 marks]",
       hints: [

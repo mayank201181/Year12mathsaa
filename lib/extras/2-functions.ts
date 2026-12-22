@@ -26,15 +26,15 @@ const SVG_SELF_INVERSE = `<svg viewBox="0 0 440 260" xmlns="http://www.w3.org/20
   <!-- VA x = 2 -> 227, HA y = 2 -> 113 -->
   <line x1="227" y1="20" x2="227" y2="242" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5,4" />
   <line x1="45" y1="113" x2="395" y2="113" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5,4" />
-  <text x="232" y="34" font-size="10.5" font-weight="700" fill="#c2410c">VA: x = 2</text>
+  <text x="232" y="236" font-size="10.5" font-weight="700" fill="#c2410c">VA: x = 2</text>
   <text x="52" y="106" font-size="10.5" font-weight="700" fill="#0d9488">HA: y = 2</text>
   <!-- Centre (2, 2) on y = x -->
   <circle cx="227" cy="113" r="4.5" fill="#7c3aed" />
   <text x="234" y="128" font-size="10.5" font-weight="700" fill="#7c3aed">(2, 2) lies on y = x</text>
   <!-- y = 2 + 7/(x - 2): upper right (3.3, 7.38)->off, (4, 5.5)->(279, 22), (4.65, 4.65)->(296, 44), (6, 3.75)->(331, 67.5), (8, 3.17)->(383, 82.6) -->
-  <path d="M 271 20 C 282 48, 306 72, 388 84" fill="none" stroke="#4338ca" stroke-width="2.6" />
+  <path d="M 277.9 20 C 287.7 37.9, 300.1 50.7, 317.5 60.7 C 334.9 70.8, 357.1 78, 388 83.6" fill="none" stroke="#4338ca" stroke-width="2.6" />
   <!-- lower left: (-4, 0.83)->(71, 143.3), (-1.5, 0)->(136, 165), (0, -1.5)->(175, 204), (0.65, -3.19)->(192, 248) -->
-  <path d="M 55 139 C 122 152, 162 178, 190 242" fill="none" stroke="#4338ca" stroke-width="2.6" />
+  <path d="M 55 140.5 C 99.3 147.6, 127.1 157.2, 147.6 172.6 C 168 187.9, 180.9 208.8, 190.3 242" fill="none" stroke="#4338ca" stroke-width="2.6" />
   <!-- Symmetric intercepts (-1.5, 0) and (0, -1.5) -->
   <circle cx="136" cy="165" r="3.8" fill="#4338ca" />
   <circle cx="175" cy="204" r="3.8" fill="#4338ca" />
@@ -57,23 +57,23 @@ const SVG_SQUARE_VS_MODULUS = `<svg viewBox="0 0 460 230" xmlns="http://www.w3.o
   <!-- |f(x)|: (-1.8, 1.79)->(131,94), (-1,0)->(175,175), (0,0.8)->(230,139), (1,0)->(285,175), (1.8,1.79)->(329,94) -->
   <path d="M 131 94 Q 154 142 175 175 Q 230 103 285 175 Q 306 142 329 94" fill="none" stroke="#0d9488" stroke-width="2.5" />
   <!-- [f(x)]^2 = 0.64(x^2 - 1)^2: (-1.8, 3.21)->(131,30), (-1.5,1.0)->(147.5,130), (-1,0)->(175,175) flat tangent!, (0,0.64)->(230,146), (1,0)->(285,175) flat tangent!, (1.5,1.0)->(312.5,130), (1.8,3.21)->(329,30) -->
-  <path d="M 134 38 C 145 102, 158 175, 175 175 C 194 175, 208 146, 230 146 C 252 146, 266 175, 285 175 C 302 175, 315 102, 326 38" fill="none" stroke="#4338ca" stroke-width="2.6" />
+  <path d="M 131.9 38 C 146.3 155, 160.6 175, 175 175 C 184.2 175, 193.3 166, 202.5 158.8 C 211.7 151.6, 220.8 146.2, 230 146.2 C 239.2 146.2, 248.3 151.6, 257.5 158.8 C 266.7 166, 275.8 175, 285 175 C 299.4 175, 313.7 155, 328.1 38" fill="none" stroke="#4338ca" stroke-width="2.6" />
   <!-- Invariant dots where |f(x)| = 1 -> x = +-1.5 -> (147.5, 130), (312.5, 130), and zeros (175,175), (285,175) -->
   <circle cx="147.5" cy="130" r="3.8" fill="#c2410c" />
   <circle cx="312.5" cy="130" r="3.8" fill="#c2410c" />
   <circle cx="175" cy="175" r="3.8" fill="#c2410c" />
   <circle cx="285" cy="175" r="3.8" fill="#c2410c" />
   <!-- Legend -->
-  <text x="336" y="48" font-size="11.5" font-weight="800" fill="#4338ca">y = [f(x)]² (smooth zeros)</text>
-  <text x="336" y="102" font-size="11.5" font-weight="800" fill="#0d9488">y = |f(x)| (sharp cusps)</text>
-  <text x="230" y="222" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">Inside 0 &lt; |f(x)| &lt; 1, squaring shrinks values below |f(x)|; above 1 it shoots higher!</text>
+  <text x="336" y="46" font-size="11.5" font-weight="800" fill="#4338ca">y = [f(x)]²</text><text x="336" y="60" font-size="10" font-weight="700" fill="#4338ca">(smooth zeros)</text>
+  <text x="336" y="98" font-size="11.5" font-weight="800" fill="#0d9488">y = |f(x)|</text><text x="336" y="112" font-size="10" font-weight="700" fill="#0d9488">(sharp corners)</text>
+  <text x="230" y="225" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">Inside 0 &lt; |f(x)| &lt; 1, squaring shrinks values below |f(x)|; above 1 it shoots higher!</text>
 </svg>`;
 
 export const extras: TopicExtras = {
   hook:
     "Can a curve be its own mirror image in {{y = x}}, or hide a straight line inside a hyperbola? Functions turn algebraic rules into living geometric symmetries — and once you learn to read asymptotes, discriminants, and root-coefficient laws, you can predict the exact shape of a graph before touching a calculator.",
   didYouKnow: [
-    "Every linear rational function {{f(x) = (ax + b)/(cx + d)}} with {{a + d = 0}} is its own inverse — meaning EVERY point on the curve satisfies {{f(f(x)) = x}}, not just the two points sitting on {{y = x}}!",
+    "Every linear rational function {{f(x) = (ax + b)/(cx + d)}} with {{a + d = 0}} (and {{ad != bc}}) is its own inverse — meaning {{f(f(x)) = x}} for EVERY {{x}} in its domain, not just at any points where the curve meets {{y = x}}!",
     "For ANY quadratic-over-linear curve {{f(x) = (ax^2 + bx + c)/(dx + e)}} that has a local maximum and a local minimum, the midpoint of those two turning points is ALWAYS the exact intersection of its vertical and oblique asymptotes.",
     "Strictly decreasing functions can intersect their inverses OFF the line {{y = x}}: for instance {{f(x) = -x^3}} meets {{f^(-1)(x)}} at {{(1, -1)}} and {{(-1, 1)}} in addition to {{(0, 0)}}.",
     "Every single function on {{ℝ}} splits uniquely into an even part plus an odd part: {{e^x = cosh x + sinh x}}, where {{cosh x = (e^x + e^(-x))/2}} is even and {{sinh x = (e^x - e^(-x))/2}} is odd.",
@@ -83,7 +83,7 @@ export const extras: TopicExtras = {
     {
       title: "TI-Nspire CX Mystery Transformation Lab",
       emoji: "🎛️",
-      materials: ["TI-Nspire CX GDC (or the Live Graph Transformation Sandbox widget)", "Notebook"],
+      materials: ["TI-Nspire CX GDC (or the Live Graph Transformation Sandbox widget: its parabola x² − 2x − 2 has vertex (1, −3), not (1, −1))", "Notebook"],
       steps: [
         "Enter {{f_1(x) = x^2 - 2x}} and {{f_2(x) = f_1(b·x + c)}} with interactive sliders for {{b}} and {{c}}.",
         "Set {{b = 2}} and {{c = -6}}. Use Menu → Analyze Graph → Minimum on both curves to record the vertex of {{f_1}} ({{(1, -1)}}) and of {{f_2}}.",
@@ -93,7 +93,7 @@ export const extras: TopicExtras = {
       maths: "Connects algebraic substitutions {{bx' + c = x}} directly to observed coordinate shifts and HL non-linear graph deformations.",
     },
     {
-      title: "The Self-Inverse Hyperbola Hunt",
+      title: "[HL] The Self-Inverse Hyperbola Hunt",
       emoji: "🪞",
       materials: ["Squared paper", "Ruler", "Pencil"],
       steps: [
@@ -119,7 +119,7 @@ export const extras: TopicExtras = {
   ],
   bonusDiagrams: [
     {
-      title: "Self-Inverse Rational Function & Mirror Symmetry",
+      title: "[HL] Self-Inverse Rational Function & Mirror Symmetry",
       svg: SVG_SELF_INVERSE,
       caption:
         "For f(x) = (2x + 3)/(x − 2), a + d = 2 + (−2) = 0, so the asymptotes x = 2 and y = 2 meet on y = x and the entire graph reflects onto itself.",

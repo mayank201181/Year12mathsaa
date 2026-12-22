@@ -235,7 +235,7 @@ export const practice: TopicPractice = {
           level: "SL",
           commandTerm: "Find",
           guideRef: "functions-inverse-transforms",
-          question: "A straight line passes through {{(-2, 7)}} and {{(4, -5)}}. Find its y-intercept.",
+          question: "A straight line passes through {{(-2, 7)}} and {{(4, -5)}}. Find the y-coordinate of its y-intercept.",
           answer: { type: "number", value: 3 },
           hints: ["First compute the gradient {{m = (-5 - 7)/(4 - (-2))}}, then substitute a point into {{y = mx + c}}."],
           solution: [
@@ -341,7 +341,7 @@ export const practice: TopicPractice = {
         {
           id: "2-functions-p1-q07",
           kind: "written",
-          marks: 4,
+          marks: 6,
           difficulty: "core",
           level: "SL",
           commandTerm: "Find",
@@ -355,12 +355,7 @@ export const practice: TopicPractice = {
           ],
           modelAnswer:
             "(a) Range of f is all real numbers (y ∈ ℝ).\n(b) Swap x and y: x = 2 ln(y − 3) + 5, so ln(y − 3) = (x − 5)/2, giving f⁻¹(x) = e^((x − 5)/2) + 3 with domain x ∈ ℝ.\n(c) Starting from y = e^x: apply a horizontal stretch parallel to the x-axis with scale factor 2 to obtain y = e^(x/2), followed by a translation by vector (5, 3) (5 units right and 3 units up).",
-          markScheme: [
-            { point: "A1: Correctly states range of f is all real numbers (y ∈ ℝ).", keywords: ["all real", "y ∈ ℝ", "real numbers"] },
-            { point: "M1: Swaps x and y and isolates ln(y − 3) = (x − 5)/2.", keywords: ["(x - 5)/2", "ln(y - 3)"] },
-            { point: "A1: Obtains f⁻¹(x) = e^((x − 5)/2) + 3 and states domain x ∈ ℝ.", keywords: ["e^((x - 5)/2) + 3", "domain x ∈ ℝ", "x ∈ ℝ"] },
-            { point: "A1: Gives valid ordered transformation sequence: horizontal stretch scale factor 2, then translation (5, 3).", keywords: ["scale factor 2", "5 units right", "vector (5, 3)"] },
-          ],
+          markScheme: [{"point":"A1: (a) States that the range of f is all real numbers (y ∈ ℝ).","keywords":["all real","y ∈ ℝ","real numbers"]},{"point":"M1: (b) Isolates the logarithm: ln(y − 3) = (x − 5)/2, or ln(x − 3) = (y − 5)/2 if x and y are swapped at the end.","keywords":["(x - 5)/2","ln(y - 3)"]},{"point":"A1: (b) Obtains f⁻¹(x) = e^((x − 5)/2) + 3.","keywords":["e^((x - 5)/2) + 3"]},{"point":"A1: (b) States that the domain of f⁻¹ is x ∈ ℝ (all real numbers).","keywords":["domain x ∈ ℝ"]},{"point":"A1: (c) Gives a horizontal stretch (parallel to the x-axis) with scale factor 2.","keywords":["scale factor 2"]},{"point":"A1: (c) Follows it with a translation of 5 right and 3 up, vector (5, 3). Any other sequence that gives the same graph also scores both (c) marks, e.g. translate 2.5 right, stretch by scale factor 2, then translate 3 up.","keywords":["5 units right","vector (5, 3)"]}],
           commonError: "Stating the horizontal stretch scale factor as 1/2 instead of 2, or applying the right shift of 5 before the stretch of 2.",
         },
         {
@@ -382,11 +377,11 @@ export const practice: TopicPractice = {
             "(a) Δ = (2k + 4)² − 4k(k + 3) = (4k² + 16k + 16) − (4k² + 12k) = 4k + 16.\n(b) For two distinct real roots, we need Δ > 0 and k ≠ 0 (since k = 0 reduces f to a linear function with only one root). Solving 4k + 16 > 0 gives k > −4, so the required set is k > −4, k ≠ 0.\n(c) For f(x) > 0 for all real x, the parabola must open upward (k > 0) AND have no real roots (Δ < 0). However, Δ < 0 requires 4k + 16 < 0, i.e. k < −4, which contradicts k > 0 (and at k = 0, 4x + 3 is not always positive). Hence no such value of k exists.",
           markScheme: [
             { point: "M1: Substitutes a = k, b = 2k + 4, c = k + 3 into b² − 4ac.", keywords: ["(2k + 4)", "4k(k + 3)"] },
-            { point: "A1: Expands cleanly to 4k² + 16k + 16 − 4k² − 12k leading to 4k + 16.", keywords: ["4k² + 16k + 16", "4k² + 12k"] },
+            { point: "A1: Expands correctly, e.g. 4k² + 16k + 16 − 4k² − 12k, and reaches 4k + 16.", keywords: ["4k² + 16k + 16", "4k² + 12k"] },
             { point: "M1: Sets 4k + 16 > 0 to find k > −4.", keywords: ["k > -4"] },
-            { point: "A1: Excludes the degenerate linear case k ≠ 0 to give k > −4, k ≠ 0.", keywords: ["k ≠ 0", "linear function"] },
-            { point: "M1: States both conditions required for f(x) > 0 everywhere: k > 0 and Δ < 0.", keywords: ["k > 0", "open upward"] },
-            { point: "R1: Shows Δ < 0 gives k < −4 which contradicts k > 0 (and checks k = 0), concluding impossible.", keywords: ["k < -4", "contradicts"] },
+            { point: "A1: Excludes the linear case k = 0 to give k > −4, k ≠ 0.", keywords: ["k ≠ 0", "linear function"] },
+            { point: "M1: States both conditions required for f(x) > 0 everywhere: k > 0 and Δ < 0 (or works out that f(−1) = −1 for every k).", keywords: ["k > 0", "open upward"] },
+            { point: "R1: Shows that Δ < 0 gives k < −4, which contradicts k > 0, so no such k exists (checking k = 0 as well is good practice but is not needed for this mark). Or: f(−1) is negative whatever k is, so f(x) > 0 can never hold for every x.", keywords: ["k < -4", "contradicts"] },
           ],
           markbands: [
             { band: "Low", marks: [0, 2], descriptor: "Attempts discriminant substitution with algebraic slips or incomplete root conditions." },
@@ -492,7 +487,7 @@ export const practice: TopicPractice = {
           modelAnswer:
             "(a) Because all coefficients are real, the conjugate 1 − 2i is also a root. The corresponding real quadratic factor is (x − (1 + 2i))(x − (1 − 2i)) = (x − 1)² + 4 = x² − 2x + 5.\n(b) Dividing P(x) by x² − 2x + 5 yields the quotient 2x² − 3x + 1 = (2x − 1)(x − 1). Hence the four roots are x = 1/2, x = 1, x = 1 + 2i, and x = 1 − 2i.\n(c) Sum of roots = 1/2 + 1 + (1 + 2i) + (1 − 2i) = 7/2, matching −(−7)/2 = 7/2. Product of roots = (1/2)(1)((1 + 2i)(1 − 2i)) = (1/2)(5) = 5/2, matching (−1)⁴(5)/2 = 5/2.",
           markScheme: [
-            { point: "A1: States conjugate root 1 − 2i using real coefficients.", keywords: ["1 - 2i", "conjugate"] },
+            { point: "A1: States the second complex root, 1 − 2i (a reason is not asked for).", keywords: ["1 - 2i", "conjugate"] },
             { point: "A1: Forms real quadratic factor x² − 2x + 5.", keywords: ["x² - 2x + 5", "x^2 - 2x + 5"] },
             { point: "M1: Divides P(x) by x² − 2x + 5 to find quotient 2x² − 3x + 1.", keywords: ["2x² - 3x + 1", "2x^2 - 3x + 1"] },
             { point: "A1: Factorises (2x − 1)(x − 1) and lists all four roots 1/2, 1, 1 ± 2i.", keywords: ["(2x - 1)(x - 1)", "1/2"] },
@@ -526,8 +521,8 @@ export const practice: TopicPractice = {
           markScheme: [
             { point: "A1: States vertical asymptote x = −1.", keywords: ["x = -1"] },
             { point: "A1: Divides to obtain x + 1 + 4/(x + 1) and states oblique asymptote y = x + 1.", keywords: ["y = x + 1"] },
-            { point: "M1: Rearranges into quadratic in x: x² + (2 − y)x + (5 − y) = 0.", keywords: ["(2 - y)x", "(5 - y)"] },
-            { point: "M1: Forms discriminant condition (2 − y)² − 4(5 − y) ≥ 0.", keywords: ["(2 - y)²", "4(5 - y)"] },
+            { point: "M1: Rearranges into a quadratic in x: x² + (2 − y)x + (5 − y) = 0 (or, with u = x + 1, u² − yu + 4 = 0).", keywords: ["(2 - y)x", "(5 - y)"] },
+            { point: "M1: Uses the fact that real x needs Δ ≥ 0: (2 − y)² − 4(5 − y) ≥ 0 (or y² − 16 ≥ 0 straight from the u version).", keywords: ["(2 - y)²", "4(5 - y)"] },
             { point: "A1: Simplifies to y² − 16 ≥ 0 and deduces y ≤ −4 or y ≥ 4.", keywords: ["y² - 16", "y ≤ -4", "y >= 4"] },
             { point: "A1: Finds local minimum at (1, 4).", keywords: ["(1, 4)"] },
             { point: "A1: Finds local maximum at (−3, −4).", keywords: ["(-3, -4)"] },
@@ -557,7 +552,7 @@ export const practice: TopicPractice = {
           modelAnswer:
             "(a) Completing the square gives f(x) = (x − 2)² − 9 with vertex (2, −9). Thus the largest right-hand one-to-one domain has k = 2 (x ≥ 2), with range y ≥ −9. Swapping x and y gives (y − 2)² = x + 9; choosing the positive root because y ≥ 2 yields f⁻¹(x) = 2 + √(x + 9) with domain x ≥ −9.\n(b) Since f(x) = (x − 5)(x + 1), the graph of y = 1/f(x) has vertical asymptotes x = −1 and x = 5, horizontal asymptote y = 0, y-intercept (0, −1/5), and a local maximum at (2, −1/9) (reciprocating the local minimum (2, −9)).\n(c) Rewriting as (x − 5)(x + 1)/(x − 2) ≥ 0 gives critical values x = −1, 2, 5 (with x ≠ 2). Testing signs on (−∞, −1), (−1, 2), (2, 5), (5, ∞) gives (−), (+), (−), (+). Including numerator zeros and excluding the pole x = 2 yields −1 ≤ x < 2 or x ≥ 5.",
           markScheme: [
-            { point: "A1: Completes square (x − 2)² − 9 and states k = 2.", keywords: ["(x - 2)² - 9", "k = 2"] },
+            { point: "A1: States k = 2, from the vertex (2, −9) found by any method (completing the square, x = −b/(2a), or midway between the roots).", keywords: ["(x - 2)² - 9", "k = 2"] },
             { point: "A1: Derives f⁻¹(x) = 2 + √(x + 9) selecting the positive root.", keywords: ["2 + √(x + 9)", "2 + sqrt(x + 9)"] },
             { point: "A1: States domain of f⁻¹ is x ≥ −9.", keywords: ["x ≥ -9", "x >= -9"] },
             { point: "A1: States VAs x = −1 and x = 5 and HA y = 0 for y = 1/f(x).", keywords: ["x = -1", "x = 5", "y = 0"] },
@@ -593,7 +588,7 @@ export const practice: TopicPractice = {
           guideRef: "quadratics-exponentials-rationals",
           question:
             "A bacteria culture grows according to {{N(t) = 400 e^(0.18t)}}, where {{t}} is time in hours. Calculate the time {{t}} (in hours, to 3 significant figures) when the population reaches {{2000}}.",
-          answer: { type: "number", value: 8.94, tolerance: 0.02, display: "8.94" },
+          answer: { type: "number", value: 8.94, tolerance: 0.005, display: "8.94" },
           hints: [
             "Divide both sides of {{400 e^(0.18t) = 2000}} by {{400}} first.",
             "Take natural logarithms of both sides to isolate {{0.18t}}.",
@@ -612,7 +607,7 @@ export const practice: TopicPractice = {
           guideRef: "functions-inverse-transforms",
           question:
             "Using your TI-Nspire CX GDC (intersection of {{y = e^x}} and {{y = 5 - x}}), find the unique real solution of {{e^x + x = 5}} correct to 3 significant figures.",
-          answer: { type: "number", value: 1.31, tolerance: 0.015, display: "1.31" },
+          answer: { type: "number", value: 1.31, tolerance: 0.005, display: "1.31" },
           hints: [
             "Plot {{f_1(x) = e^x}} and {{f_2(x) = 5 - x}} on a Graphs page and select Menu → Analyze Graph → Intersection.",
             "Check numerically near {{x = 1.3}}: {{e^1.3 + 1.3 ≈ 4.97}}.",
@@ -631,7 +626,7 @@ export const practice: TopicPractice = {
           guideRef: "quadratics-exponentials-rationals",
           question:
             "A ball is thrown upward so its height (in metres) after {{t}} seconds is {{h(t) = -4.9t^2 + 19.6t + 1.5}}. Find the exact maximum height reached (in metres).",
-          answer: { type: "number", value: 21.1, tolerance: 0.05 },
+          answer: { type: "number", value: 21.1, tolerance: 0.001 },
           hints: [
             "The maximum occurs at the vertex {{t = -b/(2a) = -19.6/(2(-4.9))}}.",
             "Substitute that value of {{t}} back into {{h(t)}}.",
@@ -894,7 +889,7 @@ export const practice: TopicPractice = {
             { point: "A1: Explicitly verifies y = 0 lies in the range via x = 1.", keywords: ["y = 0", "x = 1"] },
             { point: "M1: Computes discriminant Δ = (2y + 1)² − 4y(1 − 3y).", keywords: ["(2y + 1)²", "4y(1 - 3y)"] },
             { point: "A1: Simplifies to Δ = 16y² + 1 > 0 for all y, concluding range is ℝ.", keywords: ["16y² + 1", "16y^2 + 1"] },
-            { point: "R1: Concludes curve crosses HA y = 0 at (1, 0) since asymptotes describe |x| → ∞.", keywords: ["crosses", "(1, 0)"] },
+            { point: "R1: States that the curve does cross y = 0, at (1, 0), because f(1) = 0 (a comment about |x| → ∞ is not needed).", keywords: ["crosses", "(1, 0)"] },
           ],
           markbands: [
             { band: "Low", marks: [0, 2], descriptor: "States asymptotes/intercepts accurately but struggles to form quadratic in x." },
@@ -1039,7 +1034,7 @@ export const practice: TopicPractice = {
         "The curve lies strictly below the line iff mx² + (m + 2)x + m < 2x − 1 for all x ∈ ℝ, which simplifies to mx² + mx + (m + 1) < 0 for all x ∈ ℝ.\nCheck the degenerate case m = 0: the inequality becomes 1 < 0, which is false, so m ≠ 0.\nFor a quadratic to be strictly negative for all real x, it must open downward (m < 0) AND have no real roots (Δ < 0).\nCompute Δ = m² − 4m(m + 1) = −3m² − 4m < 0. Multiplying by −1 reverses the inequality: 3m² + 4m = m(3m + 4) > 0, giving m < −4/3 or m > 0.\nIntersecting with m < 0 yields the final solution set m < −4/3.",
       markScheme: [
         { point: "M1: Simplifies mx² + (m + 2)x + m < 2x − 1 to mx² + mx + (m + 1) < 0.", keywords: ["mx² + mx + (m + 1)", "mx^2 + mx"] },
-        { point: "A1: Explicitly tests and rejects degenerate case m = 0 (gives 1 < 0).", keywords: ["1 < 0", "m = 0"] },
+        { point: "A1: Deals with m = 0: it gives 1 < 0, which is false, or says that m must be negative, so m = 0 cannot work.", keywords: ["1 < 0", "m = 0"] },
         { point: "M1: States both conditions for strict negativity: m < 0 and Δ < 0.", keywords: ["m < 0", "open downward"] },
         { point: "M1: Forms discriminant Δ = m² − 4m(m + 1) = −3m² − 4m.", keywords: ["-3m² - 4m", "3m² + 4m"] },
         { point: "A1: Solves m(3m + 4) > 0 to get m < −4/3 or m > 0.", keywords: ["m(3m + 4)", "-4/3"] },
@@ -1106,7 +1101,7 @@ export const practice: TopicPractice = {
         { point: "A1: Divides accurately to get f(x) = 2x − 5 − 2/(x − 1).", keywords: ["2x - 5 - 2/(x - 1)", "2x - 5"] },
         { point: "A1: States VA x = 1 and oblique asymptote y = 2x − 5.", keywords: ["x = 1", "y = 2x - 5"] },
         { point: "M1: Rearranges into 2x² − (7 + y)x + (3 + y) = 0 and forms discriminant.", keywords: ["(7 + y)", "8(3 + y)"] },
-        { point: "A1: Completes square to Δ = (y + 3)² + 16 > 0 for all y, concluding range ℝ.", keywords: ["y² + 6y + 25", "(y + 3)² + 16"] },
+        { point: "A1: Shows that Δ = y² + 6y + 25 is positive for every y, e.g. (y + 3)² + 16 > 0, or its own discriminant 36 − 100 = −64 is negative and its y² coefficient is positive, and concludes that the range is ℝ.", keywords: ["y² + 6y + 25", "(y + 3)² + 16"] },
         { point: "M1: Combines f(x) − (x − 3) ≥ 0 over common denominator (x − 1).", keywords: ["(x - 3)(x - 1)", "x² - 4x + 3"] },
         { point: "A1: Simplifies inequality to x(x − 3)/(x − 1) ≥ 0.", keywords: ["x(x - 3)/(x - 1)"] },
         { point: "A1: Uses sign chart with x ≠ 1 to conclude 0 ≤ x < 1 or x ≥ 3.", keywords: ["0 ≤ x < 1", "x ≥ 3"] },
@@ -1139,9 +1134,9 @@ export const practice: TopicPractice = {
         { point: "A1: Proves E(−x) = E(x) directly from definition.", keywords: ["equals e(x)", "proving e is even"] },
         { point: "A1: Proves O(−x) = −O(x) directly from definition.", keywords: ["equals -o(x)", "proving o is odd"] },
         { point: "A1: Verifies E(x) + O(x) = (2f(x))/2 = f(x).", keywords: ["2f(x)", "cancels"] },
-        { point: "M1: Assumes second decomposition G + H and deduces f(−x) = G(x) − H(x).", keywords: ["g(x) - h(x)", "another decomposition"] },
-        { point: "A1: Adds equations to show 2G(x) = f(x) + f(−x), forcing G = E.", keywords: ["2g(x)", "forcing g(x)"] },
-        { point: "A1: Subtracts equations to show 2H(x) = f(x) − f(−x), proving uniqueness.", keywords: ["2h(x)", "forcing h(x)"] },
+        { point: "M1: Assumes a second decomposition f = G + H (G even, H odd) and deduces f(−x) = G(x) − H(x), or writes E − G = H − O.", keywords: ["g(x) - h(x)", "another decomposition"] },
+        { point: "A1: Adds the equations to show 2G(x) = f(x) + f(−x), forcing G = E, or notes that E − G is even while H − O is odd, so this function is both even and odd.", keywords: ["2g(x)", "forcing g(x)"] },
+        { point: "A1: Subtracts the equations to show 2H(x) = f(x) − f(−x), forcing H = O, or notes that only the zero function is both even and odd, so G = E and H = O.", keywords: ["2h(x)", "forcing h(x)"] },
         { point: "A1: Writes E(x) = (e^x + e^(−x))/2 and O(x) = (e^x − e^(−x))/2.", keywords: ["(e^x + e^(-x))/2", "(e^x - e^(-x))/2"] },
         { point: "A1: Proves [E(x)]² − [O(x)]² = e^x · e^(−x) = 1 cleanly.", keywords: ["e^0 = 1", "difference of squares"] },
       ],

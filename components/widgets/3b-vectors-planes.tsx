@@ -292,7 +292,7 @@ function DotCrossVisualizer() {
                   strokeWidth={2.8}
                   markerEnd="url(#arr-u)"
                 />
-                <text x={proj.U[0] + 6} y={proj.U[1] - 4} fontSize={12} fontWeight={800} fill="#1d4ed8">u</text>
+                <text x={proj.U[0] + (proj.U[0] < proj.O[0] ? -6 : 6)} y={proj.U[1] - 4} textAnchor={proj.U[0] < proj.O[0] ? "end" : "start"} fontSize={12} fontWeight={800} fill="#1d4ed8">u</text>
               </g>
             ) : null}
 
@@ -308,7 +308,7 @@ function DotCrossVisualizer() {
                   strokeWidth={2.8}
                   markerEnd="url(#arr-v)"
                 />
-                <text x={proj.V[0] + 6} y={proj.V[1] + 12} fontSize={12} fontWeight={800} fill="#047857">v</text>
+                <text x={proj.V[0] + (proj.V[0] < proj.O[0] ? -6 : 6)} y={proj.V[1] + 12} textAnchor={proj.V[0] < proj.O[0] ? "end" : "start"} fontSize={12} fontWeight={800} fill="#047857">v</text>
               </g>
             ) : null}
 
@@ -324,7 +324,7 @@ function DotCrossVisualizer() {
                   strokeWidth={2.8}
                   markerEnd="url(#arr-n)"
                 />
-                <text x={proj.N[0] + 6} y={proj.N[1] - 4} fontSize={12} fontWeight={800} fill="#b91c1c">
+                <text x={proj.N[0] + (proj.N[0] < proj.O[0] ? -6 : 6)} y={proj.N[1] - 4} textAnchor={proj.N[0] < proj.O[0] ? "end" : "start"} fontSize={12} fontWeight={800} fill="#b91c1c">
                   u × v{proj.nScaled ? " (scaled)" : ""}
                 </text>
               </g>
@@ -348,7 +348,7 @@ function DotCrossVisualizer() {
         {/* Component steppers for u and v (responsive 1→2 cols, zero overflow at 390px) */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="space-y-2 rounded-xl border border-line bg-surface p-3">
-            <div className="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+            <div className="text-xs font-extrabold text-blue-600">
               Vector u = {fmtVec(u)}
             </div>
             <Stepper label="u_x" value={u[0]} min={-4} max={4} onChange={(val) => setUComp(0, val)} />
@@ -356,7 +356,7 @@ function DotCrossVisualizer() {
             <Stepper label="u_z" value={u[2]} min={-4} max={4} onChange={(val) => setUComp(2, val)} />
           </div>
           <div className="space-y-2 rounded-xl border border-line bg-surface p-3">
-            <div className="text-xs font-extrabold uppercase tracking-wide text-emerald-600">
+            <div className="text-xs font-extrabold text-emerald-600">
               Vector v = {fmtVec(v)}
             </div>
             <Stepper label="v_x" value={v[0]} min={-4} max={4} onChange={(val) => setVComp(0, val)} />
@@ -416,9 +416,9 @@ type NormalPreset = "n122" | "n236" | "n001" | "n101";
 
 const NORMAL_PRESETS: Record<NormalPreset, { label: string; n: Vec3; d: number; b: Vec3; p: Vec3 }> = {
   n122: { label: "n=(1,2,2)", n: [1, 2, 2], d: 6, b: [2, -1, 2], p: [4, 2, 3] },
-  n236: { label: "n=(2,3,6)", n: [2, 3, 6], d: 14, b: [2, 1, -2], p: [3, 4, 2] },
-  n001: { label: "n=(0,0,1)", n: [0, 0, 1], d: 0, b: [3, 0, 2], p: [1, 0, 3] },
-  n101: { label: "n=(1,0,1)", n: [1, 0, 1], d: 4, b: [1, 1, 0], p: [4, 1, 2] },
+  n236: { label: "n=(2,3,6)", n: [2, 3, 6], d: 14, b: [2, 1, -2], p: [3, 4, 1] },
+  n001: { label: "n=(0,0,1)", n: [0, 0, 1], d: 0, b: [3, 0, 2], p: [1, 0, 4] },
+  n101: { label: "n=(1,0,1)", n: [1, 0, 1], d: 4, b: [1, 1, 0], p: [5, 1, 4] },
 };
 
 function LinePlaneAngleLab() {
@@ -494,7 +494,7 @@ function LinePlaneAngleLab() {
     let Px = 284;
     let Py = Iy - heightPx;
     if (calc.status === "pierces" && Math.sin(alpha) > 0.12 && heightPx > 8) {
-      const run = Math.min(170, Math.max(26, heightPx / Math.tan(alpha)));
+      const run = Math.min(170, 128 / Math.tan(alpha), Math.max(26, heightPx / Math.tan(alpha)));
       Px = Ix + run;
       Py = Iy - run * Math.tan(alpha);
     } else if (calc.status === "pierces" && heightPx <= 8) {
@@ -574,7 +574,7 @@ function LinePlaneAngleLab() {
               stroke="#60a5fa"
               strokeWidth={1.6}
             />
-            <text x={358} y={176} fontSize={12} fontWeight={800} fill="#1d4ed8">Π</text>
+            <text x={52} y={218} fontSize={12} fontWeight={800} fill="#1d4ed8">Π</text>
 
             {/* Projection line inside plane */}
             <line
@@ -692,7 +692,7 @@ function LinePlaneAngleLab() {
         {/* Line direction b and Point P steppers */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="space-y-2 rounded-xl border border-line bg-surface p-3">
-            <div className="text-xs font-extrabold uppercase tracking-wide text-blue-600">
+            <div className="text-xs font-extrabold text-blue-600">
               Line direction b = {fmtVec(b)}
             </div>
             <Stepper label="b_x" value={b[0]} min={-4} max={4} onChange={(val) => setBComp(0, val)} />
@@ -700,7 +700,7 @@ function LinePlaneAngleLab() {
             <Stepper label="b_z" value={b[2]} min={-4} max={4} onChange={(val) => setBComp(2, val)} />
           </div>
           <div className="space-y-2 rounded-xl border border-line bg-surface p-3">
-            <div className="text-xs font-extrabold uppercase tracking-wide text-emerald-600">
+            <div className="text-xs font-extrabold text-emerald-600">
               Point P = {fmtVec(p)}
             </div>
             <Stepper label="x₀" value={p[0]} min={-5} max={5} onChange={(val) => setPComp(0, val)} />
@@ -741,7 +741,7 @@ export const widgets: WidgetDef[] = [
   {
     id: "dot-cross-plane-normal",
     title: "3D Vector Dot/Cross Product & Plane Normal Visualizer",
-    blurb: "Adjust 3D components of u and v to see the live isometric projection, u · v, u × v, parallelogram/triangle area, and angle θ.",
+    blurb: "Adjust 3D components of u and v to see the live 3D projection, u · v, u × v, parallelogram/triangle area, and angle θ.",
     Component: DotCrossVisualizer,
   },
   {

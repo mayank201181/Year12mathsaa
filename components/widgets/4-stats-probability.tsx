@@ -75,18 +75,18 @@ function NormalBinomialLab() {
     let labelExpr = "";
     if (tail === "between") {
       prob = stdNormalCdf(zHi) - stdNormalCdf(zLo);
-      tiSyntax = `normCdf(${fmt(xA, 2)}, ${fmt(xB, 2)}, ${mu}, ${sigma})`;
-      labelExpr = `P(${fmt(xA, 1)} ≤ X ≤ ${fmt(xB, 1)})`;
+      tiSyntax = `normCdf(${fmt(xA)}, ${fmt(xB)}, ${mu}, ${sigma})`;
+      labelExpr = `P(${fmt(xA)} ≤ X ≤ ${fmt(xB)})`;
     } else if (tail === "left") {
       prob = stdNormalCdf(zB);
       const xbSingle = mu + zB * sigma;
-      tiSyntax = `normCdf(-9E99, ${fmt(xbSingle, 2)}, ${mu}, ${sigma})`;
-      labelExpr = `P(X ≤ ${fmt(xbSingle, 1)})`;
+      tiSyntax = `normCdf(-9E99, ${fmt(xbSingle)}, ${mu}, ${sigma})`;
+      labelExpr = `P(X ≤ ${fmt(xbSingle)})`;
     } else {
       prob = 1 - stdNormalCdf(zA);
       const xaSingle = mu + zA * sigma;
-      tiSyntax = `normCdf(${fmt(xaSingle, 2)}, 9E99, ${mu}, ${sigma})`;
-      labelExpr = `P(X ≥ ${fmt(xaSingle, 1)})`;
+      tiSyntax = `normCdf(${fmt(xaSingle)}, 9E99, ${mu}, ${sigma})`;
+      labelExpr = `P(X ≥ ${fmt(xaSingle)})`;
     }
 
     const W = 520;
@@ -218,7 +218,7 @@ function NormalBinomialLab() {
                   max={3.2}
                   step={0.05}
                   onChange={setZA}
-                  format={(v) => `${fmt(mu + v * sigma, 1)} (z = ${v >= 0 ? "+" : ""}${v.toFixed(2)})`}
+                  format={(v) => `${fmt(mu + v * sigma)} (z = ${v >= 0 ? "+" : ""}${v.toFixed(2)})`}
                 />
               ) : null}
               {tail !== "right" ? (
@@ -229,7 +229,7 @@ function NormalBinomialLab() {
                   max={3.2}
                   step={0.05}
                   onChange={setZB}
-                  format={(v) => `${fmt(mu + v * sigma, 1)} (z = ${v >= 0 ? "+" : ""}${v.toFixed(2)})`}
+                  format={(v) => `${fmt(mu + v * sigma)} (z = ${v >= 0 ? "+" : ""}${v.toFixed(2)})`}
                 />
               ) : null}
             </div>
@@ -557,10 +557,10 @@ function BayesContinuousPdfExplorer() {
     };
   }, [family, upperB, qFrac]);
 
-  // Eikosogram widths (keep rare disease visually legible >= 12px while labeling exact %)
+  // Eikosogram widths at true scale, so the green and red areas match the counts
   const mosaicW = 220;
   const mosaicH = 148;
-  const dWidth = Math.max(14, Math.min(mosaicW - 14, bayes.pD * mosaicW));
+  const dWidth = bayes.pD * mosaicW;
   const notDWidth = mosaicW - dWidth;
   const tpH = (sensPct / 100) * mosaicH;
   const fpH = (fprPct / 100) * mosaicH;
@@ -571,7 +571,7 @@ function BayesContinuousPdfExplorer() {
       tryThis={[
         "In **Bayes** mode, keep sensitivity at `95%` and false-positive rate at `5%`, then drag prevalence `P(D)` from `1%` up to `25%` — watch why the base rate transforms `P(D | +)`!",
         "Switch to **Continuous PDF** mode and test **Linear**, **Arch**, and **Decay**: watch when the **Mode** hits a boundary endpoint (`0` or `b`) instead of a stationary point!",
-        "Drag `t` until `F(t) = 0.500` — confirm that `t` lands directly on the **Median**, NOT the Mean when the PDF is skewed!",
+        "Drag `t` until `F(t)` is as close to `0.5` as you can get — confirm that `t` lands next to the **Median**, NOT the Mean, when the PDF is skewed!",
       ]}
       caption={
         tab === "bayes" ? (
@@ -616,9 +616,9 @@ function BayesContinuousPdfExplorer() {
               <Slider
                 label="Prior prevalence P(D)"
                 value={prevPct}
-                min={0.5}
+                min={1}
                 max={50}
-                step={0.5}
+                step={1}
                 onChange={setPrevPct}
                 format={(v) => `${v.toFixed(1)}%`}
               />
@@ -660,7 +660,7 @@ function BayesContinuousPdfExplorer() {
                 <rect x={25 + dWidth} y={32} width={notDWidth} height={fpH} className="fill-bad" />
                 <rect x={25 + dWidth} y={32 + fpH} width={notDWidth} height={mosaicH - fpH} className="fill-line/70" />
                 <rect x={25} y={32} width={mosaicW} height={mosaicH} fill="none" className="stroke-ink-2" strokeWidth={1.5} />
-                <line x1={25 + dWidth} y1={32} x2={25 + dWidth} y2={32 + mosaicH} className="stroke-surface" strokeWidth={1.5} />
+                <line x1={25 + dWidth} y1={32} x2={25 + dWidth} y2={32 + mosaicH} className="stroke-surface" strokeWidth={dWidth < 10 ? 0 : 1.5} />
                 <text x={25 + dWidth / 2} y={196} fontSize={10} fontWeight={700} textAnchor="middle" className="fill-good">
                   D ({prevPct}%)
                 </text>
@@ -724,7 +724,7 @@ function BayesContinuousPdfExplorer() {
                 value={qFrac}
                 min={0}
                 max={1}
-                step={0.02}
+                step={0.01}
                 onChange={setQFrac}
                 format={(v) => `t = ${(v * upperB).toFixed(2)}`}
               />

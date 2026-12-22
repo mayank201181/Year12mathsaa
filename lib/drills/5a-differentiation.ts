@@ -52,7 +52,7 @@ export const drills: Drill[] = [
         const ans = n * a * Math.pow(uVal, n - 1);
         const forgotChain = n * Math.pow(uVal, n - 1);
         const traps: Trap[] = [];
-        pushTrap(traps, ans, 1, forgotChain, 1, `You forgot to multiply by the inner derivative ${num(a)}!`);
+        pushTrap(traps, ans, 1, forgotChain, 1, `You forgot to multiply by the inner derivative ${num(a)}.`);
         return {
           prompt: `Let {{f(x) = (${inner})^${n}}}. Find the exact value of {{f'(${x0})}}.`,
           answer: exactSpec(ans, 1),
@@ -78,8 +78,8 @@ export const drills: Drill[] = [
           const u0 = a * x0 + b;
           const ans = a + c * u0;
           const traps: Trap[] = [];
-          pushTrap(traps, ans, 1, a * c, 1, "Remember the product rule is {{u'v + uv'}}, NOT {{u'v'}}!");
-          pushTrap(traps, ans, 1, a + u0, 1, `Remember the chain-rule factor {{${c}}} when differentiating {{e^(${expStr})}}!`);
+          pushTrap(traps, ans, 1, a * c, 1, "Remember the product rule is {{u'v + uv'}}, NOT {{u'v'}}.");
+          pushTrap(traps, ans, 1, a + u0, 1, `Remember the chain-rule factor {{${c}}} when differentiating {{e^(${expStr})}}.`);
           return {
             prompt: `Let {{f(x) = (${linStr}) e^(${expStr})}}. Find the exact value of {{f'(${x0})}}.`,
             answer: exactSpec(ans, 1),
@@ -108,7 +108,7 @@ export const drills: Drill[] = [
           const bot = lin(c, d);
           const denSq = denom * denom;
           const traps: Trap[] = [];
-          pushTrap(traps, numer, denSq, -numer, denSq, "You reversed the quotient rule subtraction: it is {{(u'v - uv')/v^2}}, not {{(uv' - u'v)/v^2}}!");
+          pushTrap(traps, numer, denSq, -numer, denSq, "You reversed the quotient rule subtraction: it is {{(u'v - uv')/v^2}}, not {{(uv' - u'v)/v^2}}.");
           return {
             prompt: `Given {{f(x) = (${top})/(${bot})}}, find the exact value of {{f'(${x0})}}. Give your answer as an exact integer or simplified fraction.`,
             answer: exactSpec(numer, denSq),
@@ -138,7 +138,7 @@ export const drills: Drill[] = [
         const numVal = uPrime0 * v0 - u0 * c;
         const denVal = v0 * v0;
         const traps: Trap[] = [];
-        pushTrap(traps, numVal, denVal, -numVal, denVal, "Check the order in the quotient rule numerator: {{u'v - uv'}}!");
+        pushTrap(traps, numVal, denVal, -numVal, denVal, "Check the order in the quotient rule numerator: {{u'v - uv'}}.");
         return {
           prompt: `Let {{f(x) = (${topExpr})/(${botExpr})}}. Find the exact value of {{f'(${x0})}} as an exact integer or simplified fraction.`,
           answer: exactSpec(numVal, denVal),
@@ -159,7 +159,7 @@ export const drills: Drill[] = [
         const quad = poly([[a, "x^2"], [b, "x"], [c, ""]]);
         const deriv0 = 2 * a * x0 + b;
         const traps: Trap[] = [];
-        pushTrap(traps, deriv0, inside0, 1, inside0, "Remember the chain rule factor: {{d/dx[ln(u)] = u'/u}}, not {{1/u}}!");
+        pushTrap(traps, deriv0, inside0, 1, inside0, "Remember the chain rule factor: {{d/dx[ln(u)] = u'/u}}, not {{1/u}}.");
         return {
           prompt: `Let {{f(x) = ln(${quad})}}. Find the exact value of {{f'(${x0})}} as an exact integer or simplified fraction.`,
           answer: exactSpec(deriv0, inside0),
@@ -197,7 +197,7 @@ export const drills: Drill[] = [
         const m = 2 * a * x0 + b;
         const yInt = y0 - m * x0;
         const traps: Trap[] = [];
-        pushTrap(traps, yInt, 1, m, 1, "That is the gradient {{m}}, not the y-intercept {{c = y_0 - m x_0}}!");
+        pushTrap(traps, yInt, 1, m, 1, "That is the gradient {{m}}, not the y-intercept {{c = y_0 - m x_0}}.");
         pushTrap(traps, yInt, 1, y0, 1, "That is the y-coordinate at the point of tangency, not the y-intercept of the tangent line!");
         return {
           prompt: `Find the exact y-intercept of the tangent line to {{y = ${expr}}} at {{x = ${x0}}}.`,
@@ -228,7 +228,7 @@ export const drills: Drill[] = [
         const derivExpr = poly([[3 * a, "x^2"], [2 * b, "x"], [c, ""]]);
         const traps: Trap[] = [];
         pushTrap(traps, -1, mT, mT, 1, "That is the TANGENT gradient — take the negative reciprocal {{-1/m_T}} for the normal!");
-        pushTrap(traps, -1, mT, 1, mT, "Remember the MINUS sign in the perpendicular gradient {{m_N = -1/m_T}}!");
+        pushTrap(traps, -1, mT, 1, mT, "Remember the MINUS sign in the perpendicular gradient {{m_N = -1/m_T}}.");
         return {
           prompt: `Find the exact gradient of the NORMAL to {{y = ${expr}}} at {{x = ${x0}}}. Give your answer as an exact integer or simplified fraction.`,
           answer: exactSpec(-1, mT),
@@ -318,7 +318,7 @@ export const drills: Drill[] = [
           const acc = 6 * a * t0 + 2 * b;
           const vel = 3 * a * t0 * t0 + 2 * b * t0 + c;
           const traps: Trap[] = [];
-          pushTrap(traps, acc, 1, vel, 1, "That is the VELOCITY {{v(" + t0 + ")}}; differentiate once more for acceleration {{a(t) = s''(t)}}!");
+          pushTrap(traps, acc, 1, vel, 1, "That is the VELOCITY {{v(" + t0 + ")}}; differentiate once more for acceleration {{a(t) = s''(t)}}.");
           return {
             prompt: `A particle has displacement {{s(t) = ${expr}}} metres for {{t >= 0}}. Find its acceleration (in m s⁻²) at {{t = ${t0}}} s.`,
             answer: exactSpec(acc, 1),
@@ -504,8 +504,8 @@ export const drills: Drill[] = [
           // (1 - cos(ax))/(bx^2) -> a^2 / (2b)
           const numV = a * a;
           const denV = 2 * b;
-          pushTrap(traps, numV, denV, a * a, b, "Remember {{d^2/dx^2(b x^2) = 2b}}, not {{b}}!");
-          pushTrap(traps, numV, denV, a, 2 * b, "Each differentiation of {{cos(" + ax + ")}} brings out a chain factor of {{" + a + "}}, giving {{" + a + "^2}}!");
+          pushTrap(traps, numV, denV, a * a, b, "Remember {{d^2/dx^2(b x^2) = 2b}}, not {{b}}.");
+          pushTrap(traps, numV, denV, a, 2 * b, "Each differentiation of {{cos(" + ax + ")}} brings out a chain factor of {{" + a + "}}, giving {{" + a + "^2}}.");
           return {
             prompt: `Evaluate {{lim_(x -> 0) (1 - cos(${ax}))/(${bx2})}} using L'Hôpital's rule. Give your answer as an exact integer or simplified fraction.`,
             answer: exactSpec(numV, denV),
@@ -520,7 +520,7 @@ export const drills: Drill[] = [
           // (e^(ax) - 1 - ax)/(bx^2) -> a^2 / (2b)
           const numV = a * a;
           const denV = 2 * b;
-          pushTrap(traps, numV, denV, a * a, b, "The denominator {{b x^2}} differentiates twice to {{2b}}, not {{b}}!");
+          pushTrap(traps, numV, denV, a * a, b, "The denominator {{b x^2}} differentiates twice to {{2b}}, not {{b}}.");
           return {
             prompt: `Evaluate {{lim_(x -> 0) (e^(${ax}) - 1 - ${ax})/(${bx2})}} using L'Hôpital's rule. Give your answer as an exact integer or simplified fraction.`,
             answer: exactSpec(numV, denV),
@@ -535,7 +535,7 @@ export const drills: Drill[] = [
           // (ln(1 + ax) - ax)/(bx^2) -> -a^2 / (2b)
           const numV = -a * a;
           const denV = 2 * b;
-          pushTrap(traps, numV, denV, a * a, 2 * b, "Watch the negative sign when differentiating {{a(1 + ax)^(-1)}} to {{-a^2(1 + ax)^(-2)}}!");
+          pushTrap(traps, numV, denV, a * a, 2 * b, "Watch the negative sign when differentiating {{a(1 + ax)^(-1)}} to {{-a^2(1 + ax)^(-2)}}.");
           return {
             prompt: `Evaluate {{lim_(x -> 0) (ln(1 + ${ax}) - ${ax})/(${bx2})}} using L'Hôpital's rule. Give your answer as an exact integer or simplified fraction.`,
             answer: exactSpec(numV, denV),
@@ -576,7 +576,7 @@ export const drills: Drill[] = [
         // (e^(ax) - e^(-ax) - 2ax)/(b x^3) -> a^3 / (3b)
         const numV = 2 * a ** 3;
         const denV = 6 * b;
-        pushTrap(traps, numV, denV, a ** 3, 6 * b, "At the third step, {{e^0 + e^0 = 2}}, giving {{2 a^3 / (6b) = a^3 / (3b)}}!");
+        pushTrap(traps, numV, denV, a ** 3, 6 * b, "At the third step, {{e^0 + e^0 = 2}}, giving {{2 a^3 / (6b) = a^3 / (3b)}}.");
         return {
           prompt: `Evaluate {{lim_(x -> 0) (e^(${ax}) - e^(-${ax}) - ${2 * a}x)/(${bx3})}} using L'Hôpital's rule. Give your answer as an exact integer or simplified fraction.`,
           answer: exactSpec(numV, denV),
@@ -592,11 +592,11 @@ export const drills: Drill[] = [
         // (ax - arctan(ax))/(b x^3) -> a^3 / (3b)
         const numV = a ** 3;
         const denV = 3 * b;
-        pushTrap(traps, numV, denV, a, 3 * b, "After simplifying {{a - a/(1 + a^2 x^2)}}, the numerator is {{a^3 x^2 / (1 + a^2 x^2)}}!");
+        pushTrap(traps, numV, denV, a, 3 * b, "After simplifying {{a - a/(1 + a^2 x^2)}}, the numerator is {{a^3 x^2 / (1 + a^2 x^2)}}.");
         return {
           prompt: `Evaluate {{lim_(x -> 0) (${ax} - arctan(${ax}))/(${bx3})}} using L'Hôpital's rule. Give your answer as an exact integer or simplified fraction.`,
           answer: exactSpec(numV, denV),
-          hint: "Apply L'Hôpital once using {{d/dx(arctan(ax)) = a/(1 + a^2 x^2)}}, then combine the numerator into a single fraction to cancel {{x^2}}!",
+          hint: "Apply L'Hôpital once using {{d/dx(arctan(ax)) = a/(1 + a^2 x^2)}}, then combine the numerator into a single fraction to cancel {{x^2}}.",
           traps,
           solution: [
             `Form {{0/0}} ⇒ L'Hôpital gives {{lim_(x -> 0) (${a} - ${a}/(1 + ${a * a}x^2))/(${3 * b}x^2)}}.`,
@@ -660,7 +660,7 @@ export const drills: Drill[] = [
         }
         const lhs = poly([[a, "x^2"], [b, "xy"], [d, "y^2"]]);
         const traps: Trap[] = [];
-        pushTrap(traps, numV, denV, -numV, denV, "Check your sign when isolating {{dy/dx}}!");
+        pushTrap(traps, numV, denV, -numV, denV, "Check your sign when isolating {{dy/dx}}.");
         return {
           prompt: `Find the exact gradient {{dy/dx}} at {{(${x0}, ${y0})}} on the curve {{${lhs} = ${c}}}. Give your answer as an exact integer or simplified fraction.`,
           answer: exactSpec(numV, denV),
@@ -732,7 +732,7 @@ export const drills: Drill[] = [
         return {
           prompt: `Water is poured into an inverted conical tank of top radius {{${R}}} m and height {{${H}}} m at {{${inflow} pi}} m³ min⁻¹. Find the exact rate {{dh/dt}} (in m min⁻¹) when the water depth is {{h = ${h}}} m. Give an exact integer or simplified fraction.`,
           answer: exactSpec(numV, denV),
-          hint: `Use similar triangles {{r/h = ${R}/${H} = ${p}/${q}}} to write {{V}} solely in terms of {{h}} BEFORE differentiating w.r.t. {{t}}!`,
+          hint: `Use similar triangles {{r/h = ${R}/${H} = ${p}/${q}}} to write {{V}} solely in terms of {{h}} BEFORE differentiating w.r.t. {{t}}.`,
           solution: [
             `Similar triangles: {{r = (${p}/${q})h}}, so {{V = (1/3) pi r^2 h = (${p * p} pi / ${3 * q * q}) h^3}}.`,
             `Differentiate w.r.t. {{t}}: {{dV/dt = (${p * p} pi / ${q * q}) h^2 (dh/dt)}}.`,

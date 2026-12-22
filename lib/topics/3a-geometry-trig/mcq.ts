@@ -543,7 +543,7 @@ export const mcqPapers: Paper[] = [
         answerIndex: 0,
         hints: [
           "Remember that the fundamental period of {{y = tan x}} is {{pi}}, NOT {{2pi}}.",
-          "Divide the base period {{pi}} by the horizontal stretch factor {{b = 2}}.",
+          "Divide the base period {{pi}} by the coefficient of x, {{b = 2}} (the horizontal stretch factor is {{1/2}}).",
         ],
         explanation:
           "The tangent function has base period {{pi}}, so {{tan(bx + c)}} has period {{pi / |b| = pi / 2}}. The phase shift does not affect the period.",
@@ -583,7 +583,7 @@ export const mcqPapers: Paper[] = [
         options: ["{{-2 sqrt(3)/3}}", "{{2 sqrt(3)/3}}", "{{-2}}", "{{2}}"],
         answerIndex: 0,
         hints: [
-          "Recall {{\"csc\" theta = 1 / sin theta}}.",
+          "Recall {{\"csc\" theta = 1 / sin theta}} (IB papers write it as cosec θ).",
           "{{4pi/3}} lies in Quadrant III where sine is negative: {{sin(4pi/3) = -sqrt(3)/2}}.",
         ],
         explanation:

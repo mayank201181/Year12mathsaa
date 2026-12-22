@@ -368,10 +368,10 @@ export const mcqPapers: Paper[] = [
         answerIndex: 0,
         hints: [
           "Decompose {{2/((x - 1)(x + 1)) = 1/(x - 1) - 1/(x + 1)}}.",
-          "Combine the logarithms into {{ln|(x - 1)/(x + 1)|}} before applying limits.",
+          "Combine the logarithms into {{ln |(x - 1)/(x + 1)|}} before applying limits.",
         ],
         explanation:
-          "Since {{2/(x^2 - 1) = 1/(x - 1) - 1/(x + 1)}}, the antiderivative is {{ln|(x - 1)/(x + 1)|}}. Between {{2}} and {{3}}: {{ln(2/4) - ln(1/3) = ln((1/2)/(1/3)) = ln(3/2)}}.",
+          "Since {{2/(x^2 - 1) = 1/(x - 1) - 1/(x + 1)}}, the antiderivative is {{ln |(x - 1)/(x + 1)|}}. Between {{2}} and {{3}}: {{ln(2/4) - ln(1/3) = ln((1/2)/(1/3)) = ln(3/2)}}.",
       },
       {
         id: "5b-integration-des-maclaurin-m2-q06",
@@ -442,7 +442,7 @@ export const mcqPapers: Paper[] = [
           "Swap limits using the minus sign to integrate {{u^(1/2) - u^(3/2)}} from {{0}} to {{1}}.",
         ],
         explanation:
-          "With {{u = 1 - x}}, the integral becomes ∫{{_0^1 (1 - u) u^(1/2) du = [(2/3)u^(3/2) - (2/5)u^(5/2)]_0^1 = 2/3 - 2/5 = 4/15}}.",
+          "With {{u = 1 - x}}, the integral becomes {{∫_0^1 (1 - u) u^(1/2) du = [(2/3)u^(3/2) - (2/5)u^(5/2)]_0^1 = 2/3 - 2/5 = 4/15}}.",
       },
       {
         id: "5b-integration-des-maclaurin-m2-q10",
@@ -459,7 +459,7 @@ export const mcqPapers: Paper[] = [
           "Use the washer formula {{pi}} times the integral of {{(R^2 - r^2) dx}}.",
         ],
         explanation:
-          "{{V = pi}}∫{{_0^1 (x - x^2) dx = pi [x^2/2 - x^3/3]_0^1 = pi(1/2 - 1/3) = pi/6}}.",
+          "{{V = pi ∫_0^1 (x - x^2) dx = pi [x^2/2 - x^3/3]_0^1 = pi(1/2 - 1/3) = pi/6}}.",
       },
       {
         id: "5b-integration-des-maclaurin-m2-q11",
@@ -496,7 +496,7 @@ export const mcqPapers: Paper[] = [
           "Use the double-angle identity {{cos^2 theta = (1 + cos(2 theta))/2}}.",
         ],
         explanation:
-          "The integral becomes ∫{{_0^(pi/2) cos^2 theta d theta = [theta/2 + sin(2 theta)/4]_0^(pi/2) = pi/4}} (also the area of a quarter unit circle).",
+          "The integral becomes {{∫_0^(pi/2) cos^2 theta d theta = [theta/2 + sin(2 theta)/4]_0^(pi/2) = pi/4}} (also the area of a quarter unit circle).",
       },
       {
         id: "5b-integration-des-maclaurin-m2-q13",
@@ -551,11 +551,11 @@ export const mcqPapers: Paper[] = [
         options: ["{{2pi}}", "{{pi^2}}", "{{pi^2/2}}", "{{pi^2/4}}"],
         answerIndex: 2,
         hints: [
-          "Write {{V = pi}}∫{{_0^pi sin^2 x dx}}.",
+          "Write {{V = pi ∫_0^pi sin^2 x dx}}.",
           "Rewrite {{sin^2 x = (1 - cos(2x))/2}} before integrating.",
         ],
         explanation:
-          "{{V = pi}}∫{{_0^pi (1 - cos(2x))/2 dx = pi [x/2 - sin(2x)/4]_0^pi = pi(pi/2 - 0) = pi^2/2}}.",
+          "{{V = pi ∫_0^pi (1 - cos(2x))/2 dx = pi [x/2 - sin(2x)/4]_0^pi = pi(pi/2 - 0) = pi^2/2}}.",
       },
     ],
   },

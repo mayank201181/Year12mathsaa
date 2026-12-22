@@ -1,13 +1,13 @@
 import type { TopicExtras } from "../types";
 
 export const extras: TopicExtras = {
-  hook: "Rotate {{y = 1/x}} from {{x = 1}} to infinity around the {{x}}-axis and you build **Gabriel's Horn**: a trumpet that holds only {{pi}} cubic units of paint inside—yet has an infinite surface area, so no finite amount of paint can coat its outside!",
+  hook: "Rotate {{y = 1/x}} from {{x = 1}} to infinity around the {{x}}-axis and you build **Gabriel's Horn**: a trumpet that holds only {{pi}} cubic units of paint inside—yet has an infinite surface area, so painting its outside with a coat of even thickness would take an infinite amount!",
   didYouKnow: [
     "Gottfried Wilhelm Leibniz introduced the integral symbol ∫ in 1675 as a stretched letter **S** for the Latin *summa* ('sum'), capturing the idea of summing infinitely many infinitesimal slices.",
     "Evaluating the Maclaurin series of {{ln(1 + x)}} at {{x = 1}} proves the classic alternating harmonic identity {{ln 2 = 1 - 1/2 + 1/3 - 1/4 + ...}}—yet converging so slowly that you need about 1,000 terms just for 3 decimal places!",
     "Evaluating {{arctan x = x - x^3/3 + x^5/5 - ...}} at {{x = 1}} yields the Madhava–Gregory–Leibniz formula {{pi/4 = 1 - 1/3 + 1/5 - 1/7 + ...}}, first discovered by Madhava of Sangamagrama in Kerala around 1400 CE—nearly 300 years before Europe!",
     "The Gaussian bell curve {{e^(-x^2)}} has no elementary antiderivative, yet integrating its Maclaurin series {{1 - x^2 + x^4/2! - x^6/3! + ...}} term by term lets statisticians calculate Normal probabilities to any accuracy.",
-    "The hollow washer formula {{V = pi}}∫{{(R^2 - r^2) dx}} is one of the most popular foundations for IB Mathematics AA Internal Assessments (IAs)—modelling everything from violin bodies and ceramic pottery to Formula 1 air intakes.",
+    "The hollow washer formula {{V = pi}}∫{{(R^2 - r^2) dx}} is one of the most popular foundations for IB Mathematics AA Internal Assessments (IAs)—modelling everything from wine glasses and ceramic vases to rocket nose cones.",
   ],
   activities: [
     {
@@ -51,7 +51,7 @@ export const extras: TopicExtras = {
   <text x="106" y="186" font-size="11" text-anchor="middle" font-weight="700" fill="var(--ink)">x = 1</text>
   <text x="412" y="122" font-size="11" text-anchor="end" font-weight="700" fill="var(--ink-2)">x → ∞</text>
   <rect x="210" y="14" width="234" height="52" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2" />
-  <text x="222" y="34" font-size="11" font-weight="700" fill="var(--brand)">Cross-section area: ∫₁^∞ (1/x) dx = ∞</text>
+  <text x="222" y="34" font-size="11" font-weight="700" fill="var(--brand)">Area under y = 1/x: ∫₁^∞ (1/x) dx = ∞</text>
   <text x="222" y="54" font-size="11" font-weight="700" fill="var(--good)">Volume of revolution: π∫₁^∞ (1/x²) dx = π</text>
 </svg>`,
       caption:
@@ -61,7 +61,7 @@ export const extras: TopicExtras = {
       title: "[HL] First-Order ODE Strategy Map",
       svg: `<svg viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision flowchart for selecting an analytical first-order ODE method">
   <rect x="0" y="0" width="460" height="215" rx="12" fill="var(--surface-2)" />
-  <rect x="136" y="12" width="188" height="34" rx="8" fill="var(--brand)" />
+  <rect x="118" y="12" width="224" height="34" rx="8" fill="var(--brand)" />
   <text x="230" y="34" font-size="12" text-anchor="middle" font-weight="800" fill="var(--brand-ink)">First-Order ODE: dy/dx = F(x, y)</text>
   <line x1="230" y1="46" x2="230" y2="66" stroke="var(--ink-2)" stroke-width="1.6" />
   <line x1="64" y1="66" x2="396" y2="66" stroke="var(--ink-2)" stroke-width="1.6" />
@@ -95,7 +95,7 @@ export const extras: TopicExtras = {
   <text x="396" y="176" font-size="9.5" text-anchor="middle" fill="var(--ink-2)">divide by n!</text>
 </svg>`,
       caption:
-        "Every IB Maths AA HL FA2029 differential equation fits one of these four analytical pathways—scan left to right to pick the cleanest method first.",
+        "Scan left to right to pick the cleanest method first. The first three give an exact solution; if none of them fits (for example {{dy/dx = y^2 + x}}), a Maclaurin polynomial gives an approximate solution near {{x = 0}}.",
     },
   ],
   history: {

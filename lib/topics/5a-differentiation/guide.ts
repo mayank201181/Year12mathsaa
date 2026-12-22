@@ -22,7 +22,7 @@ export const guide: TopicGuide = {
         problem:
           "A drone climbs vertically with height {{s(t) = 5t^2}} metres after {{t}} seconds. Between {{t = 2}} and {{t = 2 + h}}, its average speed is {{(5(2 + h)^2 - 20)/h}}. Direct substitution of {{h = 0}} produces {{0/0}}, which is indeterminate — yet the drone clearly has an exact speedometer reading at {{t = 2}}. Simplify the fraction for {{h != 0}} and see what value it approaches as {{h -> 0}}.",
         idea:
-          "Expanding gives {{(20 + 20h + 5h^2 - 20)/h = (20h + 5h^2)/h = 20 + 5h}} for every {{h != 0}}. As the time gap {{h}} shrinks towards {{0}}, the average speed {{20 + 5h}} locks smoothly onto {{20}} m s⁻¹. Geometrically, the secant chord joining {{t = 2}} and {{t = 2 + h}} pivots into the unique tangent line at {{t = 2}}!",
+          "Expanding gives {{(20 + 20h + 5h^2 - 20)/h = (20h + 5h^2)/h = 20 + 5h}} for every {{h != 0}}. As the time gap {{h}} shrinks towards {{0}}, the average speed {{20 + 5h}} locks smoothly onto {{20}} m s⁻¹. Geometrically, the secant chord joining {{t = 2}} and {{t = 2 + h}} pivots into the unique tangent line at {{t = 2}}.",
       },
       body:
         "### Informal Limits and Gradient of a Curve\n" +
@@ -39,34 +39,7 @@ export const guide: TopicGuide = {
         "### Equations of Tangents and Normals\n" +
         "At a point {{P(x_0, y_0)}} on {{y = f(x)}}, the tangent gradient is {{m_T = f'(x_0)}} and the tangent equation is {{y - y_0 = m_T (x - x_0)}}. The **normal** is perpendicular to the tangent at {{P}}: provided {{m_T != 0}}, its gradient is the negative reciprocal {{m_N = -1/m_T}}, giving {{y - y_0 = (-1/m_T)(x - x_0)}}. If {{m_T = 0}} (horizontal tangent), the normal is the vertical line {{x = x_0}}.",
       diagram:
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="Secant chords converging to the tangent line at point P on a smooth curve, with the perpendicular normal line shown">' +
-        '<rect width="560" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
-        '<line x1="56" y1="252" x2="520" y2="252" stroke="#64748b" stroke-width="1.6"/>' +
-        '<line x1="80" y1="274" x2="80" y2="26" stroke="#64748b" stroke-width="1.6"/>' +
-        '<polygon points="520,252 511,247 511,257" fill="#64748b"/>' +
-        '<polygon points="80,26 75,35 85,35" fill="#64748b"/>' +
-        '<text x="525" y="256" font-family="sans-serif" font-size="13" font-weight="700" fill="#334155">x</text>' +
-        '<text x="66" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#334155">y</text>' +
-        '<path d="M 90 236 Q 220 220, 320 154 T 490 40" fill="none" stroke="#1e293b" stroke-width="2.8"/>' +
-        '<text x="456" y="42" font-family="sans-serif" font-size="13" font-weight="700" fill="#1e293b">y = f(x)</text>' +
-        '<line x1="170" y1="234" x2="462" y2="62" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 4"/>' +
-        '<line x1="164" y1="244" x2="405" y2="108" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="5 3"/>' +
-        '<line x1="115" y1="262" x2="430" y2="112" stroke="#4f46e5" stroke-width="2.6"/>' +
-        '<line x1="172" y1="68" x2="310" y2="274" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="7 4"/>' +
-        '<path d="M 248 188 L 258 202 L 244 210" fill="none" stroke="#e11d48" stroke-width="1.5"/>' +
-        '<circle cx="236" cy="204" r="5.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5"/>' +
-        '<circle cx="332" cy="148" r="4.5" fill="#0891b2"/>' +
-        '<circle cx="412" cy="91" r="4.5" fill="#94a3b8"/>' +
-        '<text x="200" y="226" font-family="sans-serif" font-size="12" font-weight="700" fill="#4f46e5">P(x₀, y₀)</text>' +
-        '<text x="342" y="156" font-family="sans-serif" font-size="12" font-weight="600" fill="#0891b2">Q₂ (h small)</text>' +
-        '<text x="420" y="96" font-family="sans-serif" font-size="12" font-weight="600" fill="#64748b">Q₁ (h larger)</text>' +
-        '<text x="380" y="138" font-family="sans-serif" font-size="12" font-weight="700" fill="#4f46e5">Tangent: m_T = f′(x₀)</text>' +
-        '<text x="108" y="88" font-family="sans-serif" font-size="12" font-weight="700" fill="#e11d48">Normal: m_N = −1 / m_T</text>' +
-        '<text x="108" y="105" font-family="sans-serif" font-size="11" fill="#e11d48">(90° to tangent at P)</text>' +
-        '<path d="M 404 82 Q 368 100, 340 135" fill="none" stroke="#0891b2" stroke-width="1.5"/>' +
-        '<polygon points="340,135 349,131 344,124" fill="#0891b2"/>' +
-        '<text x="320" y="72" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0891b2">h → 0</text>' +
-        '</svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="Secant chords from P to Q1 and from P to the nearer point Q2 turning towards the tangent line at P on a smooth curve, with the normal through P at right angles to the tangent"><rect width="560" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><line x1="56" y1="252" x2="520" y2="252" stroke="#64748b" stroke-width="1.6"/><line x1="80" y1="274" x2="80" y2="26" stroke="#64748b" stroke-width="1.6"/><polygon points="520,252 511,247 511,257" fill="#64748b"/><polygon points="80,26 75,35 85,35" fill="#64748b"/><text x="525" y="256" font-family="sans-serif" font-size="13" font-weight="700" fill="#334155">x</text><text x="62" y="34" font-family="sans-serif" font-size="13" font-weight="700" fill="#334155">y</text><line x1="165" y1="237.7" x2="422" y2="41.1" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 4"/><line x1="165" y1="230" x2="360" y2="114" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="5 3"/><path d="M 95 231.6 Q 256 223.4, 417 38.9" fill="none" stroke="#1e293b" stroke-width="2.8"/><line x1="120" y1="243.1" x2="472" y2="87.5" stroke="#4f46e5" stroke-width="2.6"/><line x1="151.1" y1="70" x2="237.7" y2="266" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="7 4"/><path d="M 220.1 198.8 L 224.5 208.9 L 214.4 213.3" fill="none" stroke="#e11d48" stroke-width="1.5"/><circle cx="210" cy="203.3" r="5.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5"/><circle cx="300" cy="149.7" r="4.5" fill="#0891b2"/><circle cx="400" cy="57.9" r="4.5" fill="#64748b"/><text x="425" y="42.9" font-family="sans-serif" font-size="13" font-weight="700" fill="#1e293b">y = f(x)</text><text x="196" y="196.3" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="700" fill="#4f46e5">P(x₀, y₀)</text><text x="291" y="132.7" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="600" fill="#0e7490">Q₂ (h small)</text><text x="412" y="66.9" font-family="sans-serif" font-size="12" font-weight="600" fill="#64748b">Q₁ (h larger)</text><text x="394" y="146" font-family="sans-serif" font-size="12" font-weight="700" fill="#4f46e5">Tangent: m_T = f′(x₀)</text><text x="172" y="82" font-family="sans-serif" font-size="12" font-weight="700" fill="#e11d48">Normal: m_N = −1 / m_T</text><text x="172" y="98" font-family="sans-serif" font-size="11" fill="#e11d48">(90° to the tangent at P)</text><path d="M 374 56 Q 344 68, 327 94" fill="none" stroke="#0891b2" stroke-width="1.5"/><polygon points="323,100 324.5,90 331.5,94.6" fill="#0891b2"/><text x="338" y="58" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0e7490">h → 0</text></svg>',
       diagramCaption:
         "As Q slides down the curve towards P (h → 0), secant chords rotate into the tangent line with gradient m_T = f′(x₀), while the normal cuts across perpendicularly at gradient m_N = −1/m_T.",
       workedExamples: [
@@ -146,7 +119,7 @@ export const guide: TopicGuide = {
       level: "SL",
       discovery: {
         problem:
-          "Compare three curves at {{x = 0}}: {{f(x) = x^3}}, {{g(x) = x^4}}, and {{h(x) = -x^4}}. All three satisfy BOTH {{y'(0) = 0}} AND {{y''(0) = 0}}! Sketch them mentally: which one has a local minimum at {{x = 0}}, which has a local maximum, and which has a stationary point of inflection?",
+          "Compare three curves at {{x = 0}}: {{f(x) = x^3}}, {{g(x) = x^4}}, and {{h(x) = -x^4}}. All three satisfy BOTH {{y'(0) = 0}} AND {{y''(0) = 0}}. Sketch them mentally: which one has a local minimum at {{x = 0}}, which has a local maximum, and which has a stationary point of inflection?",
         idea:
           "For {{g(x) = x^4}}, {{g''(x) = 12x^2 >= 0}} on both sides of {{0}} — concavity never switches, so {{(0, 0)}} is a local minimum! For {{h(x) = -x^4}}, {{(0, 0)}} is a local maximum. Only {{f(x) = x^3}} has {{f''(x) = 6x}} changing sign from negative to positive across {{0}}, giving a true point of inflection. Moral: {{f''(c) = 0}} is NEVER enough on its own!",
       },
@@ -162,52 +135,14 @@ export const guide: TopicGuide = {
         "- {{f''(x) < 0}}: **concave down** (gradient decreasing; curve lies below its tangents).\n" +
         "- A **point of inflection** occurs at {{x = c}} if and only if the curve is continuous at {{c}} AND **{{f''(x)}} changes sign** across {{x = c}}. For smooth functions, solve {{f''(c) = 0}} to find candidates, then explicitly verify the sign change!\n\n" +
         "### Optimization Modelling\n" +
-        "To maximise or minimise a real-world quantity {{Q}} (area, volume, cost, distance): (1) express {{Q}} in terms of a single variable {{x}} using the constraint equation and note the physical domain; (2) solve {{dQ/dx = 0}} within the valid domain; (3) **justify** that your critical point gives a maximum or minimum using {{d^2 Q/dx^2}} or a sign chart (and check domain endpoints on closed intervals!).\n\n" +
+        "To maximise or minimise a real-world quantity {{Q}} (area, volume, cost, distance): (1) express {{Q}} in terms of a single variable {{x}} using the constraint equation and note the physical domain; (2) solve {{dQ/dx = 0}} within the valid domain; (3) **justify** that your critical point gives a maximum or minimum using {{(d^2 Q)/(dx^2)}} or a sign chart (and check domain endpoints on closed intervals!).\n\n" +
         "### Straight-Line Kinematics\n" +
         "For displacement {{s(t)}} from a fixed origin {{O}}: velocity {{v(t) = ds/dt = s'(t)}} and acceleration {{a(t) = dv/dt = d^2 s/dt^2 = s''(t)}}.\n" +
         "- **At instantaneous rest:** {{v(t) = 0}}.\n" +
         "- **Changes direction:** {{v(t)}} changes sign across a zero.\n" +
         "- **Speeding up** (speed {{|v|}} increasing) when {{v(t)}} and {{a(t)}} have the **same sign** ({{v * a > 0}}); **slowing down** when {{v}} and {{a}} have **opposite signs** ({{v * a < 0}}).",
       diagram:
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="Vertically aligned graphs of f(x), f prime of x, and f double prime of x for a cubic showing local maximum, point of inflection, and local minimum">' +
-        '<rect width="560" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
-        '<line x1="200" y1="22" x2="200" y2="342" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>' +
-        '<line x1="290" y1="22" x2="290" y2="342" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 4"/>' +
-        '<line x1="380" y1="22" x2="380" y2="342" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>' +
-        '<text x="200" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">x = −1 (Max)</text>' +
-        '<text x="290" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#b45309">x = 0 (Inflection)</text>' +
-        '<text x="380" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">x = 1 (Min)</text>' +
-        '<rect x="70" y="26" width="440" height="96" rx="8" fill="#ffffff" stroke="#e2e8f0"/>' +
-        '<line x1="78" y1="74" x2="502" y2="74" stroke="#cbd5e1" stroke-width="1.2"/>' +
-        '<path d="M 122 118 C 150 56, 178 40, 200 40 C 235 40, 260 62, 290 74 C 320 86, 345 108, 380 108 C 402 108, 430 92, 458 30" fill="none" stroke="#4f46e5" stroke-width="2.6"/>' +
-        '<circle cx="200" cy="40" r="4.5" fill="#4f46e5"/>' +
-        '<circle cx="290" cy="74" r="4.5" fill="#d97706"/>' +
-        '<circle cx="380" cy="108" r="4.5" fill="#4f46e5"/>' +
-        '<text x="18" y="70" font-family="sans-serif" font-size="13" font-weight="800" fill="#4f46e5">f(x)</text>' +
-        '<text x="18" y="86" font-family="sans-serif" font-size="10.5" fill="#64748b">Curve</text>' +
-        '<text x="148" y="64" font-family="sans-serif" font-size="10.5" fill="#4f46e5">↗ inc</text>' +
-        '<text x="296" y="62" font-family="sans-serif" font-size="10.5" fill="#dc2626">↘ dec</text>' +
-        '<text x="424" y="96" font-family="sans-serif" font-size="10.5" fill="#4f46e5">↗ inc</text>' +
-        '<rect x="70" y="136" width="440" height="96" rx="8" fill="#ffffff" stroke="#e2e8f0"/>' +
-        '<line x1="78" y1="184" x2="502" y2="184" stroke="#94a3b8" stroke-width="1.3"/>' +
-        '<path d="M 140 140 Q 290 288, 440 140" fill="none" stroke="#0891b2" stroke-width="2.6"/>' +
-        '<circle cx="200" cy="184" r="4.5" fill="#0891b2"/>' +
-        '<circle cx="290" cy="214" r="4.5" fill="#d97706"/>' +
-        '<circle cx="380" cy="184" r="4.5" fill="#0891b2"/>' +
-        '<text x="18" y="180" font-family="sans-serif" font-size="13" font-weight="800" fill="#0891b2">f′(x)</text>' +
-        '<text x="18" y="196" font-family="sans-serif" font-size="10.5" fill="#64748b">Gradient</text>' +
-        '<text x="155" y="170" font-family="sans-serif" font-size="11" font-weight="700" fill="#16a34a">f′ &gt; 0 (+)</text>' +
-        '<text x="290" y="174" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#dc2626">f′ &lt; 0 (−)</text>' +
-        '<text x="415" y="170" font-family="sans-serif" font-size="11" font-weight="700" fill="#16a34a">f′ &gt; 0 (+)</text>' +
-        '<rect x="70" y="246" width="440" height="96" rx="8" fill="#ffffff" stroke="#e2e8f0"/>' +
-        '<line x1="78" y1="294" x2="502" y2="294" stroke="#94a3b8" stroke-width="1.3"/>' +
-        '<line x1="120" y1="334" x2="460" y2="254" stroke="#d97706" stroke-width="2.6"/>' +
-        '<circle cx="290" cy="294" r="5" fill="#d97706"/>' +
-        '<text x="18" y="290" font-family="sans-serif" font-size="13" font-weight="800" fill="#d97706">f″(x)</text>' +
-        '<text x="18" y="306" font-family="sans-serif" font-size="10.5" fill="#64748b">Concavity</text>' +
-        '<text x="185" y="284" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#dc2626">f″ &lt; 0 (concave down ∩)</text>' +
-        '<text x="405" y="314" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#16a34a">f″ &gt; 0 (concave up ∪)</text>' +
-        '</svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="Vertically aligned graphs of f(x), f prime of x, and f double prime of x for a cubic showing local maximum, point of inflection, and local minimum"><rect width="560" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="200" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">x = −1 (Max)</text><text x="290" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#b45309">x = 0 (Inflection)</text><text x="380" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#475569">x = 1 (Min)</text><rect x="70" y="26" width="440" height="96" rx="8" fill="#ffffff" stroke="#e2e8f0"/><rect x="70" y="136" width="440" height="96" rx="8" fill="#ffffff" stroke="#e2e8f0"/><rect x="70" y="246" width="440" height="96" rx="8" fill="#ffffff" stroke="#e2e8f0"/><line x1="200" y1="22" x2="200" y2="342" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="290" y1="22" x2="290" y2="342" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 4"/><line x1="380" y1="22" x2="380" y2="342" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="78" y1="74" x2="502" y2="74" stroke="#94a3b8" stroke-width="1.3"/><path d="M 105.5 115.9 C 228.5 -107.3, 351.5 255.3, 474.5 32.1" fill="none" stroke="#4f46e5" stroke-width="2.6"/><circle cx="200" cy="40" r="4.5" fill="#4f46e5"/><circle cx="290" cy="74" r="4.5" fill="#d97706"/><circle cx="380" cy="108" r="4.5" fill="#4f46e5"/><text x="18" y="70" font-family="sans-serif" font-size="13" font-weight="800" fill="#4f46e5">f(x)</text><text x="18" y="86" font-family="sans-serif" font-size="10.5" fill="#64748b">Curve</text><text x="98" y="56" font-family="sans-serif" font-size="10.5" fill="#4f46e5">↗ inc</text><text x="304" y="60" font-family="sans-serif" font-size="10.5" fill="#dc2626">↘ dec</text><text x="446" y="100" font-family="sans-serif" font-size="10.5" fill="#4f46e5">↗ inc</text><line x1="78" y1="184" x2="502" y2="184" stroke="#94a3b8" stroke-width="1.3"/><path d="M 150.5 141.9 Q 290 286.1, 429.5 141.9" fill="none" stroke="#0891b2" stroke-width="2.6"/><circle cx="200" cy="184" r="4.5" fill="#0891b2"/><circle cx="290" cy="214" r="4.5" fill="#d97706"/><circle cx="380" cy="184" r="4.5" fill="#0891b2"/><text x="18" y="180" font-family="sans-serif" font-size="13" font-weight="800" fill="#0891b2">f′(x)</text><text x="18" y="196" font-family="sans-serif" font-size="10.5" fill="#64748b">Gradient</text><text x="88" y="168" font-family="sans-serif" font-size="11" font-weight="700" fill="#15803d">f′ &gt; 0 (+)</text><rect x="257" y="189.5" width="66" height="14" fill="#ffffff"/><text x="290" y="200.5" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#dc2626">f′ &lt; 0 (−)</text><text x="492" y="168" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#15803d">f′ &gt; 0 (+)</text><line x1="78" y1="294" x2="502" y2="294" stroke="#94a3b8" stroke-width="1.3"/><line x1="110" y1="336" x2="470" y2="252" stroke="#d97706" stroke-width="2.6"/><circle cx="290" cy="294" r="5" fill="#d97706"/><text x="18" y="290" font-family="sans-serif" font-size="13" font-weight="800" fill="#d97706">f″(x)</text><text x="18" y="306" font-family="sans-serif" font-size="10.5" fill="#64748b">Concavity</text><rect x="112" y="268" width="146" height="15" fill="#ffffff"/><text x="185" y="280" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#dc2626">f″ &lt; 0 (concave down ∩)</text><rect x="326" y="306" width="140" height="15" fill="#ffffff"/><text x="396" y="318" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#15803d">f″ &gt; 0 (concave up ∪)</text></svg>',
       diagramCaption:
         "Vertical alignment of f(x) = x³ − 3x, f′(x) = 3x² − 3, and f″(x) = 6x: roots of f′ locate turning points, while the sign change of f″ at x = 0 pinpoints the point of inflection.",
       workedExamples: [
@@ -239,7 +174,7 @@ export const guide: TopicGuide = {
             "Substitute into total surface area: {{A = 2 pi r^2 + 2 pi r h = 2 pi r^2 + 2 pi r (128/r^2) = 2 pi r^2 + 256 pi r^(-1)}}.",
             "Differentiate with respect to {{r}}: {{dA/dr = 4 pi r - 256 pi r^(-2)}}.",
             "Set {{dA/dr = 0}}: {{4 pi r = (256 pi)/r^2}} ⇒ {{r^3 = 64}} ⇒ {{r = 4}} cm.",
-            "Verify minimum: {{d^2 A/dr^2 = 4 pi + 512 pi r^(-3)}}. At {{r = 4}}, {{d^2 A/dr^2 = 4 pi + 8 pi = 12 pi > 0}} (in fact {{> 0}} for all {{r > 0}}), confirming a global minimum at {{r = 4}} cm.",
+            "Verify minimum: {{(d^2 A)/(dr^2) = 4 pi + 512 pi r^(-3)}}. At {{r = 4}}, {{(d^2 A)/(dr^2) = 4 pi + 8 pi = 12 pi > 0}} (in fact {{> 0}} for all {{r > 0}}), confirming a global minimum at {{r = 4}} cm.",
           ],
           answer: "{{r = 4}} cm (giving height {{h = 8}} cm and minimum area {{96 pi}} cm²)",
         },
@@ -266,14 +201,14 @@ export const guide: TopicGuide = {
       keyPoints: [
         "Solving {{f''(c) = 0}} only finds CANDIDATE inflection points — you MUST show a sign change in {{f''(x)}} to earn full IB reasoning marks.",
         "If {{f'(c) = 0}} and {{f''(c) = 0}}, the second derivative test is INCONCLUSIVE; switch immediately to a first-derivative sign table.",
-        "Every optimization solution requires explicit verification (e.g. {{d^2 Q/dx^2 > 0}} for a min, or checking closed-interval endpoints) — never stop after solving {{dQ/dx = 0}}!",
+        "Every optimization solution requires explicit verification (e.g. {{(d^2 Q)/(dx^2) > 0}} for a min, or checking closed-interval endpoints) — never stop after solving {{dQ/dx = 0}}.",
         "Negative acceleration does NOT automatically mean slowing down: if {{v < 0}} and {{a < 0}}, the particle accelerates faster in the negative direction, so its speed {{|v|}} increases.",
         "For any cubic {{f(x) = a x^3 + b x^2 + c x + d}}, the unique point of inflection sits at {{x = -b/(3a)}}, right at the midpoint between its two turning points (if they exist).",
       ],
       whyItWorks:
         "Why does {{f''(c) < 0}} guarantee a local maximum when {{f'(c) = 0}}? Because {{f''}} is the derivative of {{f'}}. Having {{f''(c) < 0}} means the slope {{f'(x)}} is strictly decreasing as {{x}} passes through {{c}}. Since {{f'(c) = 0}}, the slope must be positive just before {{c}} (climbing up) and negative just after {{c}} (going down) — forming a peak!",
       strategies: [
-        "When reading a given graph of {{f'(x)}} (classic IB Paper 1 trap!), ask first: 'Am I looking at {{f}} or {{f'}}?' Zeros of {{f'}} are turning points of {{f}}, and turning points of {{f'}} are inflection points of {{f}}!",
+        "When reading a given graph of {{f'(x)}} (classic IB Paper 1 trap!), ask first: 'Am I looking at {{f}} or {{f'}}?' Where {{f'}} crosses the x-axis, {{f}} has a turning point (if {{f'}} only touches the axis, {{f}} has a stationary point of inflection), and turning points of {{f'}} are inflection points of {{f}}.",
         "In optimization, always write the constraint and the objective function side by side, eliminate the unwanted variable cleanly, and double-check units.",
         "On Paper 2 (TI-Nspire CX), graph {{f'(x)}} and use `Menu → 6 Analyze Graph → 1 Zero` to locate complicated turning points accurately to 3 s.f., then inspect sign changes visually.",
         "In kinematics, distinguish displacement {{s(t)}} from distance travelled: if {{v(t)}} changes sign on an interval, the particle reversed direction.",
@@ -291,15 +226,15 @@ export const guide: TopicGuide = {
       level: "HL",
       discovery: {
         problem:
-          "Evaluate {{lim_(x -> 0) (1 - cos x)/x^2}}. Plugging in {{x = 0}} gives {{0/0}}. Differentiating top and bottom once yields {{lim_(x -> 0) (sin x)/(2x)}}, which is STILL {{0/0}}! What happens if we differentiate top and bottom one more time — and why did the original limit converge to that exact constant?",
+          "Evaluate {{lim_(x -> 0) (1 - cos x)/x^2}}. Plugging in {{x = 0}} gives {{0/0}}. Differentiating top and bottom once yields {{lim_(x -> 0) (sin x)/(2x)}}, which is STILL {{0/0}}. What happens if we differentiate top and bottom one more time — and why did the original limit converge to that exact constant?",
         idea:
-          "Differentiating a second time produces {{lim_(x -> 0) (cos x)/2 = 1/2}}. Visually, near {{x = 0}} both {{1 - cos x}} and {{x^2}} flatten out to zero value AND zero slope, so their ratio is controlled by their curvatures (second derivatives): {{(1 - cos x) ≈ (1/2)x^2}}!",
+          "Differentiating a second time produces {{lim_(x -> 0) (cos x)/2 = 1/2}}. Visually, near {{x = 0}} both {{1 - cos x}} and {{x^2}} flatten out to zero value AND zero slope, so their ratio is controlled by their curvatures (second derivatives): {{(1 - cos x) ≈ (1/2)x^2}}.",
       },
       body:
         "### Differentiation from First Principles [HL]\n" +
         "By definition, the derivative of {{f(x)}} is:\n" +
         "{{f'(x) = lim_(h -> 0) (f(x + h) - f(x))/h}}\n" +
-        "To eliminate the {{0/0}} indeterminacy cleanly without L'Hôpital (never use L'Hôpital inside a first-principles proof — that is circular!), match the algebraic tool to the function:\n" +
+        "To eliminate the {{0/0}} indeterminacy cleanly without L'Hôpital (using L'Hôpital to prove a derivative from first principles is circular: it needs the very derivative you are trying to find!), match the algebraic tool to the function:\n" +
         "- **Polynomials:** expand {{(x + h)^n}}, cancel {{f(x)}}, divide every term by {{h}}, then take {{h -> 0}}.\n" +
         "- **Rational functions (e.g. {{1/(ax + b)}}):** combine the two fractions over a common denominator so {{h}} cancels cleanly.\n" +
         "- **Square roots (e.g. {{sqrt(x)}}):** multiply numerator and denominator by the conjugate {{sqrt(x + h) + sqrt(x)}}.\n" +
@@ -307,7 +242,7 @@ export const guide: TopicGuide = {
         "### Continuity vs Differentiability [HL]\n" +
         "A function {{f}} is **continuous** at {{x = a}} if {{lim_(x -> a^-) f(x) = lim_(x -> a^+) f(x) = f(a)}}. It is **differentiable** at {{x = a}} if the two-sided difference-quotient limit exists — which for piecewise smooth joins requires TWO conditions:\n" +
         "1. **Continuity at the join:** left value = right value = {{f(a)}}.\n" +
-        "2. **Matching gradients:** left derivative {{f'_-(a)}} = right derivative {{f'_+(a)}}.\n" +
+        "2. **Matching gradients:** left derivative {{f'_\"−\"(a)}} = right derivative {{f'_\"+\"(a)}}.\n" +
         "Crucial theorem: **differentiable ⇒ continuous**, but **continuous ⇏ differentiable** (e.g. {{f(x) = |x|}} is continuous at {{0}} yet has a sharp corner with left slope {{-1}} and right slope {{+1}}).\n\n" +
         "### L'Hôpital's Rule [HL]\n" +
         "If {{lim_(x -> a) f(x)/g(x)}} gives an indeterminate form **{{0/0}}** or **{{∞/∞}}** (where {{a}} may be finite or {{±∞}}), and {{f, g}} are differentiable near {{a}} with {{g'(x) != 0}}, then:\n" +
@@ -321,7 +256,7 @@ export const guide: TopicGuide = {
         '<line x1="30" y1="162" x2="168" y2="162" stroke="#cbd5e1" stroke-width="1.2"/>' +
         '<line x1="99" y1="54" x2="99" y2="174" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 3"/>' +
         '<path d="M 38 148 Q 70 116, 99 108 T 160 66" fill="none" stroke="#16a34a" stroke-width="2.6"/>' +
-        '<line x1="56" y1="126" x2="142" y2="90" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="5 3"/>' +
+        '<line x1="56" y1="119.9" x2="142" y2="96.1" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="5 3"/>' +
         '<circle cx="99" cy="108" r="4.5" fill="#16a34a"/>' +
         '<text x="99" y="190" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#334155">Continuous ✓</text>' +
         '<text x="99" y="204" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#16a34a">Differentiable ✓ (f′₋ = f′₊)</text>' +
@@ -329,10 +264,10 @@ export const guide: TopicGuide = {
         '<text x="280" y="38" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="800" fill="#d97706">2. Sharp Corner</text>' +
         '<line x1="211" y1="162" x2="349" y2="162" stroke="#cbd5e1" stroke-width="1.2"/>' +
         '<line x1="280" y1="54" x2="280" y2="174" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 3"/>' +
-        '<polyline points="222,74 280,142 338,74" fill="none" stroke="#d97706" stroke-width="2.6"/>' +
+        '<polyline points="222,84 280,142 338,84" fill="none" stroke="#d97706" stroke-width="2.6"/>' +
         '<circle cx="280" cy="142" r="4.5" fill="#d97706"/>' +
-        '<text x="242" y="128" font-family="sans-serif" font-size="10" fill="#b45309">m = −1</text>' +
-        '<text x="296" y="128" font-family="sans-serif" font-size="10" fill="#b45309">m = +1</text>' +
+        '<text x="206" y="128" font-family="sans-serif" font-size="10" fill="#b45309">m = −1</text>' +
+        '<text x="318" y="128" font-family="sans-serif" font-size="10" fill="#b45309">m = +1</text>' +
         '<text x="280" y="190" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#334155">Continuous ✓</text>' +
         '<text x="280" y="204" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#dc2626">Differentiable ✗ (f′₋ ≠ f′₊)</text>' +
         '<rect x="378" y="18" width="166" height="194" rx="10" fill="#ffffff" stroke="#e2e8f0"/>' +
@@ -347,7 +282,7 @@ export const guide: TopicGuide = {
         '<text x="461" y="204" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#dc2626">Differentiable ✗</text>' +
         '</svg>',
       diagramCaption:
-        "Continuity is necessary but not sufficient for differentiability: a smooth join matches both height and slope, a sharp corner breaks only slope, and a jump breaks both.",
+        "Continuity is necessary but not sufficient for differentiability: a smooth join matches both height and slope, a sharp corner breaks only slope, and a jump breaks continuity, so the function can't be differentiable there even if the slopes on the two sides match.",
       workedExamples: [
         {
           title: "First Principles via Conjugate Rationalisation [HL]",
@@ -368,7 +303,7 @@ export const guide: TopicGuide = {
           steps: [
             "Differentiability at {{x = 1}} first requires continuity: {{lim_(x -> 1^-) f(x) = lim_(x -> 1^+) f(x)}}.",
             "Equate branch values at {{x = 1}}: {{a(1)^2 + b(1) = 3(1) + 2}} ⇒ {{a + b = 5}}.",
-            "Next equate left and right derivatives at {{x = 1}}: {{f'_-(x) = 2ax + b}} and {{f'_+(x) = 3}}.",
+            "Next equate left and right derivatives at {{x = 1}}: {{f'_\"−\"(x) = 2ax + b}} and {{f'_\"+\"(x) = 3}}.",
             "At {{x = 1}}: {{2a + b = 3}}.",
             "Subtract {{a + b = 5}} from {{2a + b = 3}} ⇒ {{a = -2}}, and hence {{b = 7}}.",
           ],
@@ -378,7 +313,7 @@ export const guide: TopicGuide = {
               "Find the value of {{k}} so that {{g(x) = x^2 + 2x}} for {{x <= 1}} and {{g(x) = k x - 1}} for {{x > 1}} is differentiable at {{x = 1}}.",
             answer: { type: "number", value: 4 },
             solution:
-              "Continuity at {{x = 1}} gives {{1 + 2 = k - 1}} ⇒ {{k = 4}}. Check gradients: {{g'_-(1) = 2(1) + 2 = 4}} and {{g'_+(1) = k = 4}} — both match!",
+              "Continuity at {{x = 1}} gives {{1 + 2 = k - 1}} ⇒ {{k = 4}}. Check gradients: {{g'_\"−\"(1) = 2(1) + 2 = 4}} and {{g'_\"+\"(1) = k = 4}} — both match!",
           },
         },
         {
@@ -400,11 +335,11 @@ export const guide: TopicGuide = {
         },
       ],
       keyPoints: [
-        "Keep writing {{lim_(h -> 0)}} on EVERY line of a first-principles proof until the exact step you substitute {{h = 0}} — dropping it early costs an IB communication mark!",
+        "Keep writing {{lim_(h -> 0)}} on EVERY line of a first-principles proof until the exact step you substitute {{h = 0}} — dropping it early can cost you the final accuracy (A) mark!",
         "Never apply the quotient rule when using L'Hôpital's rule: differentiate numerator and denominator INDEPENDENTLY ({{f'(x)/g'(x)}}).",
         "Always check and STATE the indeterminate form (`0/0` or `∞/∞`) BEFORE every application of L'Hôpital's rule.",
         "For piecewise differentiability, matching derivatives alone is NOT enough — two parallel lines with a vertical jump have equal slopes yet fail continuity!",
-        "To handle {{0 * ∞}} limits like {{lim_(x -> 0^+) x^2 ln x}}, push the polynomial to the denominator as {{(ln x)/x^(-2)}} (leaving {{ln x}} on top so differentiating it simplifies to {{1/x}}!).",
+        "To handle {{0 * ∞}} limits like {{lim_(x -> 0^+) x^2 ln x}}, push the polynomial to the denominator as {{(ln x)/x^(-2)}} (leaving {{ln x}} on top so differentiating it simplifies to {{1/x}}).",
       ],
       whyItWorks:
         "Why does L'Hôpital's rule work for {{0/0}}? Near {{x = a}}, linear tangent approximations say {{f(x) ≈ f(a) + f'(a)(x - a)}} and {{g(x) ≈ g(a) + g'(a)(x - a)}}. Since {{f(a) = g(a) = 0}}, the constant terms vanish and the ratio {{f(x)/g(x)}} collapses to {{(f'(a)(x - a))/(g'(a)(x - a)) = f'(a)/g'(a)}} — the ratio of the two speeds leaving zero!",
@@ -445,45 +380,12 @@ export const guide: TopicGuide = {
         "3. Differentiate implicitly with respect to {{t}} using the chain rule.\n" +
         "4. **Only AFTER differentiating**, substitute the snapshot numbers to solve for the unknown rate.\n\n" +
         "### Extended HL Derivatives\n" +
-        "- **Reciprocal & tangent trig (radians):** {{d/dx(tan x) = sec^2 x}}, {{d/dx(sec x) = sec x tan x}}, {{d/dx(csc x) = -csc x cot x}}, {{d/dx(cot x) = -csc^2 x}}.\n" +
+        "- **Reciprocal & tangent trig (radians):** {{d/dx(tan x) = sec^2 x}}, {{d/dx(sec x) = sec x tan x}}, {{d/dx(csc x) = -csc x cot x}}, {{d/dx(cot x) = -csc^2 x}} (IB papers and the booklet write **cosec** for csc).\n" +
         "- **General base exponentials & logs ({{a > 0, a != 1}}):** {{d/dx(a^x) = a^x ln a}} and {{d/dx(log_a x) = 1/(x ln a)}}.\n" +
         "- **Inverse trig functions:** {{d/dx(arcsin x) = 1/sqrt(1 - x^2)}}, {{d/dx(arccos x) = -1/sqrt(1 - x^2)}}, and {{d/dx(arctan x) = 1/(1 + x^2)}}.\n" +
         "Remember the chain rule whenever the argument is a function {{u(x)}}, e.g. {{d/dx(arctan(kx)) = k/(1 + k^2 x^2)}}.",
       diagram:
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" role="img" aria-label="Two related rates diagrams: an inverted conical water tank using similar triangles and a sliding ladder forming a right triangle against a wall">' +
-        '<rect width="560" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
-        '<rect x="16" y="16" width="256" height="218" rx="10" fill="#ffffff" stroke="#e2e8f0"/>' +
-        '<text x="144" y="36" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#0891b2">Conical Tank (Similar Triangles)</text>' +
-        '<polygon points="84,126 204,126 144,202" fill="#bae6fd" opacity="0.75"/>' +
-        '<ellipse cx="144" cy="126" rx="60" ry="11" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5"/>' +
-        '<line x1="62" y1="68" x2="144" y2="202" stroke="#1e293b" stroke-width="2.2"/>' +
-        '<line x1="226" y1="68" x2="144" y2="202" stroke="#1e293b" stroke-width="2.2"/>' +
-        '<ellipse cx="144" cy="68" rx="82" ry="14" fill="none" stroke="#1e293b" stroke-width="2"/>' +
-        '<line x1="144" y1="68" x2="144" y2="202" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>' +
-        '<line x1="144" y1="68" x2="226" y2="68" stroke="#4f46e5" stroke-width="1.8"/>' +
-        '<line x1="144" y1="126" x2="204" y2="126" stroke="#0284c7" stroke-width="2"/>' +
-        '<text x="184" y="62" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#4f46e5">R</text>' +
-        '<text x="174" y="121" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0284c7">r(t)</text>' +
-        '<text x="131" y="168" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0284c7">h(t)</text>' +
-        '<text x="52" y="138" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#4f46e5">H</text>' +
-        '<text x="144" y="222" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">r / h = R / H  ⇒  V = (π/3) r² h</text>' +
-        '<rect x="288" y="16" width="256" height="218" rx="10" fill="#ffffff" stroke="#e2e8f0"/>' +
-        '<text x="416" y="36" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#4f46e5">Sliding Ladder (Pythagoras &amp; Angle)</text>' +
-        '<line x1="336" y1="54" x2="336" y2="194" stroke="#334155" stroke-width="3"/>' +
-        '<line x1="336" y1="194" x2="520" y2="194" stroke="#334155" stroke-width="3"/>' +
-        '<rect x="336" y="182" width="12" height="12" fill="none" stroke="#64748b" stroke-width="1.4"/>' +
-        '<line x1="336" y1="78" x2="486" y2="194" stroke="#e11d48" stroke-width="3.2"/>' +
-        '<circle cx="336" cy="78" r="4" fill="#e11d48"/>' +
-        '<circle cx="486" cy="194" r="4" fill="#e11d48"/>' +
-        '<path d="M 454 194 A 32 32 0 0 1 462 175" fill="none" stroke="#4f46e5" stroke-width="1.8"/>' +
-        '<text x="444" y="185" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#4f46e5">θ(t)</text>' +
-        '<text x="424" y="128" font-family="sans-serif" font-size="12" font-weight="700" fill="#e11d48">L (const)</text>' +
-        '<text x="326" y="138" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#334155">y(t)</text>' +
-        '<text x="410" y="210" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#334155">x(t)</text>' +
-        '<text x="348" y="96" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">dy/dt &lt; 0 ↓</text>' +
-        '<text x="488" y="184" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#16a34a">dx/dt &gt; 0 →</text>' +
-        '<text x="416" y="226" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">x² + y² = L²  ⇒  x(dx/dt) + y(dy/dt) = 0</text>' +
-        '</svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" role="img" aria-label="Two related rates diagrams: an inverted conical water tank using similar triangles and a sliding ladder forming a right triangle against a wall"><rect width="560" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="16" y="16" width="256" height="218" rx="10" fill="#ffffff" stroke="#e2e8f0"/><text x="144" y="34" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#0891b2">Conical Tank (Similar Triangles)</text><polygon points="97.5,126 190.5,126 144,202" fill="#bae6fd" opacity="0.75"/><ellipse cx="144" cy="126" rx="46.5" ry="9.6" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5"/><line x1="62" y1="68" x2="144" y2="202" stroke="#1e293b" stroke-width="2.2"/><line x1="226" y1="68" x2="144" y2="202" stroke="#1e293b" stroke-width="2.2"/><ellipse cx="144" cy="68" rx="82" ry="17" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="144" y1="68" x2="144" y2="202" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="144" y1="68" x2="226" y2="68" stroke="#4f46e5" stroke-width="1.8"/><line x1="144" y1="126" x2="190.5" y2="126" stroke="#0284c7" stroke-width="2"/><text x="184" y="65" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#4f46e5">R</text><text x="168" y="112" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">r(t)</text><line x1="46" y1="68" x2="46" y2="202" stroke="#4f46e5" stroke-width="1.4"/><line x1="42" y1="68" x2="50" y2="68" stroke="#4f46e5" stroke-width="1.4"/><line x1="42" y1="202" x2="50" y2="202" stroke="#4f46e5" stroke-width="1.4"/><text x="38" y="139" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#4f46e5">H</text><line x1="238" y1="126" x2="238" y2="202" stroke="#0369a1" stroke-width="1.4"/><line x1="234" y1="126" x2="242" y2="126" stroke="#0369a1" stroke-width="1.4"/><line x1="234" y1="202" x2="242" y2="202" stroke="#0369a1" stroke-width="1.4"/><text x="245" y="168" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">h(t)</text><line x1="196" y1="126" x2="232" y2="126" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3"/><line x1="150" y1="202" x2="232" y2="202" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3"/><line x1="52" y1="202" x2="138" y2="202" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 3"/><text x="144" y="222" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">r / h = R / H  ⇒  V = (π/3) r² h</text><rect x="288" y="16" width="256" height="218" rx="10" fill="#ffffff" stroke="#e2e8f0"/><text x="416" y="34" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#4f46e5">Sliding Ladder (Pythagoras &amp; Angle)</text><line x1="336" y1="54" x2="336" y2="194" stroke="#334155" stroke-width="3"/><line x1="336" y1="194" x2="520" y2="194" stroke="#334155" stroke-width="3"/><rect x="336" y="182" width="12" height="12" fill="none" stroke="#64748b" stroke-width="1.4"/><line x1="336" y1="78" x2="486" y2="194" stroke="#e11d48" stroke-width="3.2"/><circle cx="336" cy="78" r="4" fill="#e11d48"/><circle cx="486" cy="194" r="4" fill="#e11d48"/><path d="M 454 194 A 32 32 0 0 1 460.7 174.4" fill="none" stroke="#4f46e5" stroke-width="1.8"/><text x="449" y="188" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#4f46e5">θ(t)</text><text x="424" y="128" font-family="sans-serif" font-size="12" font-weight="700" fill="#e11d48">L (const)</text><text x="326" y="140" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#334155">y(t)</text><text x="404" y="209" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#334155">x(t)</text><text x="346" y="72" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">dy/dt &lt; 0 ↓</text><text x="500" y="209" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#15803d">dx/dt &gt; 0 →</text><text x="416" y="226" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">x² + y² = L²  ⇒  x(dx/dt) + y(dy/dt) = 0</text></svg>',
       diagramCaption:
         "Two classic HL related-rates templates: eliminate r via similar triangles before differentiating cone volume, and keep L constant while differentiating x² + y² = L² with respect to t.",
       workedExamples: [
@@ -541,7 +443,7 @@ export const guide: TopicGuide = {
         "In implicit differentiation, EVERY term containing {{y}} spawns a {{dy/dx}} factor — and remember that the derivative of a constant on the RHS is {{0}}, NOT the constant itself!",
         "In related rates, NEVER plug in the instantaneous values ({{h = 4}}, {{x = 3}}, etc.) before differentiating — doing so turns variables into constants whose derivatives vanish!",
         "Pay ruthless attention to signs in related rates: 'leaking', 'shrinking', or 'sliding down' means the rate is NEGATIVE.",
-        "Watch the negative signs on co-functions: {{cos, cot, csc, arccos}} ALL have negative derivatives.",
+        "Watch the minus signs on co-functions: the derivative formulas of {{cos, cot, csc, arccos}} ALL carry a minus sign.",
         "Rewrite {{a^x = e^(x ln a)}} and {{log_a x = (ln x)/(ln a)}} if you ever forget the general-base derivative rules during Paper 1.",
       ],
       whyItWorks:
@@ -595,7 +497,7 @@ export const guide: TopicGuide = {
       },
       {
         front: "What must you always include after solving {{dQ/dx = 0}} in an IB optimization question?",
-        back: "An explicit justification that the stationary point yields the required maximum or minimum (via {{d^2 Q/dx^2}}, a sign chart of {{dQ/dx}}, and closed-domain endpoint checks).",
+        back: "An explicit justification that the stationary point yields the required maximum or minimum (via {{(d^2 Q)/(dx^2)}}, a sign chart of {{dQ/dx}}, and closed-domain endpoint checks).",
         level: "SL",
       },
       {
@@ -605,7 +507,7 @@ export const guide: TopicGuide = {
       },
       {
         front: "[HL] What two conditions make a piecewise function differentiable at a join {{x = a}}?",
-        back: "(1) Continuity: {{lim_(x -> a^-) f(x) = lim_(x -> a^+) f(x) = f(a)}}; AND (2) Matching gradients: {{f'_-(a) = f'_+(a)}}.",
+        back: "(1) Continuity: {{lim_(x -> a^-) f(x) = lim_(x -> a^+) f(x) = f(a)}}; AND (2) Matching gradients: {{f'_\"−\"(a) = f'_\"+\"(a)}}.",
         level: "HL",
       },
       {
@@ -664,7 +566,7 @@ export const guide: TopicGuide = {
       },
       {
         wrong: "Negative acceleration {{a(t) < 0}} always means the particle is slowing down.",
-        right: "Only if {{v(t) > 0}}! If {{v(t) < 0}} and {{a(t) < 0}}, both point in the negative direction, so the particle's speed {{|v|}} is INCREASING.",
+        right: "Only if {{v(t) > 0}}. If {{v(t) < 0}} and {{a(t) < 0}}, both point in the negative direction, so the particle's speed {{|v|}} is INCREASING.",
         level: "SL",
       },
       {
@@ -684,7 +586,7 @@ export const guide: TopicGuide = {
       },
       {
         wrong: "[HL] Differentiating {{x^2 + y^2 = 25}} implicitly gives {{2x + 2y (dy/dx) = 25}}.",
-        right: "The derivative of the constant {{25}} is {{0}}! Writing {{25}} on the right-hand side ruins the gradient completely.",
+        right: "The derivative of the constant {{25}} is {{0}}. Writing {{25}} on the right-hand side ruins the gradient completely.",
         level: "HL",
       },
     ],
@@ -692,9 +594,9 @@ export const guide: TopicGuide = {
       "Leaving the TI-Nspire CX in DEGREE mode on Paper 2 when finding turning points or gradients of trig functions — all calculus requires RAD mode!",
       "Reversing the quotient rule numerator to {{(u v' - u' v)/v^2}}, flipping the sign of the entire derivative.",
       "Reading a given graph of {{f'(x)}} as if it were {{f(x)}} — mistaking turning points of {{f'}} for turning points of {{f}} instead of points of inflection.",
-      "Dropping the justification step in an optimization question (e.g. failing to check {{d^2 V/dx^2 < 0}} or endpoints), forfeiting the final reasoning mark (R1).",
+      "Dropping the justification step in an optimization question (e.g. failing to check {{(d^2 V)/(dx^2) < 0}} or endpoints), forfeiting the final reasoning mark (R1).",
       "Forgetting the chain rule factor on {{d/dx(ln(3x - 1)) = 3/(3x - 1)}} or {{d/dx(sin(2x)) = 2 cos(2x)}}.",
-      "[HL] Using L'Hôpital's rule inside a 'from first principles' question — that is circular logic and earns zero marks.",
+      "[HL] Using L'Hôpital's rule to answer 'differentiate from first principles': it needs the derivative you are trying to find, so the argument is circular and loses marks (unless the question itself tells you to use it).",
       "[HL] Substituting numerical values (like {{h = 4}}) into a related-rates formula BEFORE differentiating with respect to {{t}}, making every derivative collapse to zero.",
       "[HL] Writing {{d/dx(arctan(3x)) = 1/(1 + 3x^2)}} instead of {{3/(1 + 9x^2)}} — forgetting BOTH the chain factor {{3}} AND squaring the coefficient {{3^2 = 9}}.",
     ],
@@ -714,7 +616,7 @@ export const guide: TopicGuide = {
       {
         topic: "Negative Co-Function Derivatives",
         device: "Every 'Co-' gets a Minus!",
-        explanation: "{{cos x}}, {{cot x}}, {{csc x}}, and {{arccos x}} all start with 'c' and ALL produce negative derivatives — while {{sin, tan, sec, arcsin, arctan}} are positive.",
+        explanation: "The derivative formulas of the 'co-' functions {{cos x}}, {{cot x}}, {{csc x}} and {{arccos x}} all carry a minus sign; those of {{sin, tan, sec, arcsin, arctan}} do not.",
         level: "HL",
       },
       {
@@ -733,7 +635,7 @@ export const guide: TopicGuide = {
       {
         title: "Sustainable Packaging Optimization",
         emoji: "📦",
-        detail: "Beverage manufacturers minimise aluminium sheet area {{A(r) = 2 pi r^2 + 2V/r}} for a fixed 330 mL volume — saving thousands of tonnes of metal globally every year using {{dA/dr = 0}}.",
+        detail: "For a fixed volume {{V}}, a closed can's surface area {{A(r) = 2 pi r^2 + 2V/r}} is smallest when {{dA/dr = 0}}, which gives {{h = 2r}}. Real 330 mL cans are taller and thinner because their ends are thicker than their walls: engineers minimise the metal used, not the area, and tiny savings add up over billions of cans.",
       },
       {
         title: "Epidemic Inflection Points",
@@ -758,7 +660,7 @@ export const guide: TopicGuide = {
         url: "https://www.youtube.com/results?search_query=IB+Maths+AA+chain+product+quotient+rule+differentiation",
       },
       {
-        title: "Curve Sketching: Connecting f, f′, and f″ Visually",
+        title: "The Paradox of the Derivative: What a Gradient at One Point Means",
         channel: "3Blue1Brown / Essence of Calculus",
         url: "https://www.youtube.com/results?search_query=3Blue1Brown+essence+of+calculus+derivative+paradox",
       },
@@ -813,13 +715,13 @@ export const guide: TopicGuide = {
       {
         name: "Tangent & Normal Lines at (x₀, y₀)",
         formula: "{{y - y_0 = m_T (x - x_0)}},  {{m_N = -1/m_T}}",
-        note: "Not in booklet — must memorise! (SL 5.4)",
+        note: "The line equation {{y - y_1 = m(x - x_1)}} is in the Formula Booklet (SL 2.1), but {{m_N = -1/m_T}} is NOT: memorise it! (SL 5.4)",
         level: "SL",
       },
       {
         name: "Kinematics Links",
         formula: "{{v = ds/dt}},  {{a = dv/dt = d^2 s/dt^2}}",
-        note: "Formula Booklet (SL 5.9)",
+        note: "Formula Booklet (SL 5.9) for the acceleration line only; learn {{v = ds/dt}}",
         level: "SL",
       },
       {
@@ -835,7 +737,7 @@ export const guide: TopicGuide = {
         level: "HL",
       },
       {
-        name: "Tangent & Reciprocal Trig Derivatives",
+        name: "Tangent & Reciprocal Trig Derivatives (the IB prints csc as cosec)",
         formula: "{{d/dx(tan x) = sec^2 x}}, {{d/dx(sec x) = sec x tan x}}, {{d/dx(csc x) = -csc x cot x}}, {{d/dx(cot x) = -csc^2 x}}",
         note: "Formula Booklet (AHL 5.15)",
         level: "HL",

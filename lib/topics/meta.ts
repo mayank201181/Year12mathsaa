@@ -274,7 +274,7 @@ export const TOPIC_META: TopicMeta[] = [
     dpYear: 1,
     dpOrder: 8,
     level: "SL",
-    curriculum: "IB Maths AA FA2029 Brief — Topic 5 Differentiation (SL 5.1–5.4, 5.6–5.9 & AHL 5.12–5.14)",
+    curriculum: "IB Maths AA FA2029 Brief — Topic 5 Differentiation (SL 5.1–5.4, 5.6–5.9 & AHL 5.12–5.15)",
     sections: [
       {
         id: "limits-rules-tangents",
@@ -310,7 +310,7 @@ export const TOPIC_META: TopicMeta[] = [
     dpYear: 2,
     dpOrder: 4,
     level: "SL",
-    curriculum: "IB Maths AA FA2029 Brief — Topic 5 Integration, ODEs & Series (SL 5.5, 5.10–5.11 & AHL 5.15–5.17, 5.19; FA2029 cut: Euler's method excluded)",
+    curriculum: "IB Maths AA FA2029 Brief — Topic 5 Integration, ODEs & Series (SL 5.5, 5.9–5.11 & AHL 5.15–5.19; FA2029 cut: Euler's method excluded)",
     sections: [
       {
         id: "integration-areas-kinematics",

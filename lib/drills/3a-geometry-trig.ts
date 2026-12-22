@@ -293,7 +293,8 @@ function gen3dCosineArea(rng: Rng, tier: 1 | 2 | 3): DrillItem {
       };
     }
     // Back-bearing calculation
-    const fwd = rng.int(10, 350);
+    let fwd = rng.int(10, 350);
+    if (fwd === 180) fwd = 181; // the back-bearing would be due North: 000° and 360° are both correct
     const back = fwd < 180 ? fwd + 180 : fwd - 180;
     const fwdStr = String(fwd).padStart(3, "0");
     const backStr = String(back).padStart(3, "0");
@@ -375,7 +376,7 @@ function genRadiansArcsSectors(rng: Rng, tier: 1 | 2 | 3): DrillItem {
       const [n, d] = simplify(deg, 180);
       const { expr, tex } = piExpr(n, d);
       return {
-        prompt: `Convert ${deg}° into exact radians in terms of π (e.g. 2pi/3).`,
+        prompt: `Convert ${deg}° into exact radians in terms of π (e.g. 7pi/9).`,
         answer: { type: "expression", expr, display: tex },
         hint: "Multiply by {{pi / 180}} and simplify the fraction.",
         solution: [`{{${deg}° * (pi / 180°) = ${expr}}} radians.`],
@@ -724,7 +725,7 @@ function genSinusoidalFeatures(rng: Rng, tier: 1 | 2 | 3): DrillItem {
     // Horizontal shift c from f(x) = a sin(bx - k*pi/m) + d (always positive rightward shift)
     const b = rng.pick([2, 3, 4] as const);
     const m = rng.pick([2, 3, 4, 6] as const);
-    const k = rng.pick([1, 2, 3, 5] as const);
+    const k = rng.pick<number>(m === 2 ? [1, 2, 3] : [1, 2, 3, 5]); // keeps the shift below one period, so c is unique
     const inside = piExpr(k, m);
     const shift = piExpr(k, b * m);
     const a = rng.int(2, 7);
@@ -733,7 +734,7 @@ function genSinusoidalFeatures(rng: Rng, tier: 1 | 2 | 3): DrillItem {
       answer: piSpec(k, b * m),
       traps:
         b > 1
-          ? [{ spec: piSpec(k, m), feedback: `Factor out b = ${b} first: ${b}x − ${inside.expr} = ${b}(x − ${shift.expr})!` }]
+          ? [{ spec: piSpec(k, m), feedback: `Factor out b = ${b} first: {{${b}x - ${inside.expr} = ${b}(x - ${shift.expr})}}!` }]
           : undefined,
       hint: `Factor out ${b}: {{${b}x - ${inside.expr} = ${b}(x - c)}}.`,
       solution: [

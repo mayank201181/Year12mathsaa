@@ -40,9 +40,9 @@ const SVG_INVERSE_REFLECTION = `<svg viewBox="0 0 460 280" xmlns="http://www.w3.
   <circle cx="240" cy="81.5" r="4.5" fill="#4338ca" />
   <circle cx="268.5" cy="110" r="4.5" fill="#0d9488" />
   <text x="190" y="75" font-size="11" font-weight="700" fill="#4338ca">(a, b)</text>
-  <text x="275" y="114" font-size="11" font-weight="700" fill="#0d9488">(b, a)</text>
+  <text x="271" y="130" font-size="11" font-weight="700" fill="#0d9488">(b, a)</text>
   <!-- Labels -->
-  <text x="262" y="54" font-size="12" font-weight="800" fill="#4338ca">y = f(x)</text>
+  <text x="246" y="44" font-size="12" font-weight="800" text-anchor="end" fill="#4338ca">y = f(x)</text>
   <text x="318" y="96" font-size="12" font-weight="800" fill="#0d9488">y = f⁻¹(x)</text>
   <!-- Legend box -->
   <rect x="292" y="150" width="152" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
@@ -61,16 +61,16 @@ const SVG_QUADRATIC_RATIONAL = `<svg viewBox="0 0 500 245" xmlns="http://www.w3.
   <text x="120" y="230" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748b">x = −b/(2a)</text>
   <!-- Delta < 0 (no real roots, floating above x-axis) -->
   <path d="M 55 48 Q 120 175 185 48" fill="none" stroke="#c2410c" stroke-width="2.2" />
-  <text x="190" y="64" font-size="10.5" font-weight="700" fill="#c2410c">Δ &lt; 0</text>
+  <text x="190" y="47" font-size="10.5" font-weight="700" fill="#c2410c">Δ &lt; 0</text>
   <!-- Delta = 0 (tangent to x-axis) -->
   <path d="M 48 64 Q 120 236 192 64" fill="none" stroke="#0d9488" stroke-width="2.2" />
   <circle cx="120" cy="150" r="3.8" fill="#0d9488" />
-  <text x="192" y="95" font-size="10.5" font-weight="700" fill="#0d9488">Δ = 0</text>
+  <text x="198" y="67" font-size="10.5" font-weight="700" fill="#0d9488">Δ = 0</text>
   <!-- Delta > 0 (two distinct real roots) -->
   <path d="M 42 82 Q 120 295 198 82" fill="none" stroke="#4338ca" stroke-width="2.4" />
-  <circle cx="80" cy="150" r="3.8" fill="#4338ca" />
-  <circle cx="160" cy="150" r="3.8" fill="#4338ca" />
-  <text x="194" y="128" font-size="10.5" font-weight="700" fill="#4338ca">Δ &gt; 0</text>
+  <circle cx="73.1" cy="150" r="3.8" fill="#4338ca" />
+  <circle cx="166.9" cy="150" r="3.8" fill="#4338ca" />
+  <text x="204" y="87" font-size="10.5" font-weight="700" fill="#4338ca">Δ &gt; 0</text>
 
   <!-- Divider -->
   <line x1="250" y1="16" x2="250" y2="230" stroke="#e2e8f0" stroke-width="1.5" />
@@ -85,12 +85,12 @@ const SVG_QUADRATIC_RATIONAL = `<svg viewBox="0 0 500 245" xmlns="http://www.w3.
   <!-- VA x = 385, HA y = 110 -->
   <line x1="385" y1="38" x2="385" y2="220" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5,4" />
   <line x1="268" y1="110" x2="482" y2="110" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5,4" />
-  <text x="390" y="54" font-size="10.5" font-weight="700" fill="#c2410c">x = −d/c</text>
+  <text x="390" y="212" font-size="10.5" font-weight="700" fill="#c2410c">x = −d/c</text>
   <text x="272" y="103" font-size="10.5" font-weight="700" fill="#0d9488">y = a/c</text>
   <!-- Upper-right branch: y = 110 - 900/(x-385) -->
-  <path d="M 398 42 Q 406 100 478 105" fill="none" stroke="#4338ca" stroke-width="2.6" />
+  <path d="M 407.1 42 C 412.3 58.3, 419.4 68.9, 430.3 76.9 C 441.2 84.8, 455.7 90, 478 93.9" fill="none" stroke="#4338ca" stroke-width="2.6" />
   <!-- Lower-left branch -->
-  <path d="M 272 116 Q 364 120 373 216" fill="none" stroke="#4338ca" stroke-width="2.6" />
+  <path d="M 272 123.3 C 311.1 127.9, 331.2 134.5, 345 147.5 C 358.9 160.5, 365.9 179.3, 370.8 216" fill="none" stroke="#4338ca" stroke-width="2.6" />
   <text x="375" y="234" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748b">Asymptotes meet at (−d/c, a/c)</text>
 </svg>`;
 
@@ -117,7 +117,7 @@ const SVG_OBLIQUE_ASYMPTOTE = `<svg viewBox="0 0 460 280" xmlns="http://www.w3.o
   <text x="206" y="24" font-size="11" font-weight="700" fill="#334155">y</text>
   <!-- Vertical asymptote x = 1 -> x_px = 232 -->
   <line x1="232" y1="18" x2="232" y2="262" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="6,4" />
-  <text x="237" y="34" font-size="11" font-weight="700" fill="#c2410c">VA: x = 1</text>
+  <text x="237" y="256" font-size="11" font-weight="700" fill="#c2410c">VA: x = 1</text>
   <!-- Oblique asymptote y = x - 1: (-2.5, -3.5) -> (120, 257) to (4.8, 3.8) -> (353.6, 23.4) -->
   <line x1="120" y1="257" x2="354" y2="23" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="6,4" />
   <text x="348" y="42" font-size="11" font-weight="700" fill="#0d9488">Oblique: y = x − 1</text>
@@ -128,9 +128,9 @@ const SVG_OBLIQUE_ASYMPTOTE = `<svg viewBox="0 0 460 280" xmlns="http://www.w3.o
   <path d="M 122 258 C 158 228, 184 209, 200 209 C 212 209, 220 226, 222 260" fill="none" stroke="#4338ca" stroke-width="2.7" />
   <!-- Extrema dots -->
   <circle cx="264" cy="81" r="4.5" fill="#4338ca" />
-  <text x="271" y="96" font-size="10.5" font-weight="700" fill="#4338ca">local min (2, 2)</text>
+  <text x="292" y="103" font-size="10.5" font-weight="700" fill="#4338ca">local min (2, 2)</text>
   <circle cx="200" cy="209" r="4.5" fill="#4338ca" />
-  <text x="112" y="203" font-size="10.5" font-weight="700" fill="#4338ca">local max (0, −2)</text>
+  <text x="170" y="200" font-size="10.5" font-weight="700" text-anchor="end" fill="#4338ca">local max (0, −2)</text>
   <!-- Range gap label -->
   <text x="315" y="135" font-size="10.5" font-weight="700" fill="#a16207">No curve here:</text>
   <text x="315" y="160" font-size="10.5" font-weight="700" fill="#a16207">−2 &lt; y &lt; 2</text>
@@ -145,7 +145,7 @@ const SVG_MODULUS_RECIPROCAL = `<svg viewBox="0 0 520 230" xmlns="http://www.w3.
   <!-- Original dashed f(x) below axis -->
   <path d="M 57 130 Q 93 202 129 130" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3" />
   <!-- |f(x)| solid -->
-  <path d="M 38 48 Q 48 96 57 130 Q 93 58 129 130 Q 138 96 148 48" fill="none" stroke="#4338ca" stroke-width="2.5" />
+  <path d="M 27.8 48 Q 42.4 100.8 57 130 Q 93 58 129 130 Q 143.6 100.8 158.2 48" fill="none" stroke="#4338ca" stroke-width="2.5" />
   <circle cx="57" cy="130" r="3" fill="#c2410c" />
   <circle cx="129" cy="130" r="3" fill="#c2410c" />
   <text x="86" y="218" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">Reflect y &lt; 0 above x-axis</text>
@@ -157,10 +157,10 @@ const SVG_MODULUS_RECIPROCAL = `<svg viewBox="0 0 520 230" xmlns="http://www.w3.
   <line x1="186" y1="130" x2="334" y2="130" stroke="#334155" stroke-width="1.3" />
   <line x1="260" y1="205" x2="260" y2="34" stroke="#334155" stroke-width="1.3" />
   <!-- Discarded original x < 0 dashed -->
-  <path d="M 224 48 Q 242 122 260 157" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+  <path d="M 213.2 49.4 Q 236.6 133.6 260 157" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
   <!-- Right branch kept + mirrored left -->
-  <path d="M 260 157 Q 280 176 314 130 Q 324 112 332 82" fill="none" stroke="#0d9488" stroke-width="2.5" />
-  <path d="M 260 157 Q 240 176 206 130 Q 196 112 188 82" fill="none" stroke="#0d9488" stroke-width="2.5" />
+  <path d="M 260 157 Q 296 193 332 85" fill="none" stroke="#0d9488" stroke-width="2.5" />
+  <path d="M 260 157 Q 224 193 188 85" fill="none" stroke="#0d9488" stroke-width="2.5" />
   <circle cx="260" cy="157" r="3" fill="#c2410c" />
   <text x="260" y="218" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">Keep x ≥ 0, mirror in y-axis</text>
 
@@ -174,11 +174,11 @@ const SVG_MODULUS_RECIPROCAL = `<svg viewBox="0 0 520 230" xmlns="http://www.w3.
   <line x1="402" y1="36" x2="402" y2="202" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4,3" />
   <line x1="474" y1="36" x2="474" y2="202" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4,3" />
   <!-- Left positive branch -->
-  <path d="M 362 125 Q 393 122 397 42" fill="none" stroke="#7c3aed" stroke-width="2.5" />
+  <path d="M 362 127.4 C 380.6 125.8, 385.4 123.3, 389.7 118.7 C 394 114.2, 396 107.8, 397.4 96.6 C 398.9 85.4, 399.7 69.6, 400.2 42" fill="none" stroke="#7c3aed" stroke-width="2.5" />
   <!-- Middle negative arch peaking at (438, 139) -->
-  <path d="M 407 200 C 412 152, 424 139, 438 139 C 452 139, 464 152, 469 200" fill="none" stroke="#7c3aed" stroke-width="2.5" />
+  <path d="M 404.4 200 C 405.7 163.3, 407.9 153.6, 413.3 147 C 418.6 140.5, 427.9 139, 438 139 C 448.1 139, 457.4 140.5, 462.7 147 C 468.1 153.6, 470.3 163.3, 471.6 200" fill="none" stroke="#7c3aed" stroke-width="2.5" />
   <!-- Right positive branch -->
-  <path d="M 479 42 Q 483 122 508 126" fill="none" stroke="#7c3aed" stroke-width="2.5" />
+  <path d="M 475.8 42 C 476.3 68.5, 477.1 84.1, 478.4 95.2 C 479.7 106.4, 481.6 113, 485.3 117.6 C 489.1 122.3, 493.7 125, 508 126.8" fill="none" stroke="#7c3aed" stroke-width="2.5" />
   <circle cx="438" cy="139" r="3" fill="#7c3aed" />
   <text x="434" y="218" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">Zeros → VAs; min ↔ max</text>
 </svg>`;
@@ -192,7 +192,7 @@ export const guide: TopicGuide = {
   summary:
     "Master straight lines, composites, inverses, graph transformations, quadratics, exponentials/logs, and rational asymptotes — plus HL polynomials, Vieta's root theorems, oblique asymptotes, parity, and modulus/reciprocal transformations.",
   intro:
-    "Functions are the backbone of IB Diploma Mathematics: Analysis & Approaches (aligned to the provisional FA2029 subject brief). Every graph is an algebraic story told geometrically — a root is an x-intercept, a repeated root is a tangent, an excluded denominator value is a vertical asymptote, and an inverse is a mirror reflection in {{y = x}}. Build fluency both analytically (Paper 1) and on your TI-Nspire CX GDC (Paper 2), then push into HL polynomial structure, oblique asymptotes, and non-linear graph transformations.",
+    "Functions are the backbone of IB Diploma Mathematics: Analysis & Approaches (aligned to the provisional FA2029 subject brief). Every graph is an algebraic story told geometrically — a root is an x-intercept, a repeated root is a tangent, an excluded denominator value is usually a vertical asymptote, and an inverse is a mirror reflection in {{y = x}}. Build fluency both analytically (Paper 1) and on your TI-Nspire CX GDC (Paper 2), then push into HL polynomial structure, oblique asymptotes, and non-linear graph transformations.",
   guide: [
     // =========================================================================
     // SECTION 1: SL — Functions, Domain/Range, Composites, Inverses & Transforms
@@ -229,12 +229,12 @@ Vertical transformations act *outside* {{f}} in the **natural algebraic order** 
 
 | Algebraic Change | Geometric Effect on {{y = f(x)}} | Coordinate Map |
 | --- | --- | --- |
-| {{f(x) + d}} | Vertical translation by vector {{(0, d)}} | {{(x, y) -> (x, y + d)}} |
+| {{f(x) + d}} | Vertical translation by vector {{col(0, d)}} | {{(x, y) -> (x, y + d)}} |
 | {{f(x - h)}} | Horizontal translation right by {{h}} | {{(x, y) -> (x + h, y)}} |
 | {{a f(x)}} | Vertical stretch scale factor {{|a|}} (reflect in x-axis if {{a < 0}}) | {{(x, y) -> (x, ay)}} |
 | {{f(bx)}} | Horizontal stretch scale factor {{1/|b|}} (reflect in y-axis if {{b < 0}}) | {{(x, y) -> (x/b, y)}} |
 
-When combining horizontal stretch and shift in {{f(bx + c)}}, rewrite as {{f(b(x + c/b))}}: **stretch by {{1/b}} first, then translate by {{-c/b}}** — or equivalently **translate by {{-c}} first, then stretch by {{1/b}}**.`,
+(The current IB guide lists {{y = f(ax + b)}}, a stretch and a shift together inside the bracket, as HL: AHL 2.16.) When combining horizontal stretch and shift in {{f(bx + c)}}, rewrite as {{f(b(x + c/b))}}: **stretch by {{1/b}} first, then translate by {{-c/b}}** — or equivalently **translate by {{-c}} first, then stretch by {{1/b}}**.`,
       diagram: SVG_INVERSE_REFLECTION,
       diagramCaption:
         "Reflecting y = f(x) in y = x swaps every (a, b) with (b, a), exchanging domain and range.",
@@ -267,7 +267,7 @@ When combining horizontal stretch and shift in {{f(bx + c)}}, rewrite as {{f(b(x
             "Vertical order: vertical stretch of scale factor {{3}} parallel to the y-axis, followed by translation {{1}} unit up.",
             "Track {{(4, -2)}} directly using the mapping {{2x' - 6 = 4 => x' = 5}}, and {{y' = 3(-2) + 1 = -5}}.",
           ],
-          answer: "Stretch horizontally by {{1/2}}, shift right {{3}}, stretch vertically by {{3}}, shift up {{1}}; image is {{(5, -5)}}.",
+          answer: "Horizontal stretch with scale factor {{1/2}}, translation {{3}} units right, vertical stretch with scale factor {{3}}, translation {{1}} unit up; image is {{(5, -5)}}.",
           yourTurn: {
             question:
               "The point {{(6, 4)}} lies on {{y = f(x)}}. Find the coordinates of the corresponding point on {{y = 2f(3x - 3) - 5}} as an ordered pair (e.g. `1, 2`).",
@@ -278,7 +278,7 @@ When combining horizontal stretch and shift in {{f(bx + c)}}, rewrite as {{f(b(x
       ],
       keyPoints: [
         "Every inverse function satisfies {{f(f^(-1)(x)) = x}} and requires {{f}} to be one-to-one (horizontal line test).",
-        "Never assume {{f(x) = f^(-1)(x)}} can only intersect on {{y = x}} for decreasing functions — though any point on {{y = x}} is always a shared intersection.",
+        "For a decreasing function, never assume that {{y = f(x)}} and {{y = f^(-1)(x)}} meet only on {{y = x}}. A point where {{y = f(x)}} crosses {{y = x}} is always shared, but there can be others.",
         "Horizontal operations inside {{f(bx + c)}} act in reverse: solve {{bx' + c = x}} to find {{x' = (x - c)/b}} reliably every time.",
         "To evaluate {{f^(-1)(k)}} numerically, you do NOT need the formula for {{f^(-1)}} — simply solve {{f(x) = k}}!",
       ],
@@ -310,7 +310,7 @@ When combining horizontal stretch and shift in {{f(bx + c)}}, rewrite as {{f(b(x
 Every quadratic {{f(x) = ax^2 + bx + c}} ({{a != 0}}) has three complementary algebraic faces:
 - **Standard form** {{ax^2 + bx + c}}: immediately reveals the **y-intercept** {{(0, c)}} and axis of symmetry {{x = -b/(2a)}}.
 - **Vertex (completed-square) form** {{a(x - h)^2 + k}}: immediately reveals the **vertex** {{(h, k)}} and exact **range** ({{y >= k}} if {{a > 0}}, {{y <= k}} if {{a < 0}}).
-- **Factorised form** {{a(x - p)(x - q)}}: immediately reveals the **x-intercepts** {{p, q}} and axis of symmetry {{x = (p + q)/2}}.
+- **Factorised form** {{a(x - p)(x - q)}} (only when there are real roots {{p, q}}): immediately reveals the **x-intercepts** {{p, q}} and axis of symmetry {{x = (p + q)/2}}.
 
 The **discriminant** {{Δ = b^2 - 4ac}} inside the quadratic formula {{x = (-b +- sqrt(b^2 - 4ac))/(2a)}} classifies the roots:
 - {{Δ > 0}}: **two distinct real roots** (graph crosses the x-axis twice).
@@ -381,11 +381,11 @@ For {{a > 0, a != 1}}, {{f(x) = a^x}} and {{g(x) = log_a x}} are **inverses of e
         "Remember: {{e^x}} has a **horizontal** asymptote {{y = 0}}, while its inverse {{ln x}} has a **vertical** asymptote {{x = 0}}.",
       ],
       whyItWorks:
-        "Completing the square turns {{ax^2 + bx + c}} into {{a(x + b/(2a))^2 - (b^2 - 4ac)/(4a)}}. Because a square is always non-negative, the minimum (or maximum) occurs at {{x = -b/(2a)}} and has height {{-Δ/(4a)}} — which simultaneously explains the axis of symmetry, the quadratic formula, and why the sign of {{Δ}} determines whether the vertex crosses the x-axis!",
+        "Completing the square turns {{ax^2 + bx + c}} into {{a(x + b/(2a))^2 - (b^2 - 4ac)/(4a)}}. Because a square is always non-negative, the minimum (or maximum) occurs at {{x = -b/(2a)}} and has height {{-Δ/(4a)}} — which simultaneously explains the axis of symmetry, the quadratic formula, and why the sign of {{Δ}} determines whether the parabola meets the x-axis!",
       strategies: [
         "When a parameter {{k}} appears as the leading coefficient of {{kx^2 + bx + c = 0}}, ALWAYS test the degenerate linear case {{k = 0}} separately!",
         "Sketch a quick parabola or sign line before writing the final interval of any quadratic inequality.",
-        "For exponential decay models {{T(t) = T_0 + A e^(-kt)}}, read off the long-term equilibrium immediately as the horizontal asymptote {{T = T_0}}.",
+        "For exponential decay models {{T(t) = c + A e^(-kt)}} with {{k > 0}}, read off the long-term equilibrium immediately as the horizontal asymptote {{T = c}} (the starting value is {{T(0) = c + A}}).",
       ],
       thinkDeeper:
         "Can a rational function {{y = (ax + b)/(cx + d)}} ever cross its own horizontal asymptote? Prove algebraically that it cannot (provided {{ad != bc}}), then ask: what about higher-degree HL rational functions like {{(x + 2)/(x^2 + 1)}}?",
@@ -423,7 +423,7 @@ IB Maths AA HL investigates two families beyond linear rationals:
 
 1. **Linear over Quadratic** {{f(x) = (ax + b)/(cx^2 + dx + e)}}:
    - Degree of numerator < degree of denominator ⇒ **horizontal asymptote** is always {{y = 0}} (note: the curve *can* cross {{y = 0}} at {{x = -b/a}}!).
-   - Vertical asymptotes occur at real zeros of {{cx^2 + dx + e = 0}} (0, 1, or 2 vertical asymptotes depending on the denominator's discriminant!).
+   - Cancel any factor shared with the numerator first (it can leave a hole instead). Then each real zero of the denominator gives a vertical asymptote, so there can be 0, 1, or 2 (with no shared factor, the denominator's discriminant tells you how many).
 
 2. **Quadratic over Linear** {{f(x) = (ax^2 + bx + c)/(dx + e)}} (where {{dx + e}} is not a factor of the numerator):
    - Perform polynomial division to write:
@@ -510,7 +510,7 @@ A function on a symmetric domain (whenever {{x}} is in the domain, so is {{-x}})
 - **Odd function:** {{f(-x) = -f(x)}} for all {{x}} ⇒ **{{180°}} rotational symmetry about the origin** (e.g. {{x^3, sin x, 1/x}}). If {{0}} is in the domain of an odd function, then {{f(0) = 0}}.
 - **Neither:** most functions (e.g. {{e^x}}, {{x^2 + x}}) satisfy neither identity.
 
-A function is **self-inverse** if {{f(x) = f^(-1)(x)}} (equivalently {{f(f(x)) = x}} on its domain), meaning its graph is symmetric across {{y = x}}. For a linear rational {{f(x) = (ax + b)/(cx + d)}} ({{ad != bc}}), it is self-inverse if and only if {{a + d = 0}} (so the vertical and horizontal asymptotes satisfy {{x = -d/c = a/c = y}}!).
+A function is **self-inverse** if {{f(x) = f^(-1)(x)}} (equivalently {{f(f(x)) = x}} on its domain), meaning its graph is symmetric across {{y = x}}. For a linear rational {{f(x) = (ax + b)/(cx + d)}} ({{c != 0}}, {{ad != bc}}), it is self-inverse if and only if {{a + d = 0}} (so the vertical and horizontal asymptotes satisfy {{x = -d/c = a/c = y}}!).
 
 ### Restricted-Domain Inverses
 Many-to-one functions like quadratics or trig functions fail the horizontal line test on {{ℝ}}, so we restrict their domain to a **monotonic (strictly increasing or strictly decreasing)** interval — usually stopping at a turning point. When solving {{y = a(x - h)^2 + k}} for {{x}}, the restricted domain dictates the sign of the square root:
@@ -521,7 +521,7 @@ Given the graph of {{y = f(x)}}, master these four HL sketching recipes:
 
 | Transformation | Geometric Action | Key Invariant / Critical Features |
 | --- | --- | --- |
-| {{y = |f(x)|}} | Keep {{f(x) >= 0}}; reflect {{f(x) < 0}} in x-axis | Zeros become sharp corners; negative minima become positive maxima |
+| {{y = |f(x)|}} | Keep {{f(x) >= 0}}; reflect {{f(x) < 0}} in x-axis | Simple zeros become sharp corners; negative minima become positive maxima |
 | {{y = f(|x|)}} | Erase {{x < 0}}; reflect {{x >= 0}} in y-axis | Always **even**; y-intercept fixed; cusp on y-axis unless {{f'(0) = 0}} |
 | {{y = 1/f(x)}} | Take reciprocal of every y-value | Zeros ↔ VAs; HA {{y = c != 0}} → {{y = 1/c}}; {{f(x) = +-1}} invariant; local max {{(a, b)}} ↔ local min {{(a, 1/b)}} (same sign!) |
 | {{y = [f(x)]^2}} | Square every y-value (always {{>= 0}}) | {{f(x) = 0, 1}} invariant; zeros become tangent minima; values in {{(0, 1)}} shrink, values {{> 1}} grow |
@@ -728,7 +728,7 @@ Given the graph of {{y = f(x)}}, master these four HL sketching recipes:
       },
     ],
     examMistakes: [
-      "Writing 'shift' or 'squish' instead of IB command terminology: always say 'translation by vector {{(h, k)}}' and 'stretch parallel to the x-/y-axis with scale factor ...'.",
+      "Writing 'shift' or 'squish' instead of the proper terms: always say 'translation by vector {{col(h, k)}}' and 'stretch parallel to the x-/y-axis with scale factor ...'.",
       "Forgetting to state the domain of {{f^(-1)}} or choosing the wrong {{+-}} sign when inverting a restricted quadratic.",
       "Writing {{x = -d/c}} as just a number {{-d/c}} when asked for the *equation* of an asymptote — IB mark schemes require the full equation {{x = ...}} or {{y = ...}}!",
       "Sketching a TI-Nspire CX graph onto paper without labelling intercepts, vertex/extrema, and dashed asymptotes with their equations.",
@@ -793,10 +793,10 @@ Given the graph of {{y = f(x)}}, master these four HL sketching recipes:
           "Full-wave rectifiers in electronics apply the exact HL transformation {{y = |f(t)|}} to convert alternating sine waves into non-negative pulsating DC voltage.",
       },
       {
-        title: "Aerodynamic Drag & Fuel-Cost Oblique Asymptotes",
+        title: "Cruising Speed & Running-Cost Oblique Asymptotes",
         emoji: "✈️",
         detail:
-          "Total fuel cost per kilometre often combines a fixed overhead {{k/v}} with aerodynamic drag proportional to {{v}}, producing {{C(v) = av + b + k/v}} — a quadratic-over-linear curve with an oblique asymptote and a unique optimal cruising speed!",
+          "A simple model of the cost per kilometre of a journey spreads an hourly cost (such as crew pay) over the distance, giving {{k/v}}, and adds a running cost taken to rise in a straight line with speed, {{av + b}}. That makes {{C(v) = av + b + k/v}} — a quadratic-over-linear curve with an oblique asymptote and one cheapest speed! (It is only a rough model: real air resistance grows with about {{v^2}}.)",
       },
     ],
     videos: [
@@ -825,73 +825,73 @@ Given the graph of {{y = f(x)}}, master these four HL sketching recipes:
       {
         name: "Straight line equations",
         formula: "{{y = mx + c}}, {{y - y_1 = m(x - x_1)}}, {{m = (y_2 - y_1)/(x_2 - x_1)}}",
-        note: "Parallel: {{m_1 = m_2}}; perpendicular: {{m_1 m_2 = -1}}.",
+        note: "In IB Formula Booklet (SL 2.1). Not in booklet — memorise: parallel {{m_1 = m_2}}; perpendicular {{m_1 m_2 = -1}}.",
         level: "SL",
       },
       {
         name: "Composite & inverse identity",
         formula: "{{(f ∘ g)(x) = f(g(x))}}, {{f(f^(-1)(x)) = f^(-1)(f(x)) = x}}",
-        note: "Graph of {{f^(-1)}} reflects {{f}} in {{y = x}}; domain and range swap.",
+        note: "Not in booklet — memorise (SL 2.5). Graph of {{f^(-1)}} reflects {{f}} in {{y = x}}; domain and range swap.",
         level: "SL",
       },
       {
         name: "General graph transformation",
         formula: "{{y = a f(b(x - h)) + k}}",
-        note: "Horizontal stretch {{1/b}}, translate right {{h}}; vertical stretch {{a}}, translate up {{k}}.",
+        note: "Not in booklet — memorise (SL 2.11). Horizontal stretch {{1/b}}, translate right {{h}}; vertical stretch {{a}}, translate up {{k}}.",
         level: "SL",
       },
       {
         name: "Quadratic axis of symmetry & vertex form",
         formula: "{{x = -b/(2a)}}, {{f(x) = a(x - h)^2 + k}}",
-        note: "Vertex at {{(h, k)}}; maximum if {{a < 0}}, minimum if {{a > 0}}.",
+        note: "Axis of symmetry: in IB Formula Booklet (SL 2.6). Vertex form: not in booklet. Vertex at {{(h, k)}}; maximum if {{a < 0}}, minimum if {{a > 0}}.",
         level: "SL",
       },
       {
         name: "Quadratic formula & discriminant",
         formula: "{{x = (-b +- sqrt(b^2 - 4ac))/(2a)}}, {{Δ = b^2 - 4ac}}",
-        note: "{{Δ > 0}}: 2 real roots; {{Δ = 0}}: 1 repeated root; {{Δ < 0}}: 0 real roots.",
+        note: "In IB Formula Booklet (SL 2.7). Not in booklet — what the sign means: {{Δ > 0}}: 2 real roots; {{Δ = 0}}: 1 repeated root; {{Δ < 0}}: 0 real roots.",
         level: "SL",
       },
       {
         name: "Linear rational asymptotes",
         formula: "{{f(x) = (ax + b)/(cx + d)}} ⇒ VA {{x = -d/c}}, HA {{y = a/c}}",
-        note: "Valid for {{c != 0}} and {{ad != bc}}. Self-inverse iff {{a + d = 0}}.",
+        note: "Not in booklet — memorise (SL 2.8). Valid for {{c != 0}} and {{ad != bc}}. [HL] Self-inverse iff {{a + d = 0}}.",
         level: "SL",
       },
       {
         name: "Exponential–logarithm inverse pair",
         formula: "{{y = a^x <=> x = log_a y}}, {{e^(ln x) = x}}, {{ln(e^x) = x}}",
-        note: "{{a > 0, a != 1}}; {{e^x > 0}} for all {{x ∈ ℝ}}.",
+        note: "In IB Formula Booklet (SL 1.5 and SL 2.9). {{a > 0, a != 1}}; {{e^x > 0}} for all {{x ∈ ℝ}}.",
         level: "SL",
       },
       {
         name: "Polynomial division, Remainder & Factor Theorems",
         formula: "{{P(x) = (ax - b)Q(x) + P(b/a)}}",
-        note: "{{(ax - b)}} is a factor iff {{P(b/a) = 0}}.",
+        note: "Not in booklet — memorise (AHL 2.12). {{(ax - b)}} is a factor iff {{P(b/a) = 0}}.",
         level: "HL",
       },
       {
         name: "Vieta's formulas (degree n)",
         formula: "Sum of roots {{= -a_(n-1)/a_n}}, Product of roots {{= (-1)^n a_0/a_n}}",
-        note: "For cubic {{ax^3 + bx^2 + cx + d = 0}}: {{Σα = -b/a}}, {{Σαβ = c/a}}, {{αβγ = -d/a}}.",
+        note: "In IB Formula Booklet (AHL 2.12). For a cubic {{ax^3 + bx^2 + cx + d = 0}}: {{Σα = -b/a}}, {{αβγ = -d/a}}, and {{Σαβ = c/a}} (this last one is not in the booklet).",
         level: "HL",
       },
       {
         name: "Oblique asymptote of quadratic over linear",
         formula: "{{(ax^2 + bx + c)/(dx + e) = mx + k + R/(dx + e)}} ⇒ OA {{y = mx + k}}",
-        note: "Requires {{R != 0}}; vertical asymptote at {{x = -e/d}}.",
+        note: "Not in booklet (AHL 2.13) — do the division each time. Requires {{R != 0}}; vertical asymptote at {{x = -e/d}}.",
         level: "HL",
       },
       {
         name: "Even, odd & self-inverse conditions",
         formula: "Even: {{f(-x) = f(x)}}; Odd: {{f(-x) = -f(x)}}; Self-inverse: {{f(f(x)) = x}}",
-        note: "Requires symmetric domain for parity; odd functions satisfy {{f(0) = 0}} when defined at {{0}}.",
+        note: "Not in booklet — memorise (AHL 2.14). Requires symmetric domain for parity; odd functions satisfy {{f(0) = 0}} when defined at {{0}}.",
         level: "HL",
       },
       {
         name: "Modulus equivalence rules",
         formula: "{{|A| < B <=> -B < A < B}} ({{B > 0}}); {{|A| < |B| <=> A^2 < B^2}}",
-        note: "Never multiply rational inequalities by an unknown-sign denominator.",
+        note: "Not in booklet — memorise (AHL 2.16). Never multiply rational inequalities by an unknown-sign denominator.",
         level: "HL",
       },
     ],

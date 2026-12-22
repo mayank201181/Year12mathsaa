@@ -287,7 +287,7 @@ export const practice: TopicPractice = {
             "Point M divides the line segment joining A(−1, 3, 2) and B(5, −3, 8) internally in the ratio AM : MB = 1 : 2. Find the exact sum of the coordinates (x + y + z) of M.",
           answer: { type: "number", value: 6 },
           hints: [
-            "Use the section formula {{m_vec = (2a + 1b)/3}} (notice A gets the larger weight 2 because M is closer to A!).",
+            "Use the section formula **OM** = {{(2a + b)/3}} (notice A gets the larger weight 2 because M is closer to A!).",
             "Find M = (1, 1, 4), then sum its three coordinates.",
           ],
           solution: [
@@ -493,7 +493,7 @@ export const practice: TopicPractice = {
             "Compute {{cos θ = |b_1 · b_2| / (|b_1| |b_2|)}}.",
           ],
           modelAnswer:
-            "Direction vectors b1 = (2, 1, −1) and b2 = (1, −1, 2) are not scalar multiples (since 2/1 ≠ 1/(−1)), so the lines are not parallel. Equating x and y gives 1 + 2λ = 2 + μ (so μ = 2λ − 1) and −1 + λ = 3 − μ. Substituting yields −1 + λ = 4 − 2λ, so 3λ = 5, hence λ = 5/3 and μ = 7/3. Testing the z-equation: L1 gives 2 − 5/3 = 1/3 whereas L2 gives 0 + 2(7/3) = 14/3. Since 1/3 ≠ 14/3, the lines do not intersect and are therefore skew. For the acute angle, b1 · b2 = 2 − 1 − 2 = −1 and |b1| = |b2| = sqrt(6), giving exact cos θ = |−1| / 6 = 1/6 as a simplified fraction.",
+            "Direction vectors b1 = (2, 1, −1) and b2 = (1, −1, 2) are not scalar multiples (since 2/1 ≠ 1/(−1)), so the lines are not parallel. Equating x and y gives 1 + 2λ = 2 + μ (so μ = 2λ − 1) and −1 + λ = 3 − μ. Substituting yields −1 + λ = 4 − 2λ, so 3λ = 5, hence λ = 5/3 and μ = 7/3. Testing the z-equation: L1 gives 2 − 5/3 = 1/3 whereas L2 gives 0 + 2(7/3) = 14/3. Since 1/3 ≠ 14/3, the lines do not intersect and are therefore skew. For the acute angle, b1 · b2 = 2 − 1 − 2 = −1 and |b1| = |b2| = √6, giving exact cos θ = |−1| / 6 = 1/6 as a simplified fraction.",
           markScheme: [
             { point: "Shows directions (2, 1, −1) and (1, −1, 2) are not parallel (not scalar multiples)", keywords: ["not scalar multiples", "not parallel", "2/1"] },
             { point: "Sets up and solves x- and y-equations to get λ = 5/3 and μ = 7/3", keywords: ["5/3", "7/3"] },
@@ -514,10 +514,10 @@ export const practice: TopicPractice = {
             "Points A(1, 0, 2), B(3, 1, 1), and C(2, −2, 3) form triangle ABC. (a) Compute **AB** × **AC**. (b) Find the exact area of △ABC. (c) Find the Cartesian equation of the plane containing A, B, and C.",
           hints: [
             "Form **AB** = (2, 1, −1) and **AC** = (1, −2, 1) starting from vertex A.",
-            "Keep the unscaled cross product for area: {{(1/2)|AB × AC|}}, then simplify its sign if desired for the plane normal.",
+            "Keep the unscaled cross product for area: {{(1/2) |AB × AC|}}, then simplify its sign if desired for the plane normal.",
           ],
           modelAnswer:
-            "(a) AB = (2, 1, −1) and AC = (1, −2, 1). Their cross product is AB × AC = (1(1) − (−1)(−2), (−1)(1) − 2(1), 2(−2) − 1(1)) = (−1, −3, −5). (b) The magnitude is |AB × AC| = sqrt(1 + 9 + 25) = sqrt(35), so the exact area of triangle ABC is (1/2)sqrt(35). (c) Using normal n = (1, 3, 5) and point A(1, 0, 2), d = 1(1) + 3(0) + 5(2) = 11. Thus the Cartesian equation is x + 3y + 5z = 11.",
+            "(a) AB = (2, 1, −1) and AC = (1, −2, 1). Their cross product is AB × AC = (1(1) − (−1)(−2), (−1)(1) − 2(1), 2(−2) − 1(1)) = (−1, −3, −5). (b) The magnitude is |AB × AC| = √(1 + 9 + 25) = √35, so the exact area of triangle ABC is (1/2)√35. (c) Using normal n = (1, 3, 5) and point A(1, 0, 2), d = 1(1) + 3(0) + 5(2) = 11. Thus the Cartesian equation is x + 3y + 5z = 11.",
           markScheme: [
             { point: "Finds displacement vectors AB = (2, 1, −1) and AC = (1, −2, 1)", keywords: ["(2, 1, -1)", "(1, -2, 1)"] },
             { point: "Computes cross product AB × AC = (−1, −3, −5)", keywords: ["(-1, -3, -5)"] },
@@ -547,7 +547,7 @@ export const practice: TopicPractice = {
             "Substitute into 2x − y + 2z = 12 to find t = 1 for F, then use t = 2 (or 2F − P) for P'.",
           ],
           modelAnswer:
-            "(a) The line through P perpendicular to Π has direction n = (2, −1, 2), so r = (4 + 2t, 1 − t, −2 + 2t). Substituting into 2x − y + 2z = 12 gives 2(4 + 2t) − (1 − t) + 2(−2 + 2t) = 12, which simplifies to 9t + 3 = 12, so t = 1. Thus F = (6, 0, 0). (b) PF = (2, −1, 2), so the shortest distance is |PF| = sqrt(4 + 1 + 4) = sqrt(9) = 3 units. (c) Using OP' = 2OF − OP (or setting t = 2), the reflection is P' = (8, −1, 2).",
+            "(a) The line through P perpendicular to Π has direction n = (2, −1, 2), so r = (4 + 2t, 1 − t, −2 + 2t). Substituting into 2x − y + 2z = 12 gives 2(4 + 2t) − (1 − t) + 2(−2 + 2t) = 12, which simplifies to 9t + 3 = 12, so t = 1. Thus F = (6, 0, 0). (b) PF = (2, −1, 2), so the shortest distance is |PF| = √(4 + 1 + 4) = √9 = 3 units. (c) Using OP' = 2OF − OP (or setting t = 2), the reflection is P' = (8, −1, 2).",
           markScheme: [
             { point: "Sets up normal line through P: r = (4, 1, −2) + t(2, −1, 2)", keywords: ["4 + 2t", "1 - t", "-2 + 2t"] },
             { point: "Substitutes into plane equation and simplifies to 9t + 3 = 12", keywords: ["9t + 3", "9t = 9"] },
@@ -581,10 +581,10 @@ export const practice: TopicPractice = {
             "The normals are n1 = (1, 1, −2) and n2 = (2, −1, 1). A direction vector for L is n1 × n2 = (1 − 2, −4 − 1, −1 − 2) = (−1, −5, −3), or equivalently b = (1, 5, 3). Setting z = 0 gives x + y = 5 and 2x − y = 4; adding gives 3x = 9, so x = 3 and y = 2, giving anchor point (3, 2, 0). Hence L has vector equation r = (3, 2, 0) + λ(1, 5, 3). Substituting (3 + λ, 2 + 5λ, 3λ) into Π3: (3 + λ) + 2(2 + 5λ) + 3λ = 21 gives 14λ + 7 = 21, so λ = 1. The intersection point is (4, 7, 3). Geometrically, the three planes meet at a single unique point.",
           markScheme: [
             { point: "Computes direction b = n₁ × n₂ = (−1, −5, −3) or (1, 5, 3)", keywords: ["(1, 5, 3)", "(-1, -5, -3)"] },
-            { point: "Sets one coordinate (e.g. z = 0) and solves 2×2 system for a common point (3, 2, 0)", keywords: ["(3, 2, 0)", "3x = 9"] },
-            { point: "States valid vector equation r = (3, 2, 0) + λ(1, 5, 3)", keywords: ["r = (3, 2, 0)", "+ λ(1, 5, 3)"] },
+            { point: "Sets one coordinate (e.g. z = 0) and solves the 2×2 system for a point on both planes, e.g. (3, 2, 0)", keywords: ["(3, 2, 0)", "3x = 9"] },
+            { point: "States a valid vector equation, e.g. r = (3, 2, 0) + λ(1, 5, 3) (any point on L, any multiple of the direction)", keywords: ["r = (3, 2, 0)", "+ λ(1, 5, 3)"] },
             { point: "Substitutes parametric line into Π₃", keywords: ["(3 + λ)", "2(2 + 5λ)", "14λ + 7"] },
-            { point: "Solves for λ = 1", keywords: ["λ = 1", "14λ = 14"] },
+            { point: "Solves for the parameter (λ = 1 with the equation above)", keywords: ["λ = 1", "14λ = 14"] },
             { point: "Obtains unique intersection point (4, 7, 3)", keywords: ["(4, 7, 3)"] },
             { point: "Describes geometric configuration as intersecting at a single unique point", keywords: ["unique point", "single point"] },
           ],
@@ -603,7 +603,7 @@ export const practice: TopicPractice = {
           commandTerm: "Determine",
           guideRef: "intersections-angles-distances",
           question:
-            "Consider the system of three planes: Π₁: x + 2y − z = 3, Π₂: 2x + y + z = 6, Π₃: 3x + 3y + kz = m, where k, m ∈ ℝ. (a) By row reduction, find the value of k for which the system does not have a unique solution. (b) Find the value of m for which the three planes form a sheaf, and find a vector equation of their common line. (c) Describe the geometric configuration when k takes the value from (a) and m ≠ 9.",
+            "Consider the system of three planes: Π₁: x + 2y − z = 3, Π₂: 2x + y + z = 6, Π₃: 3x + 3y + kz = m, where k, m ∈ ℝ. (a) By row reduction, find the value of k for which the system does not have a unique solution. (b) Find the value of m for which the three planes form a sheaf, and find a vector equation of their common line. (c) Describe, giving reasons, the geometric configuration when k takes the value from (a) but m does not take the value from (b).",
           hints: [
             "Eliminate x using R₂ ← R₂ − 2R₁ and R₃ ← R₃ − 3R₁, then eliminate y using R₃ ← R₃ − R₂.",
             "Examine the final row [0, 0, k | m − 9] to separate unique, sheaf (0 = 0), and inconsistent (0 = m − 9 ≠ 0) cases.",
@@ -616,8 +616,8 @@ export const practice: TopicPractice = {
             { point: "Eliminates y to obtain final row [0, 0, k | m − 9]", keywords: ["0, 0, k", "k = 0"] },
             { point: "Concludes no unique solution when k = 0", keywords: ["k = 0"] },
             { point: "Identifies m = 9 for consistency (0 = 0, sheaf)", keywords: ["m = 9", "0 = 0"] },
-            { point: "Parameterises z = λ ⇒ y = λ and x = 3 − λ", keywords: ["3 - λ", "y = λ"] },
-            { point: "Writes vector equation of common line r = (3, 0, 0) + λ(−1, 1, 1)", keywords: ["(3, 0, 0)", "(-1, 1, 1)"] },
+            { point: "Writes all three coordinates in terms of one parameter, e.g. z = λ ⇒ y = λ and x = 3 − λ", keywords: ["3 - λ", "y = λ"] },
+            { point: "Writes a valid vector equation of the common line, e.g. r = (3, 0, 0) + λ(−1, 1, 1) (or equivalent)", keywords: ["(3, 0, 0)", "(-1, 1, 1)"] },
             { point: "Notes inconsistency when m ≠ 9 AND checks no two normals are parallel", keywords: ["inconsistent", "no two normal", "not parallel"] },
             { point: "Identifies exact configuration as a triangular prism", keywords: ["triangular prism"] },
           ],
@@ -647,7 +647,7 @@ export const practice: TopicPractice = {
           guideRef: "vectors-dot-product",
           question:
             "Calculate the angle θ (in degrees, to 3 significant figures) between the vectors **u** = (1, 2, 2) and **v** = (2, 3, 6).",
-          answer: { type: "number", value: 17.8, tolerance: 0.1 },
+          answer: { type: "number", value: 17.8, tolerance: 0.05 },
           hints: [
             "Compute **u** · **v** = 20, |**u**| = 3, and |**v**| = 7.",
             "Evaluate arccos(20/21) in degree mode and round to 3 s.f.",
@@ -684,7 +684,7 @@ export const practice: TopicPractice = {
           guideRef: "vector-lines-skew",
           question:
             "Two aircraft follow constant-velocity paths **r**_A(t) = (2, 0, 5) + t(1, 2, −1) and **r**_B(t) = (8, −2, 1) + t(−1, 3, 0) (distances in km, t ≥ 0 in minutes). Find the minimum distance between the two aircraft in km, giving your answer to 3 significant figures.",
-          answer: { type: "number", value: 1.41, tolerance: 0.015 },
+          answer: { type: "number", value: 1.41, tolerance: 0.005 },
           hints: [
             "Form relative displacement **d**(t) = **r**_B(t) − **r**_A(t) = (6 − 2t, −2 + t, −4 + t).",
             "Solve **d**(t) · (−2, 1, 1) = 0 to find t = 3 minutes, then compute |**d**(3)|.",
@@ -749,7 +749,7 @@ export const practice: TopicPractice = {
           guideRef: "intersections-angles-distances",
           question:
             "Calculate the acute angle (in degrees, to 3 significant figures) between the line **r** = (1, 2, 0) + λ(2, −3, 6) and the plane x − 2y + 2z = 7.",
-          answer: { type: "number", value: 72.2, tolerance: 0.15 },
+          answer: { type: "number", value: 72.2, tolerance: 0.05 },
           traps: [
             {
               spec: { type: "number", value: 17.8, tolerance: 0.15 },
@@ -774,7 +774,7 @@ export const practice: TopicPractice = {
           guideRef: "intersections-angles-distances",
           question:
             "Calculate the acute dihedral angle (in degrees, to 3 significant figures) between the planes 2x + y − 2z = 4 and 3x − 4y + 12z = 5.",
-          answer: { type: "number", value: 55.7, tolerance: 0.15 },
+          answer: { type: "number", value: 55.7, tolerance: 0.05 },
           traps: [
             {
               spec: { type: "number", value: 124, tolerance: 0.5 },
@@ -844,7 +844,7 @@ export const practice: TopicPractice = {
             "Since △ABC is right-angled at A, its area is ½ |**AB**| |**AC**|.",
           ],
           modelAnswer:
-            "(a) AB = (2, 2, 1) and AC = (−4, 2, 4). Their dot product is AB · AC = 2(−4) + 2(2) + 1(4) = −8 + 4 + 4 = 0. Since both vectors are non-zero, AB is perpendicular to AC, so ∠BAC = 90°. (b) |AB| = sqrt(4 + 4 + 1) = 3 and |AC| = sqrt(16 + 4 + 16) = 6, so the exact area of triangle ABC is (1/2)(3)(6) = 9 square units.",
+            "(a) AB = (2, 2, 1) and AC = (−4, 2, 4). Their dot product is AB · AC = 2(−4) + 2(2) + 1(4) = −8 + 4 + 4 = 0. Since both vectors are non-zero, AB is perpendicular to AC, so ∠BAC = 90°. (b) |AB| = √(4 + 4 + 1) = 3 and |AC| = √(16 + 4 + 16) = 6, so the exact area of triangle ABC is (1/2)(3)(6) = 9 square units.",
           markScheme: [
             { point: "Finds AB = (2, 2, 1) and AC = (−4, 2, 4)", keywords: ["(2, 2, 1)", "(-4, 2, 4)"] },
             { point: "Shows AB · AC = −8 + 4 + 4 = 0 and concludes ∠BAC = 90°", keywords: ["-8 + 4 + 4", "perpendicular"] },
@@ -868,7 +868,7 @@ export const practice: TopicPractice = {
             "For closest approach, solve **d**(t) · **v**_rel = 0 (or minimise |**d**(t)|²).",
           ],
           modelAnswer:
-            "(a) Relative displacement is d(t) = r_B(t) − r_A(t) = (−3 + t, −9 + 2t, −12 + 2t). For x-components to match, −3 + t = 0 gives t = 3 s. At t = 3, the y-separation is −9 + 6 = −3 ≠ 0, so the drones do not collide. (b) Relative velocity is v_rel = (1, 2, 2). Closest approach occurs when d(t) · v_rel = 0: (−3 + t)(1) + (−9 + 2t)(2) + (−12 + 2t)(2) = 9t − 45 = 0, giving t = 5 s. At t = 5, d(5) = (2, 1, −2), so the minimum separation is |d(5)| = sqrt(4 + 1 + 4) = 3 metres.",
+            "(a) Relative displacement is d(t) = r_B(t) − r_A(t) = (−3 + t, −9 + 2t, −12 + 2t). For x-components to match, −3 + t = 0 gives t = 3 s. At t = 3, the y-separation is −9 + 6 = −3 ≠ 0, so the drones do not collide. (b) Relative velocity is v_rel = (1, 2, 2). Closest approach occurs when d(t) · v_rel = 0: (−3 + t)(1) + (−9 + 2t)(2) + (−12 + 2t)(2) = 9t − 45 = 0, giving t = 5 s. At t = 5, d(5) = (2, 1, −2), so the minimum separation is |d(5)| = √(4 + 1 + 4) = 3 metres.",
           markScheme: [
             { point: "Forms relative displacement d(t) = (−3 + t, −9 + 2t, −12 + 2t)", keywords: ["-3 + t", "-9 + 2t", "-12 + 2t"] },
             { point: "Proves no collision by testing t = 3 in another component (e.g. y = −3 ≠ 0)", keywords: ["t = 3", "do not collide", "not collide"] },
@@ -893,7 +893,7 @@ export const practice: TopicPractice = {
             "The distance between parallel lines is {{|A_1 A_2 × b| / |b|}}.",
           ],
           modelAnswer:
-            "(a) Because the two direction vectors are equal (parallel), their cross product is the zero vector (0, 0, 0), which defines no normal direction. (b) Form a second in-plane vector joining A1(1, 0, 2) to A2(3, 2, 1): A1A2 = (2, 2, −1). A normal to Π is n = (2, −1, 1) × (2, 2, −1) = (−1, 4, 6), or equivalently (1, −4, −6). Substituting A1(1, 0, 2) gives d = 1 − 0 − 12 = −11, so Π has Cartesian equation x − 4y − 6z = −11. (c) Shortest distance between parallel lines is |A1A2 × b| / |b| = |(−1, 4, 6)| / |(2, −1, 1)| = sqrt(53) / sqrt(6) = sqrt(53/6) ≈ 2.97.",
+            "(a) Because the two direction vectors are equal (parallel), their cross product is the zero vector (0, 0, 0), which defines no normal direction. (b) Form a second in-plane vector joining A1(1, 0, 2) to A2(3, 2, 1): A1A2 = (2, 2, −1). A normal to Π is n = (2, −1, 1) × (2, 2, −1) = (−1, 4, 6), or equivalently (1, −4, −6). Substituting A1(1, 0, 2) gives d = 1 − 0 − 12 = −11, so Π has Cartesian equation x − 4y − 6z = −11. (c) Shortest distance between parallel lines is |A1A2 × b| / |b| = |(−1, 4, 6)| / |(2, −1, 1)| = √53 / √6 = √(53/6) ≈ 2.97.",
           markScheme: [
             { point: "Explains b₁ × b₂ = (0, 0, 0) (zero vector) because directions are parallel", keywords: ["zero vector", "(0, 0, 0)"] },
             { point: "Forms connecting vector A₁A₂ = (2, 2, −1)", keywords: ["(2, 2, -1)"] },
@@ -962,7 +962,7 @@ export const practice: TopicPractice = {
             { point: "Calculates acute dihedral angle φ ≈ 63.6°", keywords: ["63.6"] },
             { point: "Finds direction b = n₁ × n₂ = (6, 2, −5)", keywords: ["(6, 2, -5)"] },
             { point: "Finds a verified point on both planes (e.g. (3, 2, 1))", keywords: ["(3, 2, 1)"] },
-            { point: "Writes vector equation L: r = (3, 2, 1) + λ(6, 2, −5)", keywords: ["r = (3, 2, 1)", "+ λ(6, 2, -5)"] },
+            { point: "Writes a valid vector equation of L, e.g. r = (3, 2, 1) + λ(6, 2, −5) (or equivalent)", keywords: ["r = (3, 2, 1)", "+ λ(6, 2, -5)"] },
             { point: "Finds normal (4, −7, 2) via OA × b or 2Π₁ − 3Π₂", keywords: ["(4, -7, 2)", "(-12, 21, -6)", "2π1 - 3π2"] },
             { point: "Writes Cartesian equation 4x − 7y + 2z = 0 (or −4x + 7y − 2z = 0)", keywords: ["4x - 7y + 2z = 0", "-4x + 7y - 2z = 0"] },
           ],
@@ -988,7 +988,7 @@ export const practice: TopicPractice = {
             "For (c), compute |**PQ**| and verify against {{|(a_2 - a_1) · (b_1 × b_2)| / |b_1 × b_2|}}.",
           ],
           modelAnswer:
-            "(a) Directions b1 = (1, 0, −1) and b2 = (0, 1, 1) are not scalar multiples. Equating x and y gives 1 + λ = 4 ⇒ λ = 3 and 2 = −1 + μ ⇒ μ = 3. In z, L1 gives −3 whereas L2 gives +3; since −3 ≠ 3, the lines are skew. (b) Let P(1 + λ, 2, −λ) and Q(4, −1 + μ, μ), so PQ = (3 − λ, −3 + μ, λ + μ). Setting PQ · b1 = 0 gives (3 − λ) − (λ + μ) = 0 ⇒ 2λ + μ = 3. Setting PQ · b2 = 0 gives (−3 + μ) + (λ + μ) = 0 ⇒ λ + 2μ = 3. Solving simultaneously yields λ = 1 and μ = 1, giving P(2, 2, −1) and Q(4, 0, 1). (c) PQ = (2, −2, 2), so shortest distance is |PQ| = sqrt(4 + 4 + 4) = 2sqrt(3). Check via cross product: b1 × b2 = (1, −1, 1) (length sqrt(3)) and a2 − a1 = (3, −3, 0), giving D = |(3, −3, 0) · (1, −1, 1)| / sqrt(3) = 6 / sqrt(3) = 2sqrt(3).",
+            "(a) Directions b1 = (1, 0, −1) and b2 = (0, 1, 1) are not scalar multiples. Equating x and y gives 1 + λ = 4 ⇒ λ = 3 and 2 = −1 + μ ⇒ μ = 3. In z, L1 gives −3 whereas L2 gives +3; since −3 ≠ 3, the lines are skew. (b) Let P(1 + λ, 2, −λ) and Q(4, −1 + μ, μ), so PQ = (3 − λ, −3 + μ, λ + μ). Setting PQ · b1 = 0 gives (3 − λ) − (λ + μ) = 0 ⇒ 2λ + μ = 3. Setting PQ · b2 = 0 gives (−3 + μ) + (λ + μ) = 0 ⇒ λ + 2μ = 3. Solving simultaneously yields λ = 1 and μ = 1, giving P(2, 2, −1) and Q(4, 0, 1). (c) PQ = (2, −2, 2), so shortest distance is |PQ| = √(4 + 4 + 4) = 2sqrt(3). Check via cross product: b1 × b2 = (1, −1, 1) (length √3) and a2 − a1 = (3, −3, 0), giving D = |(3, −3, 0) · (1, −1, 1)| / √3 = 6 / √3 = 2sqrt(3).",
           markScheme: [
             { point: "Shows directions are not parallel and solves x, y to get λ = 3, μ = 3", keywords: ["λ = 3", "μ = 3", "not scalar multiples"] },
             { point: "Demonstrates z-contradiction (−3 ≠ 3) to confirm skew", keywords: ["-3 ≠ 3", "z gives -3", "-3"] },
@@ -1106,7 +1106,7 @@ export const practice: TopicPractice = {
         { point: "Translates OB ⊥ CA to b · (a − c) = 0 ⇒ b · c = b · a", keywords: ["b · c = b · a", "b · (a - c) = 0"] },
         { point: "Uses commutativity (a · b = b · a) to deduce a · c = b · c", keywords: ["commutativity", "a · c = b · c"] },
         { point: "Factors to obtain c · (b − a) = 0 (i.e. OC · AB = 0)", keywords: ["c · (b - a) = 0", "oc · ab = 0"] },
-        { point: "Concludes OC ⊥ AB and concurrency of all three altitudes at orthocentre O", keywords: ["orthocentre", "concurrent"] },
+        { point: "Concludes that OC ⊥ AB, so the third altitude also passes through O (the orthocentre)", keywords: ["orthocentre", "concurrent"] },
       ],
       markbands: [
         { band: "Developing", marks: [0, 2], descriptor: "Expresses sides in vector form and writes at least one perpendicularity dot product." },
@@ -1130,7 +1130,7 @@ export const practice: TopicPractice = {
         "Compute **AF** and **PF**, confirm **AF** · **PF** = 0, then find ½|**AF**||**PF**|.",
       ],
       modelAnswer:
-        "(a) A general point on L1 is F(1 + 2λ, 2 − λ, −1 + 2λ), so PF = (2λ − 6, −λ, 2λ − 3). Perpendicularity requires PF · b = 0: 2(2λ − 6) + (−1)(−λ) + 2(2λ − 3) = 9λ − 18 = 0, giving λ = 2. Thus F = (5, 0, 3). (b) PF = (−2, −2, 1), so the shortest distance is |PF| = sqrt(4 + 4 + 1) = 3. (c) AF = (4, −2, 4) with length |AF| = sqrt(16 + 4 + 16) = 6. Checking AF · PF = 4(−2) + (−2)(−2) + 4(1) = −8 + 4 + 4 = 0 confirms ∠AFP = 90°. Therefore the exact area of triangle AFP is (1/2)(6)(3) = 9 square units.",
+        "(a) A general point on L1 is F(1 + 2λ, 2 − λ, −1 + 2λ), so PF = (2λ − 6, −λ, 2λ − 3). Perpendicularity requires PF · b = 0: 2(2λ − 6) + (−1)(−λ) + 2(2λ − 3) = 9λ − 18 = 0, giving λ = 2. Thus F = (5, 0, 3). (b) PF = (−2, −2, 1), so the shortest distance is |PF| = √(4 + 4 + 1) = 3. (c) AF = (4, −2, 4) with length |AF| = √(16 + 4 + 16) = 6. Checking AF · PF = 4(−2) + (−2)(−2) + 4(1) = −8 + 4 + 4 = 0 confirms ∠AFP = 90°. Therefore the exact area of triangle AFP is (1/2)(6)(3) = 9 square units.",
       markScheme: [
         { point: "Writes PF = (2λ − 6, −λ, 2λ − 3)", keywords: ["2λ - 6", "2λ - 3"] },
         { point: "Sets PF · (2, −1, 2) = 0 yielding 9λ − 18 = 0 ⇒ λ = 2", keywords: ["9λ - 18", "λ = 2"] },

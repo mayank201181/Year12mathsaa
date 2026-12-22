@@ -6,7 +6,7 @@ export const paper: ExamPaper = {
   level: "HL",
   calculator: false,
   minutes: 120,
-  paperType: "Paper 1 (HL · Non-GDC · 2h · 100m)",
+  paperType: "Paper 1 (HL · Non-GDC · 2029 paper: 2 h, 100 marks)",
   questions: [
     // ======================= SECTION A (Short & Exact HL) ====================
     {
@@ -131,7 +131,7 @@ export const paper: ExamPaper = {
         "Apply the compound-angle identity {{tan(α + β) = (tan α + tan β)/(1 - tan α tan β)}}.",
         "Verify the range of {{α + β}}: since both {{tan α < 1}} and {{tan β < 1}}, both angles lie in {{(0, pi/4)}}, so {{0 < α + β < pi/2}}.",
       ],
-      strategy: "Always check the quadrant/range of α + β before applying arctan — acute angles can sum to an obtuse angle if tan α · tan β > 1!",
+      strategy: "Always check the quadrant/range of α + β before applying arctan — acute angles can sum to an obtuse angle if tan α · tan β > 1.",
       explanation:
         "Using the compound-angle formula, {{tan(α + β) = (1/3 + 1/2)/(1 - (1/3)(1/2)) = (5/6)/(5/6) = 1}}. Since {{0 < tan α < 1}} and {{0 < tan β < 1}} for acute {{α, β}}, we have {{0 < α < pi/4}} and {{0 < β < pi/4}}, hence {{0 < α + β < pi/2}}. Therefore {{α + β = arctan(1) = pi/4}}.",
     },
@@ -149,10 +149,10 @@ export const paper: ExamPaper = {
       traps: [
         {
           spec: { type: "number", value: 6 },
-          feedback: "6 is |ax₀ + by₀ + cz₀ − d| — remember to divide by |n| = √(2² + (−2)² + 1²) = 3.",
+          feedback: "6 is |ax₀ + by₀ + cz₀ − d| before dividing by |n| = √(2² + (−2)² + 1²) = 3. (You also get 6 if you add d instead of subtracting it: 18/3 = 6.)",
         },
         {
-          spec: { type: "fraction", n: 10, d: 3 },
+          spec: {"type":"fraction","n":2,"d":3},
           feedback: "Check the sign of −2(−1) = +2 and remember to subtract d = 6: |6 + 2 + 4 − 6| = 6.",
         },
       ],
@@ -177,7 +177,7 @@ export const paper: ExamPaper = {
       guideRef: "continuous-rvs-pdf-cdf-hl",
       commandTerm: "Find",
       diagram:
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 185" role="img" aria-label="Symmetric parabolic probability density curve f(x) = k x (2 minus x) on interval 0 to 2 with shaded unit area"><rect width="280" height="185" fill="#f8fafc" rx="10"/><line x1="30" y1="150" x2="255" y2="150" stroke="#64748b" stroke-width="1.5"/><line x1="50" y1="165" x2="50" y2="20" stroke="#64748b" stroke-width="1.5"/><path d="M 50 150 Q 140 -30 230 150 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/><line x1="140" y1="60" x2="140" y2="150" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="46" y="166" font-family="sans-serif" font-size="12" fill="#1e293b">0</text><text x="136" y="166" font-family="sans-serif" font-size="12" fill="#1e293b">1</text><text x="226" y="166" font-family="sans-serif" font-size="12" fill="#1e293b">2</text><text x="115" y="122" font-family="sans-serif" font-size="12" fill="#1d4ed8">Area = 1</text><text x="158" y="45" font-family="sans-serif" font-size="12" fill="#2563eb">f(x) = kx(2 − x)</text><text x="248" y="144" font-family="sans-serif" font-size="12" fill="#64748b">x</text></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 185" role="img" aria-label="Symmetric parabolic probability density curve f(x) = k x (2 minus x) on interval 0 to 2 with shaded unit area"><rect width="280" height="185" fill="#f8fafc" rx="10"/><line x1="30" y1="150" x2="255" y2="150" stroke="#64748b" stroke-width="1.5"/><line x1="50" y1="165" x2="50" y2="20" stroke="#64748b" stroke-width="1.5"/><path d="M 50 150 Q 140 -30 230 150 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/><line x1="140" y1="60" x2="140" y2="150" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="37" y="165" font-family="sans-serif" font-size="12" fill="#1e293b">0</text><text x="136" y="166" font-family="sans-serif" font-size="12" fill="#1e293b">1</text><text x="226" y="166" font-family="sans-serif" font-size="12" fill="#1e293b">2</text><text x="115" y="122" font-family="sans-serif" font-size="12" fill="#1d4ed8">Area = 1</text><text x="158" y="45" font-family="sans-serif" font-size="12" fill="#2563eb">f(x) = kx(2 − x)</text><text x="248" y="144" font-family="sans-serif" font-size="12" fill="#64748b">x</text></svg>',
       question:
         "[Section A · HL Non-GDC] A continuous random variable {{X}} has probability density function {{f(x) = kx(2 - x)}} for {{0 ≤ x ≤ 2}}, and {{f(x) = 0}} otherwise. Find the exact value of the constant {{k}} as a simplified fraction.",
       answer: { type: "fraction", n: 3, d: 4, simplest: true },
@@ -250,7 +250,7 @@ export const paper: ExamPaper = {
       answerIndex: 3,
       hints: [
         "Use integration by parts with LIATE priority: choose {{u = ln x}} (logarithmic) and {{dv/dx = x}} (algebraic).",
-        "You obtain {{(x^2/2)ln x - ∫ (x/2) dx = (x^2/2)ln x - x^2/4}}. Watch the double negative when evaluating at the lower limit {{x = 1}}!",
+        "You obtain {{(x^2/2)ln x - ∫ (x/2) dx = (x^2/2)ln x - x^2/4}}. Watch the double negative when evaluating at the lower limit {{x = 1}}.",
       ],
       strategy: "For ∫ xⁿ ln x dx, always pick u = ln x so du = (1/x) dx turns the remaining integral into a simple power.",
       explanation:
@@ -337,7 +337,7 @@ export const paper: ExamPaper = {
           keywords: ["2^(k+1)", "2^(k + 1)"],
         },
         {
-          point: "A1: Expresses final form explicitly as ((k + 1) − 1)2^(k+1) + 1 matching target RHS",
+          point: "A1: Identifies this as the right-hand side for n = k + 1, e.g. by writing it as ((k + 1) − 1)2^(k+1) + 1",
           keywords: ["((k + 1) - 1)", "rhs for n = k + 1"],
         },
         {
@@ -376,15 +376,15 @@ export const paper: ExamPaper = {
       diagram:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 205" role="img" aria-label="3D plane Pi containing triangle ABC with normal vector n and intersecting line L piercing plane at point Q"><rect width="300" height="205" fill="#f8fafc" rx="10"/><polygon points="35,145 100,82 275,92 210,162" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.8"/><polygon points="88,132 145,105 162,140" fill="#c7d2fe" stroke="#312e81" stroke-width="1.8"/><line x1="125" y1="122" x2="125" y2="38" stroke="#0f766e" stroke-width="2.2"/><polygon points="125,32 120,44 130,44" fill="#0f766e"/><line x1="230" y1="30" x2="195" y2="128" stroke="#dc2626" stroke-width="2.2"/><line x1="195" y1="128" x2="177" y2="178" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/><circle cx="195" cy="128" r="4" fill="#dc2626"/><text x="74" y="138" font-family="sans-serif" font-size="12" fill="#1e293b">A</text><text x="148" y="102" font-family="sans-serif" font-size="12" fill="#1e293b">B</text><text x="165" y="148" font-family="sans-serif" font-size="12" fill="#1e293b">C</text><text x="132" y="48" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f766e">n = AB × AC</text><text x="234" y="42" font-family="sans-serif" font-size="12" fill="#dc2626">Line L</text><text x="204" y="132" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">Q</text><text x="48" y="158" font-family="sans-serif" font-size="12" fill="#4338ca">Π</text></svg>',
       question:
-        "[Section B · HL Non-GDC · 9 marks] The points {{A(1, 0, 2)}}, {{B(2, 2, 1)}}, and {{C(3, 1, 4)}} lie in a plane {{Π}}.\n(a) Find {{AB × AC}} and hence find the exact area of triangle {{ABC}}. [4 marks]\n(b) Find the Cartesian equation of the plane {{Π}}. [2 marks]\n(c) A line {{L}} passes through {{D(6, 1, 5)}} with direction vector {{d = (1, -1, 1)}}. Find the coordinates of the point {{Q}} where {{L}} intersects {{Π}}. [3 marks]",
+        "[Section B · HL Non-GDC · 9 marks] The points {{A(1, 0, 2)}}, {{B(2, 2, 1)}}, and {{C(3, 1, 4)}} lie in a plane {{Π}}.\n(a) Find the vector product **AB** × **AC** and hence find the exact area of triangle {{ABC}}. [4 marks]\n(b) Find the Cartesian equation of the plane {{Π}}. [2 marks]\n(c) A line {{L}} passes through {{D(6, 1, 5)}} with direction vector **d** = (1, −1, 1). Find the coordinates of the point {{Q}} where {{L}} intersects {{Π}}. [3 marks]",
       hints: [
-        "Compute displacement vectors {{AB = B - A = (1, 2, -1)}} and {{AC = C - A = (2, 1, 2)}}, then take their cross product.",
-        "Always check your cross product by verifying its dot product with BOTH {{AB}} and {{AC}} equals zero!",
+        "Compute the displacement vectors **AB** = **b** − **a** = (1, 2, −1) and **AC** = **c** − **a** = (2, 1, 2), then take their cross product.",
+        "Always check your cross product by verifying its dot product with BOTH **AB** and **AC** equals zero!",
         "Use {{r · n = a · n}} with {{A(1, 0, 2)}} for the Cartesian plane, then substitute parametric coordinates {{(6 + t, 1 - t, 5 + t)}} of {{L}} to solve for {{t}}.",
       ],
-      strategy: "A 5-second dot-product sanity check (n · AB = 0 and n · AC = 0) guarantees zero carry-forward error into parts (b) and (c).",
+      strategy: "A 5-second dot-product sanity check (n · AB = 0 and n · AC = 0) catches most cross-product slips before they carry into parts (b) and (c).",
       modelAnswer:
-        "(a) AB = (2 - 1, 2 - 0, 1 - 2) = (1, 2, -1) and AC = (3 - 1, 1 - 0, 4 - 2) = (2, 1, 2). Taking the cross product:\nAB × AC = (2(2) - (-1)(1), -((1)(2) - (-1)(2)), (1)(1) - (2)(2)) = (5, -4, -3).\nIts magnitude is |AB × AC| = sqrt(25 + 16 + 9) = sqrt(50) = 5sqrt(2). Hence the exact area of triangle ABC is (1/2)|AB × AC| = (5sqrt(2))/2.\n(b) Using normal n = (5, -4, -3) and point A(1, 0, 2): 5x - 4y - 3z = 5(1) - 4(0) - 3(2) = -1, so Π has Cartesian equation 5x - 4y - 3z = -1.\n(c) Parametric equations of L are x = 6 + t, y = 1 - t, z = 5 + t. Substituting into Π gives 5(6 + t) - 4(1 - t) - 3(5 + t) = -1, so 30 + 5t - 4 + 4t - 15 - 3t = -1, giving 11 + 6t = -1, hence 6t = -12 and t = -2. Substituting t = -2 back into L gives Q = (4, 3, 3).",
+        "(a) AB = (2 - 1, 2 - 0, 1 - 2) = (1, 2, -1) and AC = (3 - 1, 1 - 0, 4 - 2) = (2, 1, 2). Taking the cross product:\nAB × AC = (2(2) - (-1)(1), -((1)(2) - (-1)(2)), (1)(1) - (2)(2)) = (5, -4, -3).\nIts magnitude is |AB × AC| = √(25 + 16 + 9) = √50 = 5sqrt(2). Hence the exact area of triangle ABC is (1/2)|AB × AC| = (5sqrt(2))/2.\n(b) Using normal n = (5, -4, -3) and point A(1, 0, 2): 5x - 4y - 3z = 5(1) - 4(0) - 3(2) = -1, so Π has Cartesian equation 5x - 4y - 3z = -1.\n(c) Parametric equations of L are x = 6 + t, y = 1 - t, z = 5 + t. Substituting into Π gives 5(6 + t) - 4(1 - t) - 3(5 + t) = -1, so 30 + 5t - 4 + 4t - 15 - 3t = -1, giving 11 + 6t = -1, hence 6t = -12 and t = -2. Substituting t = -2 back into L gives Q = (4, 3, 3).",
       markScheme: [
         {
           point: "A1: Computes both displacement vectors AB = (1, 2, −1) and AC = (2, 1, 2)",
@@ -459,7 +459,7 @@ export const paper: ExamPaper = {
         "Multiply the standard form by {{x^2}} so the LHS collapses to {{d/dx(x^2 y)}} and the RHS becomes {{2x e^(x^2)}}.",
         "Integrate using {{u = x^2}}, remember {{+ C}}, find {{C}} from {{y(1) = 3e}}, and divide by {{x^2}} at the very end.",
       ],
-      strategy: "Never compute the integrating factor before dividing by the coefficient of dy/dx — skipping that step produces the wrong P(x)!",
+      strategy: "Never compute the integrating factor before dividing by the coefficient of dy/dx — skipping that step produces the wrong P(x).",
       modelAnswer:
         "Dividing by x (since x > 0) puts the ODE into standard linear form: dy/dx + (2/x)y = (2/x)e^(x^2). Here P(x) = 2/x, so the integrating factor is μ(x) = e^(∫ (2/x) dx) = e^(2 ln x) = x^2 (as x > 0).\nMultiplying the standard form by x^2 gives x^2 (dy/dx) + 2xy = 2x e^(x^2), which collapses by the product rule to d/dx(x^2 y) = 2x e^(x^2).\nIntegrating both sides with respect to x (using the substitution u = x^2, du = 2x dx) yields x^2 y = ∫ 2x e^(x^2) dx = e^(x^2) + C.\nApplying the initial condition y(1) = 3e gives 1^2(3e) = e^1 + C, so 3e = e + C and C = 2e.\nFinally, dividing by x^2 gives the explicit solution y = (e^(x^2) + 2e)/x^2.",
       markScheme: [
@@ -533,11 +533,11 @@ export const paper: ExamPaper = {
       hints: [
         "Plot {{-4 + 4i sqrt(3)}} in Quadrant II: its modulus is {{sqrt(16 + 48) = 8}} and its reference angle is {{pi/3}}, so {{θ = pi - pi/3}}.",
         "Write {{z^3 = 8 e^(i(2pi/3 + 2pi k))}} for {{k = 0, 1, -1}}, then take cube roots of modulus and divide the argument by {{3}}.",
-        "Check that every argument lies strictly inside {{(-pi, pi]}} and remember Vieta's theorem for the sum of roots of {{z^3 - w = 0}}.",
+        "Check that every argument lies in {{(-pi, pi]}} and remember Vieta's theorem for the sum of roots of {{z^3 - w = 0}}.",
       ],
       strategy: "Always add +2πk BEFORE dividing the argument by n, then adjust k so every root lies in the principal interval (−π, π].",
       modelAnswer:
-        "(a) The modulus is r = sqrt((-4)^2 + (4sqrt(3))^2) = sqrt(16 + 48) = sqrt(64) = 8. Since w lies in Quadrant II with reference angle arctan(sqrt(3)) = π/3, the principal argument is θ = π - π/3 = 2π/3. Thus w = 8(cos(2π/3) + i sin(2π/3)).\n(b) Writing z^3 = 8e^(i(2π/3 + 2πk)) gives z = 8^(1/3) e^(i(2π/9 + 2πk/3)) = 2e^(i(2π/9 + 2πk/3)). Taking k = -1, 0, 1 keeps all arguments in (-π, π]:\n- k = -1: z_1 = 2e^(-4iπ/9)\n- k = 0: z_2 = 2e^(2iπ/9)\n- k = 1: z_3 = 2e^(8iπ/9).\n(c) The three roots form the vertices of an equilateral triangle centred at the origin, and their sum is 0.",
+        "(a) The modulus is r = √((−4)^2 + (4√3)^2) = √(16 + 48) = √64 = 8. Since w lies in Quadrant II with reference angle arctan(√3) = π/3, the principal argument is θ = π - π/3 = 2π/3. Thus w = 8(cos(2π/3) + i sin(2π/3)).\n(b) Writing z^3 = 8e^(i(2π/3 + 2πk)) gives z = 8^(1/3) e^(i(2π/9 + 2πk/3)) = 2e^(i(2π/9 + 2πk/3)). Taking k = -1, 0, 1 keeps all arguments in (-π, π]:\n- k = -1: z_1 = 2e^(-4iπ/9)\n- k = 0: z_2 = 2e^(2iπ/9)\n- k = 1: z_3 = 2e^(8iπ/9).\n(c) The three roots form the vertices of an equilateral triangle centred at the origin, and their sum is 0.",
       markScheme: [
         {
           point: "A1: Computes modulus r = √(16 + 48) = 8",
@@ -603,13 +603,13 @@ export const paper: ExamPaper = {
       question:
         "[Section B · HL Non-GDC · 8 marks]\n(a) Using the standard Maclaurin series for {{ln(1 + u)}} and {{cos x}}, find the Maclaurin series of {{g(x) = ln(1 + cos x)}} up to and including the term in {{x^4}}. [6 marks]\n(b) Hence evaluate the exact limit {{lim_(x -> 0) (ln(1 + cos x) - ln 2)/x^2}}. [2 marks]",
       hints: [
-        "Factor out 2 first: {{1 + cos x = 2(1 + (cos x - 1)/2)}}, so {{ln(1 + cos x) = ln 2 + ln(1 + u)}} where {{u = (cos x - 1)/2}} vanishes at {{x = 0}}!",
+        "Factor out 2 first: {{1 + cos x = 2(1 + (cos x - 1)/2)}}, so {{ln(1 + cos x) = ln 2 + ln(1 + u)}} where {{u = (cos x - 1)/2}} vanishes at {{x = 0}}.",
         "Substitute {{cos x - 1 = -x^2/2 + x^4/24 - ...}} to get {{u = -x^2/4 + x^4/48 - ...}}, then expand {{ln(1 + u) = u - u^2/2 + ...}} up to {{x^4}}.",
         "For (b), substitute your series directly into the numerator, cancel {{ln 2}} and {{x^2}}, and take {{x -> 0}}.",
       ],
-      strategy: "You can only apply ln(1 + u) = u − u²/2 + … when u → 0 as x → 0; factoring out 2 transforms cos x (which approaches 1) into (cos x − 1)/2 (which approaches 0)!",
+      strategy: "You can only apply ln(1 + u) = u − u²/2 + … when u → 0 as x → 0; factoring out 2 transforms cos x (which approaches 1) into (cos x − 1)/2 (which approaches 0).",
       modelAnswer:
-        "(a) Rewrite 1 + cos x = 2 + (cos x - 1) = 2(1 + (cos x - 1)/2), so ln(1 + cos x) = ln 2 + ln(1 + u), where u = (cos x - 1)/2.\nUsing cos x = 1 - x^2/2 + x^4/24 - ..., we obtain u = -x^2/4 + x^4/48 + O(x^6).\nSince u -> 0 as x -> 0, substitute into ln(1 + u) = u - u^2/2 + ... keeping terms up to x^4:\n- u = -x^2/4 + x^4/48 + O(x^6)\n- -u^2/2 = -(1/2)(-x^2/4)^2 + O(x^6) = -x^4/32 + O(x^6).\nCombining the x^4 coefficients: 1/48 - 1/32 = (2 - 3)/96 = -1/96.\nTherefore g(x) = ln 2 - x^2/4 - x^4/96 + ...\n(b) Substituting the Maclaurin expansion into the limit gives lim_(x -> 0) [(-x^2/4 - x^4/96 + ...) / x^2] = lim_(x -> 0) (-1/4 - x^2/96 + ...) = -1/4.",
+        "(a) Rewrite 1 + cos x = 2 + (cos x - 1) = 2(1 + (cos x - 1)/2), so ln(1 + cos x) = ln 2 + ln(1 + u), where u = (cos x - 1)/2.\nUsing cos x = 1 - x^2/2 + x^4/24 - ..., we obtain u = -x^2/4 + x^4/48 + O(x^6).\nSince u → 0 as x → 0, substitute into ln(1 + u) = u - u^2/2 + ... keeping terms up to x^4:\n- u = -x^2/4 + x^4/48 + O(x^6)\n- -u^2/2 = -(1/2)(-x^2/4)^2 + O(x^6) = -x^4/32 + O(x^6).\nCombining the x^4 coefficients: 1/48 - 1/32 = (2 - 3)/96 = -1/96.\nTherefore g(x) = ln 2 - x^2/4 - x^4/96 + ...\n(b) Substituting the Maclaurin expansion into the limit gives lim_(x → 0) [(-x^2/4 - x^4/96 + ...) / x^2] = lim_(x → 0) (-1/4 - x^2/96 + ...) = -1/4.",
       markScheme: [
         {
           point: "M1: Factors out 2 to write ln(1 + cos x) = ln 2 + ln(1 + (cos x − 1)/2)",
@@ -661,7 +661,7 @@ export const paper: ExamPaper = {
           descriptor: "Exact expansion ln 2 − x²/4 − x⁴/96 and clean 'Hence' limit evaluation yielding −1/4.",
         },
       ],
-      commonError: "Substituting u = cos x directly into ln(1 + u) — invalid because cos 0 = 1, not 0!",
+      commonError: "Substituting u = cos x directly into ln(1 + u) — invalid because cos 0 = 1, not 0.",
     },
   ],
 };

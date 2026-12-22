@@ -72,8 +72,8 @@ function samplePath(
       penDown = false;
       continue;
     }
-    const clampedY = Math.max(yMin, Math.min(yMax, y));
-    parts.push(`${penDown ? "L" : "M"} ${px(x).toFixed(1)} ${py(clampedY).toFixed(1)}`);
+    // No clamping: each plot has a clipPath, and clamping bent the curves flat along the frame.
+    parts.push(`${penDown ? "L" : "M"} ${px(x).toFixed(1)} ${py(y).toFixed(1)}`);
     penDown = true;
   }
   return parts.join(" ");
@@ -122,7 +122,7 @@ function SecantConcavityWidget() {
   const curv = curve.fpp(x0);
 
   // Detect stationary points & genuine inflection points (sign change in f'')
-  const eps = 0.08;
+  const eps = 0.03; // smaller than one slider step, so a point next to the feature isn't given its name
   const nearZeroFp = Math.abs(mTan) < 0.14;
   const nearZeroFpp = Math.abs(curv) < 0.25;
   const fppLeft = curve.fpp(x0 - eps);
@@ -140,9 +140,13 @@ function SecantConcavityWidget() {
     } else if (fpLeft < 0 && fpRight > 0) {
       status = nearZeroFpp ? "Flat Local Min (f″=0, NOT inflection!)" : "Local Minimum (f′: − → +)";
       statusTone = "good";
-    } else {
+    } else if (fppChangesSign) {
       status = "Stationary Point of Inflection";
       statusTone = "brand";
+    } else {
+      // f′ is small here but not zero (e.g. ¼x⁴ at x₀ = 0.3): the curve is still rising or falling.
+      status = `${mTan > 0 ? "Increasing" : "Decreasing"} · ${curv > 0 ? "Concave Up ∪" : "Concave Down ∩"}`;
+      statusTone = "ink";
     }
   } else if (nearZeroFpp && fppChangesSign) {
     status = "Point of Inflection (f″ changes sign!)";
@@ -410,7 +414,7 @@ function OptimizationBuilderWidget() {
   const cylOptA = 96 * Math.PI;
 
   const isBox = mode === "box";
-  const nearOpt = isBox ? Math.abs(cutX - boxOptX) < 0.08 : Math.abs(rad - cylOptR) < 0.11;
+  const nearOpt = isBox ? Math.abs(cutX - boxOptX) < 0.01 : Math.abs(rad - cylOptR) < 0.01;
 
   // Objective graph plane
   const plotPlane = makePlane({
@@ -444,9 +448,9 @@ function OptimizationBuilderWidget() {
   const cutPx = (cutX / boxSide) * sheetPx;
 
   // Cylinder visual scaled cleanly inside 290x220
-  const cylMaxW = 160;
-  const cylDrawW = Math.min(cylMaxW, rad * 18);
-  const cylDrawH = Math.min(138, Math.max(16, cylCurH * 8.5));
+  const cylScale = Math.min(9, 138 / cylCurH); // px per cm, the same across and up, so the can keeps its true shape
+  const cylDrawW = 2 * rad * cylScale;
+  const cylDrawH = cylCurH * cylScale;
   const cylCx = 145;
   const cylBotY = 186;
   const cylTopY = cylBotY - cylDrawH;
@@ -610,7 +614,7 @@ function OptimizationBuilderWidget() {
                 />
                 {/* Radius marker */}
                 <line x1={cylCx} y1={cylTopY} x2={cylCx + cylDrawW / 2} y2={cylTopY} stroke="#4f46e5" strokeWidth={2} />
-                <text x={cylCx + cylDrawW / 4} y={cylTopY - 8} textAnchor="middle" fontSize={11} fontWeight={700} fill="#4f46e5">
+                <text x={cylCx + cylDrawW / 4} y={cylTopY - Math.min(13, cylDrawW * 0.14) - 5} textAnchor="middle" fontSize={11} fontWeight={700} fill="#4f46e5">
                   r = {rad.toFixed(1)}
                 </text>
                 {/* Height label */}
@@ -641,7 +645,22 @@ function OptimizationBuilderWidget() {
                 />
               </clipPath>
             </defs>
-            <PlaneGrid plane={plotPlane} step={isBox ? 2 : 2} labels={false} />
+            {(isBox ? [0, 1, 2, 3, 4, 5, 6] : [2, 3, 4, 5, 6, 7, 8]).map((v) => (
+              <g key={`gx${v}`}>
+                <line x1={plotPlane.px(v)} x2={plotPlane.px(v)} y1={plotPlane.pad} y2={plotPlane.height - plotPlane.pad} className="stroke-line" strokeWidth={1} />
+                <text x={plotPlane.px(v)} y={plotPlane.height - plotPlane.pad + 13} fontSize={10} textAnchor="middle" className="fill-ink-2">
+                  {v}
+                </text>
+              </g>
+            ))}
+            {(isBox ? [0, 50, 100, 150] : [300, 400, 500, 600, 700]).map((v) => (
+              <g key={`gy${v}`}>
+                <line x1={plotPlane.pad} x2={plotPlane.width - plotPlane.pad} y1={plotPlane.py(v)} y2={plotPlane.py(v)} className="stroke-line" strokeWidth={1} />
+                <text x={plotPlane.pad - 5} y={plotPlane.py(v) + 3.5} fontSize={10} textAnchor="end" className="fill-ink-2">
+                  {v}
+                </text>
+              </g>
+            ))}
             <g clipPath="url(#opt-plot-clip)">
               {/* Analytical optimum dashed drop-line */}
               <line
