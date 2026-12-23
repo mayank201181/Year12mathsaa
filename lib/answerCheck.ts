@@ -259,12 +259,6 @@ function checkNumber(spec: Extract<AnswerSpec, { type: "number" }>, input: strin
     }
   }
   if (!p) {
-    // "4 stereoisomers", "3-fold", "loss of 29", "m/z 105": the right number with a word or two round it.
-    const worded = /\b(?:hundred|thousand|million|billion|trillion|dozen|half|halves|thirds?|quarters?|percent|and|or|to|by|over|out|plus|minus|times|less|more)\b/i.test(input)
-      ? null
-      : input.match(/^\s*(?:m\/z|(?:a\s+)?(?:loss|gain)\s+of)?\s*([+\-−–]?\d[\d,]*(?:\.\d+)?)\s*(?:-\s*fold|[a-z]+(?:\s[a-z]+){0,3})?\s*$/i);
-    const bare = worded ? parseNumberAnswer(worded[1]) : null;
-    if (bare && near(bare.value, spec.value, spec.tolerance)) return { status: "correct" };
     const sum = sumValue(input);
     if (sum !== null && (near(sum, spec.value, spec.tolerance) || roundsTo(sum, spec.value))) {
       return { status: "close", feedback: "Right value — now work it out and type the number, rounded as the question asks." };
