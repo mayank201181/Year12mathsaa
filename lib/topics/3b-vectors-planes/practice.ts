@@ -254,7 +254,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "3b-vectors-planes-p1",
-      title: "HL Practice Paper 1: Non-Calculator Vectors, Lines & Planes",
+      title: "Written Set 1 · Non-Calculator Vectors, Lines & Planes (HL)",
       level: "HL",
       questions: [
         {
@@ -626,7 +626,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "3b-vectors-planes-p2",
-      title: "HL Practice Paper 2: Technology-Enabled 3D Geometry & Planes",
+      title: "Written Set 2 · Technology-Enabled 3D Geometry & Planes (HL)",
       level: "HL",
       questions: [
         {

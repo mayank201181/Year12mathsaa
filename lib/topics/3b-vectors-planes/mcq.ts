@@ -7,7 +7,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "3b-vectors-planes-m1",
-    title: "HL MCQ Set 1: Vectors, Dot Product & 3D Lines",
+    title: "MCQ Set 1 · Vectors, Dot Product & 3D Lines (HL)",
     level: "HL",
     questions: [
       {
@@ -329,7 +329,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "3b-vectors-planes-m2",
-    title: "HL MCQ Set 2: Cross Product, Areas & Planes",
+    title: "MCQ Set 2 · Cross Product, Areas & Planes (HL)",
     level: "HL",
     questions: [
       {
@@ -660,7 +660,7 @@ export const mcqPapers: Paper[] = [
   // ===========================================================================
   {
     id: "3b-vectors-planes-m3",
-    title: "HL MCQ Set 3: Intersections, Angles, Distances & Mixed HL",
+    title: "MCQ Set 3 · Intersections, Angles, Distances & Mixed HL",
     level: "HL",
     questions: [
       {

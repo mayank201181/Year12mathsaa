@@ -266,7 +266,7 @@ export const practice: TopicPractice = {
     // -----------------------------------------------------------------------
     {
       id: "4-stats-probability-p1",
-      title: "Paper 1 — Non-GDC Exact Methods (SL & HL)",
+      title: "Written Set 1 · Non-GDC Exact Methods (SL & HL)",
       level: "SL",
       questions: [
         {
@@ -747,7 +747,7 @@ export const practice: TopicPractice = {
     // -----------------------------------------------------------------------
     {
       id: "4-stats-probability-p2",
-      title: "Paper 2 — GDC Applications & HL Synthesis (SL & HL)",
+      title: "Written Set 2 · GDC Applications & HL Synthesis (SL & HL)",
       level: "SL",
       questions: [
         {

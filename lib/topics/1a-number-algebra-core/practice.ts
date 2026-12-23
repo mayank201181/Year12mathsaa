@@ -202,7 +202,7 @@ export const practice: TopicPractice = {
   papers: [
     {
       id: "1a-number-algebra-core-p1",
-      title: "Practice Paper 1 — Non-Calculator Exact Methods (SL/HL)",
+      title: "Written Set 1 · Non-Calculator Exact Methods (SL/HL)",
       level: "SL",
       questions: [
         {
@@ -643,7 +643,7 @@ export const practice: TopicPractice = {
     },
     {
       id: "1a-number-algebra-core-p2",
-      title: "Practice Paper 2 — GDC Applications & HL Extensions",
+      title: "Written Set 2 · GDC Applications & HL Extensions",
       level: "HL",
       questions: [
         {

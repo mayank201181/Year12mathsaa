@@ -211,7 +211,7 @@ export const practice: TopicPractice = {
   papers: [
     {
       id: "3a-geometry-trig-p1",
-      title: "Practice Paper 1 — Non-GDC Exact Geometry, Circular Measure & Trig Proofs (SL & HL)",
+      title: "Written Set 1 · Non-GDC Exact Geometry, Circular Measure & Trig Proofs (SL & HL)",
       level: "SL",
       questions: [
         {
@@ -582,7 +582,7 @@ export const practice: TopicPractice = {
     },
     {
       id: "3a-geometry-trig-p2",
-      title: "Practice Paper 2 — GDC Applications, 3D Solids, Wave Modelling & [HL] Extensions",
+      title: "Written Set 2 · GDC Applications, 3D Solids, Wave Modelling & [HL] Extensions",
       level: "SL",
       questions: [
         {

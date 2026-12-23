@@ -225,7 +225,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "2-functions-p1",
-      title: "Practice Paper 1 — Non-Calculator (Analytical SL & HL)",
+      title: "Written Set 1 · Non-Calculator (Analytical SL & HL)",
       level: "SL",
       questions: [
         {
@@ -576,7 +576,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "2-functions-p2",
-      title: "Practice Paper 2 — GDC / TI-Nspire CX & HL Extended",
+      title: "Written Set 2 · GDC / TI-Nspire CX & HL Extended",
       level: "SL",
       questions: [
         {

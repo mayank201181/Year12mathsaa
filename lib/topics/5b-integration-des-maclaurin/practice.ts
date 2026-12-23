@@ -204,7 +204,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "5b-integration-des-maclaurin-p1",
-      title: "Practice Paper 1: SL Core Integration, Areas & Kinematics",
+      title: "Written Set 1 · SL Core Integration, Areas & Kinematics",
       level: "SL",
       questions: [
         {
@@ -544,7 +544,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "5b-integration-des-maclaurin-p2",
-      title: "Practice Paper 2: [HL] Advanced Integration, Volumes, ODEs & Maclaurin",
+      title: "Written Set 2 · [HL] Advanced Integration, Volumes, ODEs & Maclaurin",
       level: "HL",
       questions: [
         {

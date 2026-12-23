@@ -212,6 +212,13 @@ function roundedTooFar(typed: number, target: number): boolean {
 }
 
 function checkNumber(spec: Extract<AnswerSpec, { type: "number" }>, input: string): CheckResult {
+  // "pH 13", "minus 1", "plus 7" and charges written "2+" or "1−" are the same numbers in other words.
+  const said = input
+    .replace(/^\s*pH\s*(?:=|is|of)?\s*(?=[\d.])/i, "")
+    .replace(/^\s*(?:minus|negative)\s+(?=[\d.])/i, "-")
+    .replace(/^\s*(?:plus|positive)\s+(?=[\d.])/i, "")
+    .replace(/^\s*(\d+)\s*([+\-−–])\s*$/, (_m, n: string, sign: string) => (sign === "+" ? n : `-${n}`));
+  if (said !== input) return checkNumber(spec, said);
   // "±0.3" for an uncertainty of 0.3, "16% decrease" for 16: the right number with something added.
   const twoToOne = input.match(/^\s*(\d+(?:\.\d+)?)\s*:\s*1\s*$/); // "2 : 1" for a ratio of 2
   if (twoToOne) return checkNumber(spec, twoToOne[1]);
@@ -252,6 +259,12 @@ function checkNumber(spec: Extract<AnswerSpec, { type: "number" }>, input: strin
     }
   }
   if (!p) {
+    // "4 stereoisomers", "3-fold", "loss of 29", "m/z 105": the right number with a word or two round it.
+    const worded = /\b(?:hundred|thousand|million|billion|trillion|dozen|half|halves|thirds?|quarters?|percent|and|or|to|by|over|out|plus|minus|times|less|more)\b/i.test(input)
+      ? null
+      : input.match(/^\s*(?:m\/z|(?:a\s+)?(?:loss|gain)\s+of)?\s*([+\-−–]?\d[\d,]*(?:\.\d+)?)\s*(?:-\s*fold|[a-z]+(?:\s[a-z]+){0,3})?\s*$/i);
+    const bare = worded ? parseNumberAnswer(worded[1]) : null;
+    if (bare && near(bare.value, spec.value, spec.tolerance)) return { status: "correct" };
     const sum = sumValue(input);
     if (sum !== null && (near(sum, spec.value, spec.tolerance) || roundsTo(sum, spec.value))) {
       return { status: "close", feedback: "Right value — now work it out and type the number, rounded as the question asks." };
@@ -676,6 +689,15 @@ function checkSentence(spec: Extract<AnswerSpec, { type: "text" }>, input: strin
 
 function checkText(spec: Extract<AnswerSpec, { type: "text" }>, input: string): CheckResult {
   const candidates = spec.display && !spec.accept.includes(spec.display) ? [...spec.accept, spec.display] : spec.accept;
+  // Capitals carry the meaning of a genotype: Aa is not aa. (i, v, x and m are left out: Roman numerals and mm.)
+  const pair = /^([a-hj-lno-uwyz])\1$/i;
+  if (pair.test(input.trim()) && candidates.some((a) => pair.test(a.trim()))) {
+    const g = input.trim();
+    if (candidates.some((a) => a.trim() === g)) return { status: "correct" };
+    return candidates.some((a) => a.trim() === g[1] + g[0])
+      ? { status: "close", feedback: "Right alleles — now write the capital letter first." }
+      : { status: "incorrect", feedback: "Check your capitals: a capital and a small letter are different alleles." };
+  }
   const n = normText(input);
   if (candidates.some((a) => normText(a) === n)) return { status: "correct" };
   // A minus sign, an inequality or one base of a DNA sequence is never forgiven as a typing slip: x < 5 is not x < −5.
@@ -805,6 +827,10 @@ const MEANING_SWAPS: readonly (readonly [string, string])[] = [
   ["inter", "intra"], ["hypo", "hyper"], ["endo", "exo"], ["micro", "macro"], ["homo", "hetero"], ["homo", "homeo"], ["in", "ex"], ["af", "ef"], ["ab", "ad"],
   ["ane", "ene"], ["ene", "yne"], ["ane", "yne"], ["ase", "ose"], ["ate", "ite"], ["ate", "ide"], ["ite", "ide"], ["ium", "ine"], ["ation", "ocation"], ["transl", "transcr"],
   ["mit", "mei"], ["pheno", "geno"], ["uni", "multi"], ["mono", "poly"], ["poly", "di"], ["cis", "trans"], ["anti", ""], ["non", ""], ["un", ""], ["in", ""], ["im", ""], ["de", ""],
+  // Names of compounds and other pairs one or two letters apart.
+  ["anal", "anol"], ["anoic", "enoic"], ["anoic", "ynoic"], ["anoate", "enoate"], ["anoate", "ynoate"], ["anamide", "enamide"], ["anamide", "ynamide"], ["anone", "enone"], ["anone", "ynone"],
+  ["anal", "enal"], ["anal", "ynal"], ["anol", "enol"], ["anol", "ynol"], ["propan", "propen"], ["propan", "propyn"], ["butan", "buten"], ["butan", "butyn"], ["pentan", "penten"], ["pentan", "pentyn"],
+  ["hexan", "hexen"], ["hexan", "hexyn"], ["amide", "amine"], ["ane", "anal"], ["ane", "anol"], ["ane", "anone"], ["meth", "eth"], ["pent", "hept"], ["hex", "hept"], ["ine", "ide"], ["side", "tide"], ["stoma", "stroma"],
 ];
 function differentWord(a: string, b: string): boolean {
   const swaps = (x: string, y: string, p: string, q: string) => {

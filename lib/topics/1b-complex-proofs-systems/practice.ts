@@ -212,7 +212,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "1b-complex-proofs-systems-p1",
-      title: "Practice Paper 1 — Complex Plane, Induction & Contradiction (HL)",
+      title: "Written Set 1 · Complex Plane, Induction & Contradiction (HL)",
       level: "HL",
       questions: [
         {
@@ -587,7 +587,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "1b-complex-proofs-systems-p2",
-      title: "Practice Paper 2 — De Moivre, nth Roots & 3×3 Systems (HL)",
+      title: "Written Set 2 · De Moivre, nth Roots & 3×3 Systems (HL)",
       level: "HL",
       questions: [
         {

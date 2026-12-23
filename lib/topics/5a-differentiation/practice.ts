@@ -226,7 +226,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "5a-differentiation-p1",
-      title: "Practice Paper 1: Non-GDC Exact Calculus (SL & HL)",
+      title: "Written Set 1 · Non-GDC Exact Calculus (SL & HL)",
       level: "SL",
       questions: [
         {
@@ -616,7 +616,7 @@ export const practice: TopicPractice = {
     // -------------------------------------------------------------------------
     {
       id: "5a-differentiation-p2",
-      title: "Practice Paper 2: GDC (TI-Nspire CX) Modelling & HL Synthesis",
+      title: "Written Set 2 · GDC (TI-Nspire CX) Modelling & HL Synthesis",
       level: "SL",
       questions: [
         {
